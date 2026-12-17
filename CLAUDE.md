@@ -23,6 +23,9 @@ Rules:
   Ink text on colour, white on ink; Pliant 800 (`.display-type`) for display, Host Grotesk for body, DM Mono only
   for spec values. Tiles use `.tile` (radius-tile, space-tile) with gutter gaps; chrome buttons are pills
   (`.ui-control`, `.pill-primary`) with a wipe-in hover. No shadows, blur or gradients; sentence case, nothing uppercase.
+- Second reference, layered on top: ILLO's Storytel visual system (Behance). Square-cornered colour blocks, a black
+  stage for the splash (`color-stage-*`), and one abstract cut-out shape per chapter (`ChapterShape`), drawn by us,
+  never traced from theirs. Shapes are decorative (aria-hidden) and only "boil" on hover, never under reduced motion.
 - The specimen button (`.ds-button`) is the protagonist, not chrome: it keeps its own tokens and never takes the page style.
 - Read .claude/skills/frontend-design before restyling: no all-caps mono labels, middle-dot meta strings or identical rounded cards.
 - Each chapter has one tile colour (color-chapter-<id>-*), set via chapterStyle(); use --field / --on-field / --accent, never a raw hue.

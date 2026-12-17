@@ -132,8 +132,8 @@
       }
     },
     "fluid": {
-      "$value": "clamp(1.375rem, 2.6vw, 2.125rem)",
-      "$description": "Big tiles: 22px on phones up to 34px."
+      "$value": "0px",
+      "$description": "Big tiles are square-cornered blocks; only controls and cards round off."
     },
     "full": {
       "$value": {

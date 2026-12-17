@@ -295,6 +295,21 @@
       "fg": "color-text-muted",
       "bg": "color-chapter-outro-tint",
       "kind": "text"
+    },
+    {
+      "fg": "color-stage-text",
+      "bg": "color-stage-bg",
+      "kind": "text"
+    },
+    {
+      "fg": "color-stage-muted",
+      "bg": "color-stage-bg",
+      "kind": "text"
+    },
+    {
+      "fg": "color-stage-accent",
+      "bg": "color-stage-bg",
+      "kind": "text"
     }
   ]
 }

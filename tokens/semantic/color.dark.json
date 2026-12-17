@@ -376,6 +376,21 @@
           "$value": "{color.neutral.950}"
         }
       }
+    },
+    "stage": {
+      "$description": "The black stage behind the splash. Ink in both themes, like a poster.",
+      "bg": {
+        "$value": "{color.ink}"
+      },
+      "text": {
+        "$value": "{color.white}"
+      },
+      "muted": {
+        "$value": "{color.neutral.400}"
+      },
+      "accent": {
+        "$value": "{color.tile.orange}"
+      }
     }
   }
 }

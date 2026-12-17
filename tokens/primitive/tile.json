@@ -10,16 +10,34 @@
       "$description": "The pale grey page ground the tiles sit on."
     },
     "tile": {
-      "$description": "Flat, saturated tile fills. Always carry ink text. One per chapter, so the page can be read by colour.",
-      "orange": { "$value": "#FF5B37" },
-      "red": { "$value": "#EC3B41" },
-      "amber": { "$value": "#FFB300" },
-      "teal": { "$value": "#1FC2B0" },
-      "purple": { "$value": "#A15CF6" },
-      "green": { "$value": "#22C35D" },
-      "lilac": { "$value": "#CDB4FA" },
-      "blue": { "$value": "#3D84F7" },
-      "pink": { "$value": "#FF7EB6" }
+      "$description": "Flat, saturated tile fills, warm and printed-looking (after ILLO's Storytel system). Always carry ink text. One per chapter, so the page can be read by colour.",
+      "orange": {
+        "$value": "#FF5A1F"
+      },
+      "red": {
+        "$value": "#EC3B41"
+      },
+      "amber": {
+        "$value": "#FFC845"
+      },
+      "teal": {
+        "$value": "#5FCFAA"
+      },
+      "purple": {
+        "$value": "#A15CF6"
+      },
+      "green": {
+        "$value": "#00B373"
+      },
+      "lilac": {
+        "$value": "#CDB4FA"
+      },
+      "blue": {
+        "$value": "#3D80D4"
+      },
+      "pink": {
+        "$value": "#F4A2B6"
+      }
     }
   }
 }

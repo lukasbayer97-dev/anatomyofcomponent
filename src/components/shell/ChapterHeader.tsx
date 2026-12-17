@@ -3,17 +3,19 @@ import type { Chapter } from "@/content";
 import { content } from "@/content";
 import { RichBlock, RichBlocks } from "../RichText";
 import { pad2 } from "./accent";
+import { ChapterShape } from "./ChapterShape";
 
 /**
  * The chapter opener as a row of tiles. The big tile in the chapter's colour says where I am (number,
- * title, promise); the ink tile next to it says why it matters. Below it, the story and the lesson.
+ * title, promise) and carries the chapter's cut-out shape; the ink tile next to it says why it matters. Below it, the story and the lesson.
  * Skimmers read the coloured tile and the ink tile and can move on.
  */
 export function ChapterTiles({ chapter, headingId }: { chapter: Chapter; headingId: string }) {
   const { ui } = content;
   return (
     <div className="grid gap-(--ds-space-gutter) lg:grid-cols-3">
-      <header className="tile grid min-h-[22rem] content-between gap-10 bg-(--field) text-(--on-field) lg:col-span-2">
+      <header className="tile group relative isolate grid min-h-[22rem] content-between gap-10 overflow-hidden bg-(--field) text-(--on-field) lg:col-span-2">
+        <ChapterShape id={chapter.id} className="absolute -top-[14%] -right-[3%] -z-10 w-[min(34%,17rem)]" />
         <p aria-hidden className="display-type text-display tabular-nums lg:text-poster">
           {pad2(chapter.number)}
         </p>

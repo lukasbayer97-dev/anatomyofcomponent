@@ -117,8 +117,13 @@ These change the story, scope, game balance or visual direction, so I haven't de
     - The specimen button stays a classic 8px-radius blue button inside the pill-and-tile page. That's deliberate (it's the product you're designing, not the portfolio's UI), but it may read as inconsistent. a) **Keep it.** b) Restyle the specimen too, which rewrites Chapter 0 and 3's copy about its values.
     - The challenge result is a tile in the chapter colour, so feedback tone is carried by icon and words, never by colour (already the rule).
 
+12. **The Storytel direction (ILLO Studio).** Layered on the tile restyle without reworking it: warmer, print-like tile colours (orange, yellow, mint, green, blue, pink moved toward that palette), square-cornered tiles, a black splash stage, and a cut-out shape per chapter (slab with a notch for the button, stacked mismatched blocks for the mess, a 4 pt staircase for foundations, and so on). On hover a shape jumps between three poses like stop-motion paper. Open:
+    - a) **Keep the reading parts on the light ground** and only the splash on black. b) Put the whole page on black like the reference: stronger, but long lesson text on black is harder to read, and dark mode would lose its point.
+    - The shapes are mine and only roughly sketched. If you want them to really carry meaning (or to animate between chapters as the button grows), that's a design pass worth doing in Figma first.
+
 ## Credits
 
+- Direction for the colour blocks, black stage and per-category shapes after ILLO Studio's Storytel visual system (Behance). Reference only: no shapes, artwork or text are copied.
 - Visual language after the "merge." template by 8B (MIT licence): its colour tiles, type pairing, radii and pill buttons. None of its content, photos or names are used.
 - Pliant and Host Grotesk via Google Fonts (OFL). `wave-type.tsx` is vendored (see below).
 
