@@ -72,6 +72,21 @@
       },
       "on-disabled": {
         "$value": "{color.neutral.500}"
+      },
+      "danger": {
+        "$value": "{color.red.600}"
+      },
+      "danger-hover": {
+        "$value": "{color.red.700}"
+      },
+      "danger-active": {
+        "$value": "{color.red.800}"
+      },
+      "on-danger": {
+        "$value": "{color.white}"
+      },
+      "secondary-hover": {
+        "$value": "{color.neutral.100}"
       }
     },
     "focus": {

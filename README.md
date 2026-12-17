@@ -2,7 +2,7 @@
 
 An interactive, playable story about building a design system. One button grows from a single atom into a full product page. Each chapter is a moment from the work, teaches one concept, and, where it fits, lets the visitor make the decision themselves.
 
-**Status:** scaffold plus one finished vertical slice (Chapter 0 _Intro_ and Chapter 3 _Design tokens_, with the full "Survive the rebrand" challenge). Every other chapter is a written stub.
+**Status:** scaffold plus finished chapters 0 (_Intro_), 1 (_The mess_, with "Merge the mess") and 3 (_Design tokens_, with "Survive the rebrand"). Every other chapter is a written stub.
 
 ## Run it
 
@@ -44,7 +44,7 @@ The boundaries that matter:
 
 - **Copy lives in `src/content/`, never in components.** Components get strings from `content`.
 - **Challenges are self-contained.** Each one implements `ChallengeProps` (`game/contract.ts`) and is registered in `game/registry.ts`. `ChallengeFrame` owns skipping, solutions, feedback, persistence, System Health and the spec card. A chapter whose challenge isn't registered renders its written spec instead.
-- **No hard-coded values in components.** Tailwind's default palette, radii, shadows, fonts and type scale are switched off (`--color-*: initial` etc.), so only token utilities exist. ESLint rejects hex literals in `src/`. The one deliberate exception is `chapters/tokens/rebrand-data.ts`, the "before" exhibit.
+- **No hard-coded values in components.** Tailwind's default palette, radii, shadows, fonts and type scale are switched off (`--color-*: initial` etc.), so only token utilities exist. ESLint rejects hex literals in `src/`. The deliberate exceptions are the two "before" exhibits: `chapters/tokens/rebrand-data.ts` and `chapters/audit/mess-data.ts`.
 
 ## Token pipeline
 
@@ -63,6 +63,8 @@ tokens/*.json (DTCG) ──Style Dictionary──▶ src/styles/generated/tokens
 ## What's built
 
 **Chapter 0, Intro.** The specimen button, "Take it apart" into four layers (focus ring, container, icon, label) with red-line annotations and token inspection, a decision tally (34 decisions × 2 themes × 2 brands = 136), System Health introduced at 0%, and a play/skim choice.
+
+**Chapter 1, The mess.** "Merge the mess": 14 buttons found in one product (each with a red-line spec and the screen it was found on) are sorted by what they're for into Primary, Secondary, Tertiary or Destructive. A live counter runs from 14 variants down to 3 or 4. Every placement explains which differences were intentional and which were accidental; a wrong group explains why and leaves the button where it was. When everything is sorted, each group merges into the real system variant. You can drag (dnd-kit, pointer), click a button and then "Move here", or do the same with Tab and Enter. Score: 1 minus 0.08 per wrong placement, minimum 0.5.
 
 **Chapter 3, Design tokens.**
 
@@ -94,8 +96,9 @@ These change the story, scope, game balance or visual direction, so I haven't de
    - b) Keep all eight (current).
    - c) Pick a different specimen brand color.
 6. **Specimens stay light inside dark mode** in the rebrand challenge (both mini screens are pinned to light, for a fair comparison). Alternative: let the tokenized one follow the theme, which shows a second advantage of tokens but makes the comparison less direct. **Recommend: add a later "Now try dark mode" beat where only the tokenized one can follow.**
-7. **"14 variants → 3" (Chapter 1).** Is 3 the only correct answer, or is 4 (with a tertiary/ghost) acceptable? **Recommend: accept 3–4 and explain the trade-off.**
-8. **Outro links.** The portfolio URL and contact method are needed.
+7. **"14 variants → 3" (Chapter 1).** Implemented as recommended: 3 or 4 both count as right, and the feedback explains the trade-off. To make 3 the only right answer, change `acceptedGroups` in `chapters/audit/mess-data.ts`.
+8. **The audit board in dark mode.** The 14 found buttons keep their original (light-product) colors on the dark canvas, because they're a picture of the old product. Alternatively, put the board on a light "screenshot" surface in both themes. **Recommend: the light surface, so it reads as evidence.**
+9. **Outro links.** The portfolio URL and contact method are needed.
 
 ## Small things I fixed or chose along the way
 
@@ -103,7 +106,8 @@ These change the story, scope, game balance or visual direction, so I haven't de
 - Added `color-action-primary-border` (needed by the status chip) and `space-control-*` semantic tokens, so the button's padding doesn't borrow "inline/stack" names.
 - Chapter 7's promise is "…and a way to measure how much of it really is", to introduce the coverage meter.
 - Keyboard: chapter navigation uses J/K (ignored inside form fields and dialogs). Moving between chapters moves focus to the chapter heading.
-- `@dnd-kit` isn't installed yet: neither built challenge uses drag. Add it with Chapter 1.
+- Drag and drop uses `@dnd-kit/core` with the pointer sensor only. Keyboard and click go through plain buttons (select, then "Move here"), so there's never a hidden keyboard drag mode to learn.
+- The button now has secondary, tertiary and destructive variants as component tokens (`button-secondary-*` etc.), with semantic `color-action-danger-*`. All 252 pairings pass AA.
 - System Health weights are equal (1/8 per challenge). They're set in `game/policy.ts`.
 
 ## Placeholders

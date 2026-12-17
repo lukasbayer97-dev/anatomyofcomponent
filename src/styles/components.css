@@ -3,8 +3,15 @@
  * component token describes is styled here so the chain (component → semantic → primitive) stays visible.
  */
 @layer components {
-  /* ---------- The protagonist: the system button ---------- */
+  /* ---------- The protagonist: the system button ----------
+     Variants only re-point the local --_* properties at their own component tokens. */
   .ds-button {
+    --_bg: var(--ds-button-bg-default);
+    --_bg-hover: var(--ds-button-bg-hover);
+    --_bg-active: var(--ds-button-bg-active);
+    --_fg: var(--ds-button-fg-default);
+    --_border: transparent;
+    --_shadow: var(--ds-button-elevation);
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -12,27 +19,48 @@
     gap: var(--ds-button-gap);
     min-height: var(--ds-space-12);
     padding: var(--ds-button-padding-y) var(--ds-button-padding-x);
-    border: 0;
+    border: var(--ds-border-width-hairline) solid var(--_border);
     border-radius: var(--ds-button-radius);
-    background: var(--ds-button-bg-default);
-    color: var(--ds-button-fg-default);
+    background: var(--_bg);
+    color: var(--_fg);
     font-family: var(--ds-font-family-sans);
     font-size: var(--ds-button-font-size);
     font-weight: var(--ds-button-font-weight);
     line-height: var(--ds-line-height-snug);
-    box-shadow: var(--ds-button-elevation);
+    box-shadow: var(--_shadow);
     cursor: pointer;
     transition:
       background-color var(--ds-motion-duration-micro) var(--ds-motion-easing-standard),
       transform var(--ds-motion-duration-micro) var(--ds-motion-easing-standard);
   }
+  .ds-button--secondary {
+    --_bg: var(--ds-button-secondary-bg-default);
+    --_bg-hover: var(--ds-button-secondary-bg-hover);
+    --_bg-active: var(--ds-button-secondary-bg-hover);
+    --_fg: var(--ds-button-secondary-fg);
+    --_border: var(--ds-button-secondary-border);
+    --_shadow: none;
+  }
+  .ds-button--tertiary {
+    --_bg: transparent;
+    --_bg-hover: var(--ds-button-tertiary-bg-hover);
+    --_bg-active: var(--ds-button-tertiary-bg-hover);
+    --_fg: var(--ds-button-tertiary-fg);
+    --_shadow: none;
+  }
+  .ds-button--destructive {
+    --_bg: var(--ds-button-destructive-bg-default);
+    --_bg-hover: var(--ds-button-destructive-bg-hover);
+    --_bg-active: var(--ds-button-destructive-bg-active);
+    --_fg: var(--ds-button-destructive-fg);
+  }
   .ds-button:hover,
   .ds-button[data-force="hover"] {
-    background: var(--ds-button-bg-hover);
+    background: var(--_bg-hover);
   }
   .ds-button:active,
   .ds-button[data-force="active"] {
-    background: var(--ds-button-bg-active);
+    background: var(--_bg-active);
   }
   .ds-button:focus-visible,
   .ds-button[data-force="focus"] {
@@ -42,6 +70,7 @@
   .ds-button:disabled,
   .ds-button[aria-disabled="true"] {
     background: var(--ds-button-bg-disabled);
+    border-color: transparent;
     color: var(--ds-button-fg-disabled);
     box-shadow: none;
     cursor: not-allowed;

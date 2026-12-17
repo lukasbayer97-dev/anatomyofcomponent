@@ -36,7 +36,7 @@ export const chapters: Chapter[] = [
     title: "The mess",
     promise: "Before you design a system, count what you already have.",
     accent: "atom",
-    status: "stub",
+    status: "built",
     beat: [
       "I once found 14 different buttons in a single product.",
       {
@@ -54,15 +54,15 @@ export const chapters: Chapter[] = [
     challenge: {
       id: "merge-the-mess",
       title: "Merge the mess",
-      goal: "Sort 14 inconsistent buttons into groups and reduce them to a minimal set of variants.",
+      goal: "Sort the 14 buttons from one product by what they're for. Each group then merges into a single variant.",
       interaction:
-        "Drag each button onto a group (Primary, Secondary, Destructive, or 'Accident'). A live counter shows '14 variants → n'. Merging two groups asks which properties should win.",
+        "Drag each button into Primary, Secondary, Tertiary or Destructive. A live counter shows '14 variants → n'. When every button is sorted, each group collapses into one system variant.",
       keyboard:
-        "Every button is a focusable item. Space picks it up, arrow keys choose a group, Space drops it. Each item also has a 'Move to group…' menu button, so no drag is ever required.",
+        "Select a button with Tab and Enter (or a click), then press 'Move here' on a group. Dragging is never required.",
       success:
-        "Each placement gets a one-line reason, e.g. 'Intentional: destructive actions need a distinct color and confirmation' or 'Accidental: #2C64D2 vs #2D65D3 is a copy-paste drift'. Reaching 3 variants pulses the counter in the atom color.",
+        "Each placement explains which differences were intentional and which were accidental. A wrong group says why and leaves the button where it was. Low-emphasis buttons may go to Secondary or Tertiary: 3 or 4 variants are both valid.",
       solution:
-        "Animates every button into its group and collapses them to Primary, Secondary and Destructive, with the reason for each merge listed.",
+        "Sorts every remaining button into the leanest set (Primary, Secondary, Destructive) and merges them.",
       explanation:
         "Not every difference is a bug. The audit's job is to separate meaning (keep it, name it) from drift (merge it).",
       inPractice: {
@@ -71,7 +71,7 @@ export const chapters: Chapter[] = [
       card: { title: "Button inventory", summary: "14 found, 3 kept: primary, secondary, destructive." },
     },
     flags: [
-      "The brief says '14 variants → 3'. Should the challenge accept 4 (e.g. a ghost/tertiary button) as a valid answer, or is 3 the only right answer?",
+      "The challenge accepts 3 or 4 variants (low-emphasis buttons can be Secondary or Tertiary), as recommended in the README. If you want 3 to be the only right answer, change acceptedGroups in chapters/audit/mess-data.ts.",
     ],
   },
   {

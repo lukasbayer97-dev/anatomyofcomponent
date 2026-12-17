@@ -66,6 +66,52 @@
     "elevation": {
       "$type": "shadow",
       "$value": "{elevation.flat}"
+    },
+    "secondary": {
+      "$type": "color",
+      "$description": "Secondary: for the alternative action next to a primary one.",
+      "bg": {
+        "default": {
+          "$value": "{color.surface.default}"
+        },
+        "hover": {
+          "$value": "{color.action.secondary-hover}"
+        }
+      },
+      "fg": {
+        "$value": "{color.text.default}"
+      },
+      "border": {
+        "$value": "{color.border.strong}"
+      }
+    },
+    "tertiary": {
+      "$type": "color",
+      "$description": "Tertiary: low-emphasis actions. No container until hovered.",
+      "fg": {
+        "$value": "{color.action.primary}"
+      },
+      "bg-hover": {
+        "$value": "{color.action.primary-subtle}"
+      }
+    },
+    "destructive": {
+      "$type": "color",
+      "$description": "Destructive: actions that delete or can't be undone. A deliberate difference.",
+      "bg": {
+        "default": {
+          "$value": "{color.action.danger}"
+        },
+        "hover": {
+          "$value": "{color.action.danger-hover}"
+        },
+        "active": {
+          "$value": "{color.action.danger-active}"
+        }
+      },
+      "fg": {
+        "$value": "{color.action.on-danger}"
+      }
     }
   }
 }

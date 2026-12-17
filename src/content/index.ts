@@ -1,4 +1,5 @@
 import { chapters, chapterById } from "./en/chapters";
+import { auditCopy } from "./en/copy-audit";
 import { introCopy } from "./en/copy-intro";
 import { tokensCopy } from "./en/copy-tokens";
 import { ui } from "./en/ui";
@@ -7,5 +8,10 @@ import { ui } from "./en/ui";
  * Single entry point for copy. English only for now; a German locale would add content/de/ and pick by
  * locale here, without touching any component.
  */
-export const content = { chapters, chapterById, ui, copy: { intro: introCopy, tokens: tokensCopy } };
+export const content = {
+  chapters,
+  chapterById,
+  ui,
+  copy: { intro: introCopy, audit: auditCopy, tokens: tokensCopy },
+};
 export type { Block, Chapter, ChapterId, ChallengeSpec, Wayfinding } from "./types";

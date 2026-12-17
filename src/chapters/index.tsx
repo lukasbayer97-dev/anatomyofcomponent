@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import { content, type ChapterId } from "@/content";
+import { AuditChapter } from "./audit/AuditChapter";
 import { ChapterStub } from "./ChapterStub";
 import { IntroChapter } from "./intro/IntroChapter";
 import { TokensChapter } from "./tokens/TokensChapter";
@@ -7,6 +8,7 @@ import { TokensChapter } from "./tokens/TokensChapter";
 /** Built chapters by id. Everything else renders as a stub from its content file. */
 const built: Partial<Record<ChapterId, ComponentType>> = {
   intro: IntroChapter,
+  audit: AuditChapter,
   tokens: TokensChapter,
 };
 
