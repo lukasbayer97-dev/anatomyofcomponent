@@ -1,0 +1,25 @@
+{
+  "color": {
+    "$type": "color",
+    "ink": {
+      "$value": "#0E0E10",
+      "$description": "Text and the dark card. Text is ink on colour, white on ink."
+    },
+    "ground": {
+      "$value": "#EEF0F3",
+      "$description": "The pale grey page ground the tiles sit on."
+    },
+    "tile": {
+      "$description": "Flat, saturated tile fills. Always carry ink text. One per chapter, so the page can be read by colour.",
+      "orange": { "$value": "#FF5B37" },
+      "red": { "$value": "#EC3B41" },
+      "amber": { "$value": "#FFB300" },
+      "teal": { "$value": "#1FC2B0" },
+      "purple": { "$value": "#A15CF6" },
+      "green": { "$value": "#22C35D" },
+      "lilac": { "$value": "#CDB4FA" },
+      "blue": { "$value": "#3D84F7" },
+      "pink": { "$value": "#FF7EB6" }
+    }
+  }
+}

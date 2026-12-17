@@ -3,39 +3,39 @@
     "$type": "color",
     "neutral": {
       "50": {
-        "$value": "#F7F7F6"
+        "$value": "#F6F7F8"
       },
       "100": {
-        "$value": "#EBEBE9"
+        "$value": "#EAEBED"
       },
       "200": {
-        "$value": "#D6D6D3"
+        "$value": "#D4D6D9"
       },
       "300": {
-        "$value": "#BBBAB7"
+        "$value": "#B8BBBF"
       },
       "400": {
-        "$value": "#9F9E9A"
+        "$value": "#9B9FA3"
       },
       "500": {
-        "$value": "#84837F"
+        "$value": "#808388"
       },
       "600": {
-        "$value": "#6D6C68"
+        "$value": "#696C70"
       },
       "700": {
-        "$value": "#595855"
+        "$value": "#56585C"
       },
       "800": {
-        "$value": "#464542"
+        "$value": "#434548"
       },
       "900": {
-        "$value": "#333331"
+        "$value": "#313335"
       },
       "950": {
-        "$value": "#201F1E"
+        "$value": "#1E1F21"
       },
-      "$description": "Warm off-white to near-black. Canvas, text, borders."
+      "$description": "Cool off-white to near-black. Borders, muted text, dark mode surfaces."
     },
     "blue": {
       "50": {

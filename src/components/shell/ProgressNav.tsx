@@ -36,17 +36,14 @@ export function ProgressNav({
   const cardCount = hydrated ? challengeIds.filter((id) => earnsCard(records[id])).length : 0;
 
   return (
-    <header
-      style={chapterStyle(current.id)}
-      className="sticky top-0 z-40 border-b-2 border-(--accent) bg-surface-canvas"
-    >
-      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2 sm:gap-4 sm:px-10">
-        <a href="#intro" className="hidden shrink-0 text-label font-semibold 2xl:inline">
+    <header style={chapterStyle(current.id)} className="sticky top-0 z-40 bg-surface-canvas">
+      <div className="mx-auto flex min-h-18 max-w-[100rem] items-center gap-3 px-(--ds-space-gutter) py-2 sm:gap-4">
+        <a href="#top" className="display-type hidden shrink-0 text-body 2xl:inline">
           {ui.siteTitle}
         </a>
 
         <nav aria-label={ui.nav.label} className="flex min-w-0 flex-1 items-center gap-3">
-          <ol className="hidden shrink-0 items-center gap-1 xl:flex">
+          <ol className="hidden shrink-0 items-center gap-1.5 xl:flex">
             {chapters.map((c, i) => {
               const done = c.challenge ? earnsCard(hydrated ? records[c.challenge.id] : undefined) : false;
               const isCurrent = c.id === active;
@@ -55,7 +52,7 @@ export function ProgressNav({
                   <a
                     href={`#${c.id}`}
                     aria-current={isCurrent ? "location" : undefined}
-                    className="group flex h-8 items-center px-0.5"
+                    className="group flex h-8 items-center"
                   >
                     <span className="sr-only">
                       {ui.nav.chapter(c.number)}: {c.title}
@@ -63,16 +60,12 @@ export function ProgressNav({
                     </span>
                     <span
                       aria-hidden
-                      className={`block h-1.5 rounded-pill transition-all duration-200 ${
-                        isCurrent
-                          ? "w-6 bg-(--accent)"
-                          : done
-                            ? "w-3 bg-text-default"
-                            : i < index
-                              ? "w-3 bg-border-strong"
-                              : "w-3 bg-border-default group-hover:bg-border-strong"
-                      }`}
-                    />
+                      className={`grid h-6 place-items-center rounded-[0.375rem] bg-(--field) text-(--on-field) transition-[width] duration-200 ${
+                        isCurrent ? "w-10 outline-2 outline-offset-2 outline-text-default" : "w-6"
+                      } ${!isCurrent && !done && i > index ? "opacity-60 group-hover:opacity-100" : ""}`}
+                    >
+                      {done && <Icon name="check" size={14} />}
+                    </span>
                   </a>
                 </li>
               );
@@ -88,8 +81,10 @@ export function ProgressNav({
                 transition={fade}
                 className="flex min-w-0 items-baseline gap-2"
               >
-                <span className="font-semibold text-(--accent) tabular-nums">{pad2(current.number)}</span>
-                <span className="truncate font-medium">{current.title}</span>
+                <span className="rounded-[0.375rem] bg-(--field) px-1.5 font-semibold text-(--on-field) tabular-nums">
+                  {pad2(current.number)}
+                </span>
+                <span className="hidden truncate font-medium sm:inline">{current.title}</span>
               </motion.span>
             </AnimatePresence>
           </p>
@@ -121,7 +116,7 @@ export function ProgressNav({
 
         <button
           type="button"
-          className="ui-control"
+          className="pill-primary"
           onClick={() => drawer.current?.open()}
           aria-haspopup="dialog"
         >

@@ -7,8 +7,15 @@ import { HealthIntro } from "./HealthIntro";
 export function IntroChapter() {
   const chapter = content.chapterById.intro;
   return (
-    <ChapterSection chapter={chapter} lead={<Anatomy />}>
-      <DecisionTally />
+    <ChapterSection
+      chapter={chapter}
+      lead={
+        <div className="grid gap-(--ds-space-gutter) lg:grid-cols-[3fr_2fr]">
+          <Anatomy />
+          <DecisionTally />
+        </div>
+      }
+    >
       <HealthIntro />
     </ChapterSection>
   );

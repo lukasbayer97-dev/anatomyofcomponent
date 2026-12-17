@@ -195,9 +195,10 @@ async function main() {
   }
   lines.push(
     `  --font-sans: var(--${PREFIX}-font-family-sans);`,
+    `  --font-display: var(--${PREFIX}-font-family-display);`,
     `  --font-mono: var(--${PREFIX}-font-family-mono);`,
   );
-  for (const w of ["regular", "medium", "semibold", "bold"])
+  for (const w of ["regular", "medium", "semibold", "bold", "heavy"])
     lines.push(`  --font-weight-${w}: var(--${PREFIX}-font-weight-${w});`);
   lines.push(`  --ease-standard: var(--${PREFIX}-easing-standard);`);
   await writeFile(

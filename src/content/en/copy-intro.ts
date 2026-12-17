@@ -12,7 +12,7 @@ export const introCopy = {
     ring: { name: "Focus ring", spec: "2px · 2px offset · only on keyboard focus" },
     container: { name: "Container", spec: "radius 8 · padding 12 / 20 · min height 48" },
     icon: { name: "Icon", spec: "20px · 8px gap · inherits label color" },
-    label: { name: "Label", spec: "DM Sans · 16px · semibold" },
+    label: { name: "Label", spec: "Host Grotesk, 16px, semibold" },
   },
   tallyHeading: "Count the decisions",
   tallyIntro: "Every row is a choice someone has to make, document and keep consistent.",

@@ -15,11 +15,13 @@ export function ChapterStub({ chapter }: { chapter: Chapter }) {
       {spec && (
         <section
           aria-labelledby={`${spec.id}-spec`}
-          className="grid gap-6 border-t-4 border-dashed border-(--accent) pt-6"
+          className="tile grid gap-6 border-2 border-dashed border-border-default bg-surface-default"
         >
           <header className="grid gap-1">
-            <p className="text-label font-semibold text-(--accent)">{ui.stub.status}</p>
-            <h3 id={`${spec.id}-spec`} className="text-heading font-semibold">
+            <p className="justify-self-start rounded-pill border-2 border-current px-2.5 py-0.5 text-label font-semibold">
+              {ui.stub.status}
+            </p>
+            <h3 id={`${spec.id}-spec`} className="display-type text-title">
               {ui.stub.specHeading}: {spec.title}
             </h3>
           </header>
@@ -50,7 +52,7 @@ export function ChapterStub({ chapter }: { chapter: Chapter }) {
         </section>
       )}
       {chapter.flags && chapter.flags.length > 0 && (
-        <aside aria-label={ui.stub.flags} className="grid gap-2">
+        <aside aria-label={ui.stub.flags} className="tile grid gap-2 bg-surface-default">
           <p className="text-label font-semibold text-wayfinding-annotation-strong">{ui.stub.flags}</p>
           <ul className="grid max-w-3xl list-disc gap-1 pl-5 text-label text-text-muted">
             {chapter.flags.map((f) => (

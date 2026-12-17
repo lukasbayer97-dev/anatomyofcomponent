@@ -19,22 +19,22 @@ export function SpecCard({
   return (
     <article
       style={chapterStyle(chapter.id)}
-      className={`relative grid gap-3 rounded-card border p-4 ${
+      className={`relative grid gap-3 rounded-(--ds-radius-tile) p-5 ${
         earned
-          ? "border-(--accent-line) bg-(--accent-subtle)"
-          : "border-dashed border-border-default bg-transparent text-text-muted"
+          ? "bg-(--field) text-(--on-field)"
+          : "border-2 border-dashed border-border-default bg-transparent text-text-muted"
       }`}
     >
       <header className="flex items-baseline justify-between gap-3">
         <h3 className="font-semibold">{card.title}</h3>
-        <span className={`text-caption tabular-nums ${earned ? "text-(--accent)" : ""}`}>
+        <span className="text-caption tabular-nums">
           {pad2(chapter.number)} {chapter.title}
         </span>
       </header>
       {earned ? (
         <>
           {visual ?? <p className="font-mono text-label">{card.summary}</p>}
-          {note && <p className="text-label text-text-muted">{note}</p>}
+          {note && <p className="text-label">{note}</p>}
         </>
       ) : (
         <p className="text-label">{note}</p>

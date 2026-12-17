@@ -4,30 +4,30 @@
     "surface": {
       "$description": "Backgrounds, from the page canvas up to raised cards.",
       "canvas": {
-        "$value": "{color.neutral.50}"
+        "$value": "{color.ground}"
       },
       "default": {
         "$value": "{color.white}"
       },
       "sunken": {
-        "$value": "{color.neutral.100}"
+        "$value": "{color.neutral.200}"
       },
       "raised": {
         "$value": "{color.white}"
       },
       "inverse": {
-        "$value": "{color.neutral.900}"
+        "$value": "{color.ink}"
       }
     },
     "text": {
       "default": {
-        "$value": "{color.neutral.900}"
+        "$value": "{color.ink}"
       },
       "muted": {
         "$value": "{color.neutral.700}"
       },
       "inverse": {
-        "$value": "{color.neutral.50}"
+        "$value": "{color.white}"
       },
       "disabled": {
         "$value": "{color.neutral.500}"
@@ -158,7 +158,7 @@
       },
       "semantic": {
         "strong": {
-          "$value": "{color.teal.600}"
+          "$value": "{color.teal.700}"
         },
         "subtle": {
           "$value": "{color.teal.50}"
@@ -191,7 +191,7 @@
       },
       "molecule": {
         "strong": {
-          "$value": "{color.green.600}"
+          "$value": "{color.green.700}"
         },
         "subtle": {
           "$value": "{color.green.50}"
@@ -213,13 +213,13 @@
       },
       "template": {
         "strong": {
-          "$value": "{color.slate.600}"
+          "$value": "{color.blue.600}"
         },
         "subtle": {
-          "$value": "{color.slate.50}"
+          "$value": "{color.blue.50}"
         },
         "line": {
-          "$value": "{color.slate.500}"
+          "$value": "{color.blue.500}"
         }
       },
       "annotation": {
@@ -235,55 +235,55 @@
       }
     },
     "chapter": {
-      "$description": "One main color per chapter. field + on-field set the chapter opener band; ink is the chapter accent on the canvas; tint is a quiet chapter-colored surface.",
+      "$description": "One main color per chapter. field is a flat tile fill with on-field text (ink on colour, white on ink); ink is the chapter's text accent on the canvas; tint is a quiet chapter-colored surface.",
       "intro": {
         "field": {
-          "$value": "{color.blue.700}"
+          "$value": "{color.tile.orange}"
         },
         "on-field": {
-          "$value": "{color.blue.50}"
+          "$value": "{color.ink}"
         },
         "ink": {
-          "$value": "{color.blue.700}"
+          "$value": "{color.ember.700}"
         },
         "tint": {
-          "$value": "{color.blue.50}"
+          "$value": "{color.ember.50}"
         }
       },
       "audit": {
         "field": {
-          "$value": "{color.ember.700}"
+          "$value": "{color.tile.red}"
         },
         "on-field": {
-          "$value": "{color.ember.50}"
+          "$value": "{color.ink}"
         },
         "ink": {
-          "$value": "{color.ember.700}"
+          "$value": "{color.red.700}"
         },
         "tint": {
-          "$value": "{color.ember.50}"
+          "$value": "{color.red.50}"
         }
       },
       "foundations": {
         "field": {
-          "$value": "{color.ochre.700}"
+          "$value": "{color.tile.amber}"
         },
         "on-field": {
-          "$value": "{color.ochre.50}"
+          "$value": "{color.ink}"
         },
         "ink": {
-          "$value": "{color.ochre.700}"
+          "$value": "{color.amber.700}"
         },
         "tint": {
-          "$value": "{color.ochre.50}"
+          "$value": "{color.amber.50}"
         }
       },
       "tokens": {
         "field": {
-          "$value": "{color.teal.700}"
+          "$value": "{color.tile.teal}"
         },
         "on-field": {
-          "$value": "{color.teal.50}"
+          "$value": "{color.ink}"
         },
         "ink": {
           "$value": "{color.teal.700}"
@@ -294,10 +294,10 @@
       },
       "atoms": {
         "field": {
-          "$value": "{color.violet.700}"
+          "$value": "{color.tile.purple}"
         },
         "on-field": {
-          "$value": "{color.violet.50}"
+          "$value": "{color.ink}"
         },
         "ink": {
           "$value": "{color.violet.700}"
@@ -308,10 +308,10 @@
       },
       "molecules": {
         "field": {
-          "$value": "{color.green.700}"
+          "$value": "{color.tile.green}"
         },
         "on-field": {
-          "$value": "{color.green.50}"
+          "$value": "{color.ink}"
         },
         "ink": {
           "$value": "{color.green.700}"
@@ -322,10 +322,10 @@
       },
       "organisms": {
         "field": {
-          "$value": "{color.plum.700}"
+          "$value": "{color.tile.lilac}"
         },
         "on-field": {
-          "$value": "{color.plum.50}"
+          "$value": "{color.ink}"
         },
         "ink": {
           "$value": "{color.plum.700}"
@@ -336,24 +336,24 @@
       },
       "templates": {
         "field": {
-          "$value": "{color.slate.700}"
+          "$value": "{color.tile.blue}"
         },
         "on-field": {
-          "$value": "{color.slate.50}"
+          "$value": "{color.ink}"
         },
         "ink": {
-          "$value": "{color.slate.700}"
+          "$value": "{color.blue.700}"
         },
         "tint": {
-          "$value": "{color.slate.50}"
+          "$value": "{color.blue.50}"
         }
       },
       "living": {
         "field": {
-          "$value": "{color.magenta.700}"
+          "$value": "{color.tile.pink}"
         },
         "on-field": {
-          "$value": "{color.magenta.50}"
+          "$value": "{color.ink}"
         },
         "ink": {
           "$value": "{color.magenta.700}"
@@ -364,16 +364,16 @@
       },
       "outro": {
         "field": {
-          "$value": "{color.red.700}"
+          "$value": "{color.ink}"
         },
         "on-field": {
-          "$value": "{color.red.50}"
+          "$value": "{color.white}"
         },
         "ink": {
-          "$value": "{color.red.700}"
+          "$value": "{color.neutral.900}"
         },
         "tint": {
-          "$value": "{color.red.50}"
+          "$value": "{color.neutral.50}"
         }
       }
     }

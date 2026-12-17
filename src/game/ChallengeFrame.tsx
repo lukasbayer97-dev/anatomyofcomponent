@@ -114,23 +114,20 @@ export function ChallengeFrame({
           : null;
 
   return (
-    <section
-      aria-labelledby={`${spec.id}-title`}
-      className="relative grid gap-6 border-t-4 border-(--accent) bg-(--accent-subtle) px-5 py-6 sm:px-8 sm:py-8"
-    >
+    <section aria-labelledby={`${spec.id}-title`} className="tile relative grid gap-6 bg-surface-default">
       <Pulse trigger={pulse} />
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="grid max-w-2xl gap-2">
-          <p className="flex items-center gap-2 text-label font-semibold text-(--accent)">
+          <p className="flex items-center gap-2 text-label font-semibold">
             {ui.challenge.eyebrow}
             {statusLabel && (
-              <span className="font-normal inline-flex items-center gap-1 rounded-pill bg-surface-default px-2 py-0.5">
+              <span className="font-normal inline-flex items-center gap-1 rounded-pill border-2 border-current px-2.5 py-0.5">
                 {record?.status !== "skipped" && <Icon name="check" size={14} />}
                 {statusLabel}
               </span>
             )}
           </p>
-          <h3 id={`${spec.id}-title`} className="text-heading font-semibold">
+          <h3 id={`${spec.id}-title`} className="display-type text-title">
             {spec.title}
           </h3>
           <p className="text-pretty text-text-muted">{spec.goal}</p>
@@ -215,7 +212,7 @@ export function ChallengeFrame({
         <div
           ref={resultRef}
           tabIndex={-1}
-          className="grid gap-4 border-l-4 border-(--accent) bg-surface-default p-5 outline-none"
+          className="grid gap-4 rounded-(--ds-radius-tile) bg-(--field) p-(--ds-space-tile) text-(--on-field) outline-none"
         >
           {result && (
             <p className="flex items-start gap-2 font-medium">
@@ -225,10 +222,10 @@ export function ChallengeFrame({
           )}
           <p className="text-pretty">{spec.explanation}</p>
           <div className="grid gap-1">
-            <p className="text-label font-semibold text-(--accent)">{ui.challenge.inPractice}</p>
+            <p className="text-label font-semibold">{ui.challenge.inPractice}</p>
             <RichBlock block={spec.inPractice} />
           </div>
-          <p className="flex items-center gap-2 text-label text-(--accent)">
+          <p className="flex items-center gap-2 text-label">
             <Icon name="cards" size={16} />
             {ui.challenge.cardEarned(spec.card.title)}
           </p>

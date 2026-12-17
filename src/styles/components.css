@@ -82,43 +82,110 @@
   }
 
   /* ---------- Shell controls (site chrome, built on semantic tokens) ---------- */
-  .ui-control {
+  /* ---------- Page chrome: flat tiles, pills and wipes ----------
+     Ink on colour, white on ink. Controls are pills; on hover a fill wipes in from the left in the
+     current chapter's color (--field), so even the chrome says where you are. */
+  .display-type {
+    font-family: var(--ds-font-family-display);
+    font-weight: var(--ds-font-weight-heavy);
+    font-stretch: var(--ds-font-width-display);
+    font-variation-settings: "wdth" 115;
+    letter-spacing: -0.02em;
+    word-spacing: 0.06em;
+    line-height: 0.96;
+  }
+  .tile {
+    border-radius: var(--ds-radius-tile);
+    padding: var(--ds-space-tile);
+  }
+
+  .ui-control,
+  .pill-primary {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: var(--ds-space-2);
-    min-height: var(--ds-space-10);
-    padding: var(--ds-space-2) var(--ds-space-3);
-    border: var(--ds-border-width-hairline) solid var(--ds-color-border-default);
-    border-radius: var(--ds-radius-control);
-    background: var(--ds-color-surface-default);
+    min-height: var(--ds-space-12);
+    padding: var(--ds-space-2) var(--ds-space-5);
+    border: var(--ds-border-width-thick) solid currentColor;
+    border-radius: var(--ds-radius-pill);
+    background: transparent;
     color: var(--ds-color-text-default);
     font-size: var(--ds-text-style-label);
-    font-weight: var(--ds-font-weight-medium);
-    line-height: 1.2;
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: 1.1;
+    text-decoration: none;
     cursor: pointer;
-    transition: background-color var(--ds-motion-duration-micro) var(--ds-motion-easing-standard);
+    transition: color var(--ds-motion-duration-standard) var(--ds-motion-easing-standard);
   }
-  .ui-control:hover {
-    background: var(--ds-color-surface-sunken);
+  .pill-primary {
+    min-height: var(--ds-space-12);
+    border-color: var(--ds-color-surface-inverse);
+    background: var(--ds-color-surface-inverse);
+    color: var(--ds-color-text-inverse);
+    font-size: var(--ds-text-style-body);
+  }
+  .ui-control::before,
+  .pill-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--field, var(--ds-color-tile-amber));
+    transform: translateX(-101%);
+    transition: transform var(--ds-motion-duration-emphasis) var(--ds-motion-easing-standard);
+  }
+  @media (hover: hover) {
+    .ui-control:not(:disabled):hover,
+    .pill-primary:hover {
+      color: var(--on-field, var(--ds-color-ink));
+    }
+    .ui-control:not(:disabled):hover::before,
+    .pill-primary:hover::before {
+      transform: translateX(0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ui-control::before,
+    .pill-primary::before {
+      transition: none;
+    }
   }
   .ui-control[aria-pressed="true"],
   .ui-control[aria-checked="true"] {
-    background: var(--ds-color-surface-inverse);
     border-color: var(--ds-color-surface-inverse);
+    background: var(--ds-color-surface-inverse);
     color: var(--ds-color-text-inverse);
   }
   .ui-control:disabled {
+    border-color: var(--ds-color-border-default);
     color: var(--ds-color-text-disabled);
     cursor: not-allowed;
   }
   .ui-control--quiet {
     border-color: transparent;
-    background: transparent;
   }
+  /* Icon buttons: a small ink square, the one place the chrome isn't a pill. */
   .ui-control--icon {
+    min-width: var(--ds-space-12);
     padding: var(--ds-space-2);
-    min-width: var(--ds-space-10);
-    justify-content: center;
+    border-color: var(--ds-color-surface-inverse);
+    border-radius: var(--ds-radius-card);
+    background: var(--ds-color-surface-inverse);
+    color: var(--ds-color-text-inverse);
+  }
+  .ui-control--icon.ui-control--quiet {
+    border-color: transparent;
+    background: transparent;
+    color: var(--ds-color-text-default);
+  }
+  .ui-control--icon:disabled {
+    border-color: transparent;
+    background: transparent;
   }
 
   /* ---------- Annotation aesthetic: red-line specs ---------- */
@@ -139,5 +206,46 @@
     font-family: var(--ds-font-family-mono);
     font-size: var(--ds-text-style-label);
     overflow-wrap: anywhere;
+  }
+}
+
+@layer components {
+  /* Numbered chapter tiles: a flat colour tile; on hover ink wipes in from the left and the text turns white. */
+  .nav-tile {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    align-content: space-between;
+    gap: var(--ds-space-6);
+    min-height: var(--ds-space-32);
+    padding: var(--ds-space-5);
+    border-radius: var(--ds-radius-tile);
+    background: var(--field);
+    color: var(--on-field);
+    text-decoration: none;
+    transition: color var(--ds-motion-duration-standard) var(--ds-motion-easing-standard);
+  }
+  .nav-tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--ds-color-ink);
+    transform: translateX(-101%);
+    transition: transform var(--ds-motion-duration-emphasis) var(--ds-motion-easing-standard);
+  }
+  @media (hover: hover) {
+    .nav-tile:hover {
+      color: var(--ds-color-white);
+    }
+    .nav-tile:hover::before {
+      transform: translateX(0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-tile::before {
+      transition: none;
+    }
   }
 }

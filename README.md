@@ -101,7 +101,7 @@ These change the story, scope, game balance or visual direction, so I haven't de
    - b) Call it a fourth "brand" tier: more accurate, but the lesson is less simple.
 5. **Wayfinding palette** (updated). You asked for a main color per chapter, so the chapter colors are now the main color system, and the tier and level colors match them where they overlap. Two things are still open:
    - Decided: Organisms (chapter and organism level color) moved from sky to a new plum ramp (OKLCH hue 325, between violet and magenta), so it no longer echoes the blue intro. Amber was tried first, but at the dark band shade it's nearly identical to Foundations' ochre. Sky stays for info feedback.
-   - The outro is red, the same family as the red-line annotations ("your spec, signed off"). a) **Keep it.** b) Make the outro neutral so the celebration brings its own color.
+   - Decided with the tile restyle: the outro is the ink tile (white text), so the celebration brings its own colour. Templates moved from cobalt to blue to match its tile.
 6. **Specimens stay light inside dark mode** in the rebrand challenge (both mini screens are pinned to light, for a fair comparison). Alternative: let the tokenized one follow the theme, which shows a second advantage of tokens but makes the comparison less direct. **Recommend: add a later "Now try dark mode" beat where only the tokenized one can follow.**
 7. **"14 variants → 3" (Chapter 1).** Implemented as recommended: 3 or 4 both count as right, and the feedback explains the trade-off. To make 3 the only right answer, change `acceptedGroups` in `chapters/audit/mess-data.ts`.
 8. **The audit board in dark mode.** The 14 found buttons keep their original (light-product) colors on the dark canvas, because they're a picture of the old product. Alternatively, put the board on a light "screenshot" surface in both themes. **Recommend: the light surface, so it reads as evidence.**
@@ -111,8 +111,20 @@ These change the story, scope, game balance or visual direction, so I haven't de
     - b) One right value per gap: clearer lesson, more "guess what I was thinking".
     - Ranges live in `GAPS` in `chapters/foundations/scale.ts`.
 
+11. **The tile restyle (after the 8B "merge." template).** Done: ground `#EEF0F3`, ink `#0E0E10`, nine flat tile colours (`tokens/primitive/tile.json`), Pliant 800 at 115% width for display, Host Grotesk for body, tile rows with fluid gutters, pill buttons with a wipe-in hover, numbered chapter tiles on the splash. Open:
+    - a) **DM Mono stays for spec values** (px, hex, token names, ratios), a third typeface the template doesn't have. Recommend keeping it: the spec values are the lesson. b) Set them in Host Grotesk with tabular figures.
+    - Atoms (purple `#A15CF6`) and Organisms (lilac `#CDB4FA`) are the same hue family at different lightness. They never sit next to each other except in the chapter rail. a) **Keep them.** b) Give Organisms a colour further from purple; all nine template colours are taken, so it would be a tenth of our own.
+    - The specimen button stays a classic 8px-radius blue button inside the pill-and-tile page. That's deliberate (it's the product you're designing, not the portfolio's UI), but it may read as inconsistent. a) **Keep it.** b) Restyle the specimen too, which rewrites Chapter 0 and 3's copy about its values.
+    - The challenge result is a tile in the chapter colour, so feedback tone is carried by icon and words, never by colour (already the rule).
+
+## Credits
+
+- Visual language after the "merge." template by 8B (MIT licence): its colour tiles, type pairing, radii and pill buttons. None of its content, photos or names are used.
+- Pliant and Host Grotesk via Google Fonts (OFL). `wave-type.tsx` is vendored (see below).
+
 ## Small things I fixed or chose along the way
 
+- Tile restyle: the full-bleed chapter band became a row of tiles (colour tile with number, title and promise; ink "why it matters" tile; white story tile; tinted lesson tile). Challenges are white tiles; a solved challenge shows its result in the chapter colour. Semantic and molecule wayfinding text moved to step 700, because 600 failed AA on the grey ground (4.39:1).
 - De-slop pass (with the `frontend-design` skill, installed in `.agents/skills/`): removed the all-caps mono labels ("THE STORY", "CHALLENGE · IN PRODUCTION"), the "00 —— Chapter 0" eyebrow, middle-dot meta strings and the translucent blurred nav. Replaced the identical rounded bordered cards with a full-bleed chapter band, and gave challenges a chapter-tinted surface with a top rule in the chapter color. Mono type is now only for real spec values (px, token names, ratios).
 - `wave-type.tsx` is vendored with two changes: the "latest props" ref is updated in an effect, not during render (React Compiler lint rule), and one unused helper is removed. Its hex constants are only its demo palettes; the splash always passes token colors.
 - There's no shadcn setup (no `components.json`), on purpose: the brief rules out default shadcn styling, and this project's components are built on its own tokens. Vendored components still go in `src/components/ui/`, so a later `npx shadcn init` would find them where it expects.

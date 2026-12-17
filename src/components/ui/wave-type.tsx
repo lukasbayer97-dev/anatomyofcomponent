@@ -69,6 +69,8 @@ export interface WaveTypeProps {
   sceneDuration?: number;
   /** CSS font-family for the letters. A tight geometric grotesk at semibold weight matches the reference. */
   font?: string;
+  /** Overrides every recipe's font weight, for a display face that only reads at one weight. */
+  weight?: number;
   /** When true, the pointer bends the field, pushing letters apart around it. Click or tap jumps to the next scene. */
   interactive?: boolean;
   /** Class name for the outer element. Give it a size; the field fills it. */
@@ -737,21 +739,22 @@ export function WaveType({
   speed = 1,
   sceneDuration = 0,
   font = DEFAULT_FONT,
+  weight,
   interactive = true,
   className,
   style,
 }: WaveTypeProps) {
   const hostRef = React.useRef<HTMLDivElement>(null);
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
-  const live = React.useRef({ phrases, scenes, palettes, speed, sceneDuration, font, interactive });
+  const live = React.useRef({ phrases, scenes, palettes, speed, sceneDuration, font, weight, interactive });
   const redrawRef = React.useRef<() => void>(() => {});
 
   // Keep the latest props where the animation loop reads them, then redraw at once, so a held still frame
   // follows prop changes too.
   React.useEffect(() => {
-    live.current = { phrases, scenes, palettes, speed, sceneDuration, font, interactive };
+    live.current = { phrases, scenes, palettes, speed, sceneDuration, font, weight, interactive };
     redrawRef.current();
-  }, [phrases, scenes, palettes, speed, sceneDuration, font, interactive]);
+  }, [phrases, scenes, palettes, speed, sceneDuration, font, weight, interactive]);
 
   React.useEffect(() => {
     const host = hostRef.current;
@@ -860,7 +863,7 @@ export function WaveType({
         setFont: (px, weight = 500) => {
           size = px * z;
           capShift = (size * CAP) / 2;
-          ctx.font = `${weight} ${size}px ${p.font}`;
+          ctx.font = `${p.weight ?? weight} ${size}px ${p.font}`;
         },
         zoom: (zz, ox, oy) => {
           z = zz;

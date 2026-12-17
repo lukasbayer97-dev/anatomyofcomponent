@@ -15,9 +15,9 @@ export function HealthIntro() {
   const setPace = useGame((s) => s.setPace);
 
   return (
-    <div className="grid gap-10 border-t-4 border-(--accent) bg-(--accent-subtle) p-6 sm:p-10 lg:grid-cols-2">
+    <div className="tile grid gap-10 bg-surface-default lg:grid-cols-2">
       <div className="grid content-start gap-4">
-        <h3 className="text-heading font-semibold">{t.healthHeading}</h3>
+        <h3 className="display-type text-title">{t.healthHeading}</h3>
         <HealthMeter size="large" />
         <p className="text-pretty text-text-muted">{t.healthBody}</p>
         <p className="text-pretty text-text-muted">{t.cardsBody}</p>
@@ -32,7 +32,7 @@ export function HealthIntro() {
         ).map(([value, label, hint]) => (
           <label
             key={value}
-            className="flex cursor-pointer items-start gap-3 rounded-card border border-border-default bg-surface-default p-4 has-checked:border-text-default has-checked:bg-surface-sunken has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus-ring"
+            className="group flex cursor-pointer items-start gap-3 rounded-card border-2 border-border-default bg-surface-default p-4 has-checked:border-text-default has-checked:bg-(--field) has-checked:text-(--on-field) has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus-ring"
           >
             <input
               type="radio"
@@ -44,11 +44,11 @@ export function HealthIntro() {
             />
             <span className="grid gap-1">
               <span className="font-medium">{label}</span>
-              <span className="text-label text-text-muted">{hint}</span>
+              <span className="text-label text-text-muted group-has-checked:text-current">{hint}</span>
             </span>
           </label>
         ))}
-        <a href="#audit" className="ds-button mt-3 justify-self-start no-underline">
+        <a href="#audit" className="pill-primary mt-3 justify-self-start no-underline">
           {t.start}
           <Icon name="arrowDown" />
         </a>

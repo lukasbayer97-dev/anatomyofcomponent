@@ -10,7 +10,7 @@ const styles: Record<Tier, string> = {
 export function TierTag({ tier, className = "" }: { tier: Tier; className?: string }) {
   return (
     <span
-      className={`inline-flex items-center rounded-control px-1.5 py-0.5 font-mono text-caption tracking-wide uppercase ${styles[tier]} ${className}`}
+      className={`inline-flex items-center rounded-control px-1.5 py-0.5 font-mono text-caption ${styles[tier]} ${className}`}
     >
       {tier}
     </span>

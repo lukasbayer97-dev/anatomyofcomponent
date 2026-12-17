@@ -139,7 +139,7 @@ export function RebrandChallenge({
   return (
     <div className="grid gap-8">
       <p className="max-w-2xl rounded-card border border-border-default bg-surface-sunken p-4 text-pretty">
-        <span className="font-mono text-caption tracking-wide text-text-muted uppercase">{t.briefLabel}</span>
+        <span className="text-label font-semibold">{t.briefLabel}</span>
         <br />
         {t.brief}{" "}
         <span className="inline-flex items-center gap-1 font-mono text-label">

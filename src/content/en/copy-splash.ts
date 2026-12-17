@@ -16,6 +16,8 @@ export const splashCopy = {
   byline:
     "An interactive story by Lukas Bayer. One button grows from a single atom into a full product page.",
   start: "Start the story",
+  /** Heading over the numbered chapter tiles below the poster. */
+  contents: "Ten chapters, one button",
   /**
    * Phrases for the type field, one per scene. Each scene is set in one chapter's color, in story order, so
    * the splash previews the whole palette.

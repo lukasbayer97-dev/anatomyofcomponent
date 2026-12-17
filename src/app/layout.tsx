@@ -1,10 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, DM_Sans } from "next/font/google";
+import { DM_Mono, Host_Grotesk, Pliant } from "next/font/google";
 import { content } from "@/content";
 import { THEME_STORAGE_KEY } from "@/lib/safe-storage";
 import "./globals.css";
 
-const sans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin", "latin-ext"], display: "swap" });
+const sans = Host_Grotesk({
+  variable: "--font-host-grotesk",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+/** The wide, heavy display face. Its width axis is set to 115% in CSS (token font-width-display). */
+const display = Pliant({
+  variable: "--font-pliant",
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
+  display: "swap",
+});
 const mono = DM_Mono({
   variable: "--font-dm-mono",
   subsets: ["latin", "latin-ext"],
@@ -32,7 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="light"
       data-brand="cobalt"
-      className={`${sans.variable} ${mono.variable}`}
+      className={`${sans.variable} ${display.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <head>

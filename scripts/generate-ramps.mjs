@@ -32,7 +32,11 @@ const CHROMA_CURVE = {
 };
 
 const HUES = {
-  neutral: { h: 95, c: 0.006, desc: "Warm off-white to near-black. Canvas, text, borders." },
+  neutral: {
+    h: 260,
+    c: 0.008,
+    desc: "Cool off-white to near-black. Borders, muted text, dark mode surfaces.",
+  },
   blue: { h: 262, c: 0.19, desc: "Cobalt. The default brand palette." },
   ember: { h: 38, c: 0.19, desc: "Ember. The alternate brand palette, used in the rebrand challenge." },
   teal: { h: 185, c: 0.12, desc: "Wayfinding: the semantic token tier." },

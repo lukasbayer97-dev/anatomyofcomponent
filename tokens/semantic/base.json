@@ -53,6 +53,14 @@
       "gap": {
         "$value": "{space.2}"
       }
+    },
+    "gutter": {
+      "$value": "clamp(0.625rem, 1.5vw, 1.25rem)",
+      "$description": "Page gutter and the gap between tiles."
+    },
+    "tile": {
+      "$value": "clamp(1.25rem, 2.6vw, 2.25rem)",
+      "$description": "Padding inside a tile."
     }
   },
   "radius": {
@@ -61,13 +69,16 @@
       "$value": "{radius.md}"
     },
     "card": {
-      "$value": "{radius.lg}"
+      "$value": "{radius.2xl}"
     },
     "panel": {
-      "$value": "{radius.xl}"
+      "$value": "{radius.fluid}"
     },
     "pill": {
       "$value": "{radius.full}"
+    },
+    "tile": {
+      "$value": "{radius.fluid}"
     }
   },
   "elevation": {

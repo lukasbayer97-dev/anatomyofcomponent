@@ -6,9 +6,9 @@ export function DecisionTally() {
   const total = t.tally.reduce((n, row) => n + row.count, 0);
   const withModes = total * 4;
   return (
-    <div className="grid gap-4">
-      <div className="grid gap-1">
-        <h3 className="text-heading font-semibold">{t.tallyHeading}</h3>
+    <div className="tile grid content-start gap-4 bg-surface-default">
+      <div className="grid gap-2">
+        <h3 className="display-type text-title">{t.tallyHeading}</h3>
         <p className="text-text-muted">{t.tallyIntro}</p>
       </div>
       <table className="w-full max-w-3xl border-collapse text-left text-label">
