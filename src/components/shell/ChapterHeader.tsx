@@ -32,11 +32,11 @@ export function ChapterTiles({ chapter, headingId }: { chapter: Chapter; heading
         <RichBlock block={chapter.why} className="text-heading text-pretty" />
       </Tile>
 
-      <Tile label={ui.sections.story} className="content-start bg-surface-default">
+      <Tile label={ui.sections.story} className="tile--line content-start">
         <RichBlocks blocks={chapter.beat} className="text-pretty" />
       </Tile>
 
-      <Tile label={ui.sections.lesson} className="content-start bg-(--accent-subtle) lg:col-span-2">
+      <Tile label={ui.sections.lesson} className="tile--line content-start lg:col-span-2">
         <p className="display-type text-heading sm:text-title">{chapter.lesson.title}</p>
         <RichBlocks blocks={chapter.lesson.body} className="max-w-[62ch] text-pretty" />
       </Tile>

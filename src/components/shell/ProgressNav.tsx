@@ -36,7 +36,10 @@ export function ProgressNav({
   const cardCount = hydrated ? challengeIds.filter((id) => earnsCard(records[id])).length : 0;
 
   return (
-    <header style={chapterStyle(current.id)} className="sticky top-0 z-40 bg-surface-canvas">
+    <header
+      style={chapterStyle(current.id)}
+      className="sticky top-0 z-40 border-b-2 border-text-default bg-surface-canvas text-text-default transition-colors duration-300"
+    >
       <div className="mx-auto flex min-h-18 max-w-[100rem] items-center gap-3 px-(--ds-space-gutter) py-2 sm:gap-4">
         <a href="#top" className="display-type hidden shrink-0 text-body 2xl:inline">
           {ui.siteTitle}

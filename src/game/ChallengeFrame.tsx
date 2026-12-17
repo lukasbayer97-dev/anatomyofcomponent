@@ -114,7 +114,7 @@ export function ChallengeFrame({
           : null;
 
   return (
-    <section aria-labelledby={`${spec.id}-title`} className="tile relative grid gap-6 bg-surface-default">
+    <section aria-labelledby={`${spec.id}-title`} className="tile tile--line relative grid gap-6">
       <Pulse trigger={pulse} />
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="grid max-w-2xl gap-2">

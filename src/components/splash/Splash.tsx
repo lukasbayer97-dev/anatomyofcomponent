@@ -6,8 +6,6 @@ import { content, type ChapterId } from "@/content";
 import { valueOf, type TokenName } from "@/tokens";
 import { springs } from "@/motion/springs";
 import { Icon } from "@/components/Icon";
-import { chapterStyle, pad2 } from "@/components/shell/accent";
-import { ChapterShape } from "@/components/shell/ChapterShape";
 import { WaveType, type WaveTypePalette, type WaveTypeScene } from "@/components/ui/wave-type";
 
 const SCENES: WaveTypeScene[] = [
@@ -56,14 +54,12 @@ const FONT = "sans-serif";
 const CYCLE_MS = 2800;
 
 /**
- * The entry screen: a black stage, like a poster wall, built from the same tiles as the story. A live type field runs through every chapter's
- * colour, the title re-sets itself through three line breaks (same words, different layout: what a component
- * has to survive), and below it the ten chapters sit as numbered colour tiles, each with its cut-out shape:
- * a map for skimmers.
+ * The cover: a black stage, like a poster wall. A live type field runs through every chapter's colour, and
+ * the title re-sets itself through three line breaks (same words, different layout: what a component has to
+ * survive). The contents follow as their own section (OverviewSection).
  */
 export function Splash() {
   const copy = content.copy.splash;
-  const { chapters, ui } = content;
   const reduced = useReducedMotion();
   const [layout, setLayout] = useState(0);
   const [font, setFont] = useState(FONT);
@@ -82,7 +78,7 @@ export function Splash() {
 
   return (
     <section id="top" aria-labelledby="splash-title" className="bg-stage-bg text-stage-text">
-      <div className="mx-auto grid max-w-[100rem] gap-(--ds-space-gutter) p-(--ds-space-gutter) pb-16">
+      <div className="mx-auto grid max-w-[100rem] gap-(--ds-space-gutter) p-(--ds-space-gutter)">
         <div className="relative isolate h-[calc(100svh-2*var(--ds-space-gutter))] min-h-[32rem]">
           <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden rounded-(--ds-radius-tile)">
             <WaveType
@@ -135,29 +131,6 @@ export function Splash() {
             </motion.div>
           </motion.div>
         </div>
-
-        <nav aria-labelledby="splash-contents" className="grid gap-(--ds-space-gutter) pt-6">
-          <h2 id="splash-contents" className="display-type text-title">
-            {copy.contents}
-          </h2>
-          <ol className="grid grid-cols-2 gap-(--ds-space-gutter) md:grid-cols-3 lg:grid-cols-5">
-            {chapters.map((c) => (
-              <li key={c.id} style={chapterStyle(c.id)} className="grid">
-                <a
-                  href={`#${c.id}`}
-                  className={`nav-tile group ${c.id === "outro" ? "border-2 border-(--on-field)" : ""}`}
-                >
-                  <ChapterShape id={c.id} className="absolute -top-[24%] -right-[10%] w-[46%]" />
-                  <span className="display-type relative text-title tabular-nums">{pad2(c.number)}</span>
-                  <span className="relative max-w-[64%] font-semibold text-pretty">
-                    <span className="sr-only">{ui.nav.chapter(c.number)}: </span>
-                    {c.title}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-import type { ChapterId } from "@/content";
+import type { SectionId } from "./accent";
 
 /**
  * One monolithic cut-out shape per chapter, in the spirit of a category system: the chapter's colour tile
@@ -6,7 +6,10 @@ import type { ChapterId } from "@/content";
  * (slightly uneven edges on purpose) and loosely say what the chapter is about. Purely decorative.
  * Drawn in currentColor on a 200 × 200 box, so they take the tile's on-field colour.
  */
-const SHAPES: Record<ChapterId, string> = {
+const SHAPES: Record<SectionId, string> = {
+  // Uneven slabs stacked like lines in a table of contents.
+  overview:
+    "M10 18l150 4-2 30-148-2zM12 64l108 2-1 30-107-1zM10 110l170-3 2 32-172 2zM14 156l84 2-2 30-82-2z",
   // A fat slab with a notch: the button before anyone decided anything.
   intro:
     "M18 62c2-16 14-24 34-25l98-3c20 0 33 9 34 27l2 74c0 19-12 29-31 30l-41 1c-8 0-12-4-14-11-2-7-6-10-12-10s-10 3-12 10c-2 7-6 11-14 11l-15-1c-19-1-29-12-30-30z",
@@ -38,7 +41,7 @@ const SHAPES: Record<ChapterId, string> = {
     "M30 12c10 0 16 6 16 16v6c22-12 50-14 76-6 18 6 36 6 56-2 8-3 14 2 14 10v78c0 8-4 13-12 16-22 9-44 10-66 3-24-8-46-6-68 6v47c0 10-6 16-16 16s-16-6-16-16V28c0-10 6-16 16-16z",
 };
 
-export function ChapterShape({ id, className = "" }: { id: ChapterId; className?: string }) {
+export function ChapterShape({ id, className = "" }: { id: SectionId; className?: string }) {
   return (
     <svg aria-hidden viewBox="0 0 200 200" className={`shape-boil ${className}`} fill="currentColor">
       <path d={SHAPES[id]} fillRule="evenodd" />

@@ -28,7 +28,10 @@ Rules:
   never traced from theirs. Shapes are decorative (aria-hidden) and only "boil" on hover, never under reduced motion.
 - The specimen button (`.ds-button`) is the protagonist, not chrome: it keeps its own tokens and never takes the page style.
 - Read .claude/skills/frontend-design before restyling: no all-caps mono labels, middle-dot meta strings or identical rounded cards.
-- Each chapter has one tile colour (color-chapter-<id>-*), set via chapterStyle(); use --field / --on-field / --accent, never a raw hue.
+- Every chapter (and the overview) is one full-bleed section with one palette (color-chapter-<id>-*): base background,
+  fg foreground, field accent, plus tones of them. chapterStyle() sets it and remaps the semantic surface/text/border
+  colours inside the section, so components just use semantic utilities. Panels inside a section are outlined
+  (`.tile--line`), not differently coloured. Never a raw hue.
 - No AI-slop patterns: no purple-blue gradients, glassmorphism, icon feature cards, sparkle/rocket
   emoji, XP/levels/badges/leaderboards, confetti. One big celebration only, in the outro.
 - Flag, don't guess: scope, story, balance or visual-direction questions go to README "Decisions for Lukas".

@@ -20,11 +20,13 @@ export function ChapterSection({
       aria-labelledby={headingId}
       data-chapter={chapter.id}
       style={chapterStyle(chapter.id)}
-      className="mx-auto grid max-w-[100rem] scroll-mt-20 gap-(--ds-space-gutter) px-(--ds-space-gutter) pt-(--ds-space-gutter) pb-16 sm:pb-24"
+      className="chapter-section scroll-mt-18"
     >
-      <ChapterTiles chapter={chapter} headingId={headingId} />
-      {lead}
-      {children}
+      <div className="mx-auto grid max-w-[100rem] gap-(--ds-space-gutter) px-(--ds-space-gutter) pt-(--ds-space-gutter) pb-20 sm:pb-28">
+        <ChapterTiles chapter={chapter} headingId={headingId} />
+        {lead}
+        {children}
+      </div>
     </section>
   );
 }

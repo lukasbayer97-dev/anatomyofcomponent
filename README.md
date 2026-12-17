@@ -121,6 +121,8 @@ These change the story, scope, game balance or visual direction, so I haven't de
     - a) **Keep the reading parts on the light ground** and only the splash on black. b) Put the whole page on black like the reference: stronger, but long lesson text on black is harder to read, and dark mode would lose its point.
     - The shapes are mine and only roughly sketched. If you want them to really carry meaning (or to animate between chapters as the button grows), that's a design pass worth doing in Figma first.
 
+13. **One palette per section.** Every chapter, and the contents, is now its own full-bleed section with one base background (a light tone of the chapter hue, a deep one in dark mode), one foreground (ink, or near-white in dark mode) and one accent (the saturated tile colour, used for the opener block, the shape, the result and the selected states). Panels inside are outlined in the foreground instead of being white cards. The cover stays the black stage. Open: a) **keep the bases light** (current; long reading stays easy), b) make the bases the saturated accent itself, like the reference, and the opener blocks ink. Bolder, but the challenge specimens (blue buttons) would clash on red, orange and purple.
+
 ## Credits
 
 - Direction for the colour blocks, black stage and per-category shapes after ILLO Studio's Storytel visual system (Behance). Reference only: no shapes, artwork or text are copied.

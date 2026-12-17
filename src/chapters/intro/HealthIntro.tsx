@@ -15,7 +15,7 @@ export function HealthIntro() {
   const setPace = useGame((s) => s.setPace);
 
   return (
-    <div className="tile grid gap-10 bg-surface-default lg:grid-cols-2">
+    <div className="tile tile--line grid gap-10 lg:grid-cols-2">
       <div className="grid content-start gap-4">
         <h3 className="display-type text-title">{t.healthHeading}</h3>
         <HealthMeter size="large" />

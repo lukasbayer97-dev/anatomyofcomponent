@@ -64,9 +64,9 @@ export function TokenFlow() {
     : undefined;
 
   return (
-    <div className="grid gap-6">
+    <div className="tile tile--line grid gap-6">
       <div className="grid gap-2">
-        <h3 className="text-heading font-semibold">{t.heading}</h3>
+        <h3 className="display-type text-title">{t.heading}</h3>
         <p className="max-w-2xl text-pretty text-text-muted">{t.intro}</p>
       </div>
 

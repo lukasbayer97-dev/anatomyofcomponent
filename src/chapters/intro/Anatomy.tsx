@@ -31,9 +31,9 @@ export function Anatomy() {
   const mode = modeKey(theme, "cobalt");
 
   return (
-    <div className="tile grid content-start gap-6 bg-surface-default">
+    <div className="tile tile--line grid content-start gap-6">
       <LayoutGroup>
-        <div className="grid min-h-72 place-items-center rounded-card bg-surface-canvas px-4 py-10">
+        <div className="grid min-h-72 place-items-center bg-surface-sunken px-4 py-10">
           <p className="sr-only" aria-live="polite">
             {exploded ? t.srExploded : t.srAssembled}
           </p>

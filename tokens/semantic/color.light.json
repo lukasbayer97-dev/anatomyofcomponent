@@ -235,145 +235,333 @@
       }
     },
     "chapter": {
-      "$description": "One main color per chapter. field is a flat tile fill with on-field text (ink on colour, white on ink); ink is the chapter's text accent on the canvas; tint is a quiet chapter-colored surface.",
+      "$description": "Every chapter is one section with one palette: base background, fg foreground, field accent (plus tones of them). chapterStyle() maps these onto the page's semantic colours for the section.",
       "intro": {
-        "field": {
-          "$value": "{color.tile.orange}"
+        "base": {
+          "$value": "{color.ember.100}",
+          "$description": "The section background."
         },
-        "on-field": {
-          "$value": "{color.ink}"
+        "fg": {
+          "$value": "{color.ink}",
+          "$description": "Every text and hairline in the section."
         },
-        "ink": {
-          "$value": "{color.ember.700}"
+        "muted": {
+          "$value": "{color.ember.800}",
+          "$description": "Secondary text: a darker (or lighter) tone of the chapter hue."
         },
         "tint": {
-          "$value": "{color.ember.50}"
+          "$value": "{color.ember.200}",
+          "$description": "A sunken panel, one step from the base."
+        },
+        "line": {
+          "$value": "{color.ember.300}",
+          "$description": "Quiet dividers."
+        },
+        "line-strong": {
+          "$value": "{color.ember.700}",
+          "$description": "Interactive borders (3:1 on the base)."
+        },
+        "ink": {
+          "$value": "{color.ember.700}",
+          "$description": "Accent as text or a line, readable on the base."
+        },
+        "field": {
+          "$value": "{color.tile.orange}",
+          "$description": "The accent: the chapter's saturated tile colour, as a fill."
+        },
+        "on-field": {
+          "$value": "{color.ink}",
+          "$description": "Text and shapes on the accent."
         }
       },
       "audit": {
+        "base": {
+          "$value": "{color.red.100}"
+        },
+        "fg": {
+          "$value": "{color.ink}"
+        },
+        "muted": {
+          "$value": "{color.red.800}"
+        },
+        "tint": {
+          "$value": "{color.red.200}"
+        },
+        "line": {
+          "$value": "{color.red.300}"
+        },
+        "line-strong": {
+          "$value": "{color.red.700}"
+        },
+        "ink": {
+          "$value": "{color.red.700}"
+        },
         "field": {
           "$value": "{color.tile.red}"
         },
         "on-field": {
           "$value": "{color.ink}"
-        },
-        "ink": {
-          "$value": "{color.red.700}"
-        },
-        "tint": {
-          "$value": "{color.red.50}"
         }
       },
       "foundations": {
+        "base": {
+          "$value": "{color.amber.100}"
+        },
+        "fg": {
+          "$value": "{color.ink}"
+        },
+        "muted": {
+          "$value": "{color.amber.800}"
+        },
+        "tint": {
+          "$value": "{color.amber.200}"
+        },
+        "line": {
+          "$value": "{color.amber.300}"
+        },
+        "line-strong": {
+          "$value": "{color.amber.700}"
+        },
+        "ink": {
+          "$value": "{color.amber.700}"
+        },
         "field": {
           "$value": "{color.tile.amber}"
         },
         "on-field": {
           "$value": "{color.ink}"
-        },
-        "ink": {
-          "$value": "{color.amber.700}"
-        },
-        "tint": {
-          "$value": "{color.amber.50}"
         }
       },
       "tokens": {
+        "base": {
+          "$value": "{color.teal.100}"
+        },
+        "fg": {
+          "$value": "{color.ink}"
+        },
+        "muted": {
+          "$value": "{color.teal.800}"
+        },
+        "tint": {
+          "$value": "{color.teal.200}"
+        },
+        "line": {
+          "$value": "{color.teal.300}"
+        },
+        "line-strong": {
+          "$value": "{color.teal.700}"
+        },
+        "ink": {
+          "$value": "{color.teal.700}"
+        },
         "field": {
           "$value": "{color.tile.teal}"
         },
         "on-field": {
           "$value": "{color.ink}"
-        },
-        "ink": {
-          "$value": "{color.teal.700}"
-        },
-        "tint": {
-          "$value": "{color.teal.50}"
         }
       },
       "atoms": {
+        "base": {
+          "$value": "{color.violet.100}"
+        },
+        "fg": {
+          "$value": "{color.ink}"
+        },
+        "muted": {
+          "$value": "{color.violet.800}"
+        },
+        "tint": {
+          "$value": "{color.violet.200}"
+        },
+        "line": {
+          "$value": "{color.violet.300}"
+        },
+        "line-strong": {
+          "$value": "{color.violet.700}"
+        },
+        "ink": {
+          "$value": "{color.violet.700}"
+        },
         "field": {
           "$value": "{color.tile.purple}"
         },
         "on-field": {
           "$value": "{color.ink}"
-        },
-        "ink": {
-          "$value": "{color.violet.700}"
-        },
-        "tint": {
-          "$value": "{color.violet.50}"
         }
       },
       "molecules": {
+        "base": {
+          "$value": "{color.green.100}"
+        },
+        "fg": {
+          "$value": "{color.ink}"
+        },
+        "muted": {
+          "$value": "{color.green.800}"
+        },
+        "tint": {
+          "$value": "{color.green.200}"
+        },
+        "line": {
+          "$value": "{color.green.300}"
+        },
+        "line-strong": {
+          "$value": "{color.green.700}"
+        },
+        "ink": {
+          "$value": "{color.green.700}"
+        },
         "field": {
           "$value": "{color.tile.green}"
         },
         "on-field": {
           "$value": "{color.ink}"
-        },
-        "ink": {
-          "$value": "{color.green.700}"
-        },
-        "tint": {
-          "$value": "{color.green.50}"
         }
       },
       "organisms": {
+        "base": {
+          "$value": "{color.plum.100}"
+        },
+        "fg": {
+          "$value": "{color.ink}"
+        },
+        "muted": {
+          "$value": "{color.plum.800}"
+        },
+        "tint": {
+          "$value": "{color.plum.200}"
+        },
+        "line": {
+          "$value": "{color.plum.300}"
+        },
+        "line-strong": {
+          "$value": "{color.plum.700}"
+        },
+        "ink": {
+          "$value": "{color.plum.700}"
+        },
         "field": {
           "$value": "{color.tile.lilac}"
         },
         "on-field": {
           "$value": "{color.ink}"
-        },
-        "ink": {
-          "$value": "{color.plum.700}"
-        },
-        "tint": {
-          "$value": "{color.plum.50}"
         }
       },
       "templates": {
+        "base": {
+          "$value": "{color.blue.100}"
+        },
+        "fg": {
+          "$value": "{color.ink}"
+        },
+        "muted": {
+          "$value": "{color.blue.800}"
+        },
+        "tint": {
+          "$value": "{color.blue.200}"
+        },
+        "line": {
+          "$value": "{color.blue.300}"
+        },
+        "line-strong": {
+          "$value": "{color.blue.700}"
+        },
+        "ink": {
+          "$value": "{color.blue.700}"
+        },
         "field": {
           "$value": "{color.tile.blue}"
         },
         "on-field": {
           "$value": "{color.ink}"
-        },
-        "ink": {
-          "$value": "{color.blue.700}"
-        },
-        "tint": {
-          "$value": "{color.blue.50}"
         }
       },
       "living": {
+        "base": {
+          "$value": "{color.magenta.100}"
+        },
+        "fg": {
+          "$value": "{color.ink}"
+        },
+        "muted": {
+          "$value": "{color.magenta.800}"
+        },
+        "tint": {
+          "$value": "{color.magenta.200}"
+        },
+        "line": {
+          "$value": "{color.magenta.300}"
+        },
+        "line-strong": {
+          "$value": "{color.magenta.700}"
+        },
+        "ink": {
+          "$value": "{color.magenta.700}"
+        },
         "field": {
           "$value": "{color.tile.pink}"
         },
         "on-field": {
           "$value": "{color.ink}"
-        },
-        "ink": {
-          "$value": "{color.magenta.700}"
-        },
-        "tint": {
-          "$value": "{color.magenta.50}"
         }
       },
       "outro": {
+        "base": {
+          "$value": "{color.ink}"
+        },
+        "fg": {
+          "$value": "{color.white}"
+        },
+        "muted": {
+          "$value": "{color.neutral.300}"
+        },
+        "tint": {
+          "$value": "{color.neutral.900}"
+        },
+        "line": {
+          "$value": "{color.neutral.800}"
+        },
+        "line-strong": {
+          "$value": "{color.neutral.400}"
+        },
+        "ink": {
+          "$value": "{color.neutral.200}"
+        },
+        "field": {
+          "$value": "{color.white}"
+        },
+        "on-field": {
+          "$value": "{color.ink}"
+        }
+      },
+      "overview": {
+        "base": {
+          "$value": "{color.neutral.100}"
+        },
+        "fg": {
+          "$value": "{color.ink}"
+        },
+        "muted": {
+          "$value": "{color.neutral.800}"
+        },
+        "tint": {
+          "$value": "{color.neutral.200}"
+        },
+        "line": {
+          "$value": "{color.neutral.300}"
+        },
+        "line-strong": {
+          "$value": "{color.neutral.700}"
+        },
+        "ink": {
+          "$value": "{color.ink}"
+        },
         "field": {
           "$value": "{color.ink}"
         },
         "on-field": {
           "$value": "{color.white}"
-        },
-        "ink": {
-          "$value": "{color.neutral.900}"
-        },
-        "tint": {
-          "$value": "{color.neutral.50}"
         }
       }
     },

@@ -15,7 +15,7 @@ export function ChapterStub({ chapter }: { chapter: Chapter }) {
       {spec && (
         <section
           aria-labelledby={`${spec.id}-spec`}
-          className="tile grid gap-6 border-2 border-dashed border-border-default bg-surface-default"
+          className="tile grid gap-6 border-2 border-dashed border-text-default"
         >
           <header className="grid gap-1">
             <p className="justify-self-start rounded-pill border-2 border-current px-2.5 py-0.5 text-label font-semibold">
@@ -52,8 +52,8 @@ export function ChapterStub({ chapter }: { chapter: Chapter }) {
         </section>
       )}
       {chapter.flags && chapter.flags.length > 0 && (
-        <aside aria-label={ui.stub.flags} className="tile grid gap-2 bg-surface-default">
-          <p className="text-label font-semibold text-wayfinding-annotation-strong">{ui.stub.flags}</p>
+        <aside aria-label={ui.stub.flags} className="tile tile--line grid gap-2">
+          <p className="text-label font-semibold">{ui.stub.flags}</p>
           <ul className="grid max-w-3xl list-disc gap-1 pl-5 text-label text-text-muted">
             {chapter.flags.map((f) => (
               <li key={f}>{f}</li>
