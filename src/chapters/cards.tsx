@@ -45,8 +45,7 @@ export const cardVisuals: Partial<Record<string, ComponentType<{ record?: Challe
           ))}
         </div>
         <p className="font-mono text-caption text-text-muted">
-          4 pt scale · secondary text{" "}
-          {record?.stats?.ratio ? `${record.stats.ratio.toFixed(2)}:1` : "≥ 4.5:1"}
+          4 pt scale, secondary text {record?.stats?.ratio ? `${record.stats.ratio.toFixed(2)}:1` : "≥ 4.5:1"}
         </p>
         <p className="sr-only">Spacing scale: {SCALE.map((s) => s.px).join(", ")} pixels.</p>
       </div>

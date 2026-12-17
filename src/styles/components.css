@@ -283,8 +283,28 @@
   .tile--line {
     border: var(--ds-border-width-thick) solid var(--ds-color-text-default);
   }
+  /* The opener poster fills the first screen under the nav. */
+  .chapter-opener {
+    min-height: calc(100svh - 18 * var(--ds-space-1) - var(--ds-space-gutter));
+    padding-bottom: var(--ds-space-gutter);
+  }
+  /* The giant outlined chapter number behind the opener, after the Stride step numbers. */
+  .outline-number {
+    font-size: min(28vw, 42svh);
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: var(--ds-border-width-thick) var(--ds-color-text-default);
+  }
+  /* Shapes are ink on the chapter colour; in dark mode they take the chapter colour on the deep base. */
+  .chapter-shape {
+    color: var(--ds-color-text-default);
+  }
+  [data-theme="dark"] .chapter-shape {
+    color: var(--swatch);
+  }
   /* A chapter section: full-bleed, one base background, one foreground. */
   .chapter-section {
+    min-height: 100svh;
     background: var(--base);
     color: var(--fg);
   }
@@ -302,4 +322,40 @@
     position: absolute;
     inset: 0;
   }
+}
+
+/* Unlayered on purpose: it has to beat the token chain that .ds-scope re-declares (also unlayered). */
+/*
+ * The specimen button speaks each chapter's language: a pill in the section foreground with the section
+ * colour as its label (both pairs are AA-checked). Light-themed specimen cards always use ink and the
+ * chapter colour. Specimens whose brand is the lesson (the token chapter) carry data-own-brand and keep
+ * their own tokens.
+ */
+.chapter-section,
+.chapter-section .ds-scope:not([data-own-brand]) {
+  --ds-button-bg-default: var(--fg);
+  --ds-button-bg-hover: var(--muted);
+  --ds-button-bg-active: var(--fg);
+  --ds-button-fg-default: var(--base);
+  --ds-button-radius: var(--ds-radius-pill);
+  --ds-button-elevation: none;
+  --ds-button-focus-ring-color: var(--fg);
+  --ds-button-secondary-bg-default: transparent;
+  --ds-button-secondary-bg-hover: var(--accent-subtle);
+  --ds-button-secondary-border: var(--fg);
+  --ds-button-secondary-fg: var(--fg);
+  --ds-button-tertiary-fg: var(--fg);
+  --ds-button-tertiary-bg-hover: var(--accent-subtle);
+}
+.chapter-section .ds-scope[data-theme="light"]:not([data-own-brand]) {
+  --ds-button-bg-default: var(--ds-color-ink);
+  --ds-button-bg-hover: var(--ds-color-ink);
+  --ds-button-bg-active: var(--ds-color-ink);
+  --ds-button-fg-default: var(--swatch);
+  --ds-button-focus-ring-color: var(--ds-color-ink);
+  --ds-button-secondary-bg-hover: transparent;
+  --ds-button-secondary-border: var(--ds-color-ink);
+  --ds-button-secondary-fg: var(--ds-color-ink);
+  --ds-button-tertiary-fg: var(--ds-color-ink);
+  --ds-button-tertiary-bg-hover: transparent;
 }

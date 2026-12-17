@@ -34,7 +34,7 @@ export const messyButtons: MessyButton[] = [
     label: "Save",
     foundOn: "Settings",
     intent: "primary",
-    spec: "#2C64D2 · r8 · 600",
+    spec: "#2C64D2, r8, 600",
     style: {
       ...base,
       background: "#2C64D2",
@@ -51,7 +51,7 @@ export const messyButtons: MessyButton[] = [
     label: "Submit",
     foundOn: "Order form",
     intent: "primary",
-    spec: "#2D65D3 · r4 · 500",
+    spec: "#2D65D3, r4, 500",
     style: {
       ...base,
       background: "#2D65D3",
@@ -69,7 +69,7 @@ export const messyButtons: MessyButton[] = [
     label: "Save changes",
     foundOn: "Supplier profile",
     intent: "primary",
-    spec: "#2C64D2 · pill · 600",
+    spec: "#2C64D2, pill, 600",
     style: {
       ...base,
       background: "#2C64D2",
@@ -86,7 +86,7 @@ export const messyButtons: MessyButton[] = [
     label: "CONTINUE",
     foundOn: "Onboarding",
     intent: "primary",
-    spec: "#3070D8 · r6 · 700 · caps",
+    spec: "#3070D8, r6, 700, caps",
     style: {
       ...base,
       background: "#3070D8",
@@ -105,7 +105,7 @@ export const messyButtons: MessyButton[] = [
     label: "OK",
     foundOn: "Confirm dialog",
     intent: "primary",
-    spec: "#2C64D2 · r8 · 6/12",
+    spec: "#2C64D2, r8, 6/12",
     style: {
       ...base,
       background: "#2C64D2",
@@ -123,7 +123,7 @@ export const messyButtons: MessyButton[] = [
     label: "Speichern",
     foundOn: "German admin area",
     intent: "primary",
-    spec: "#1F4FB8 · r8 · shadow",
+    spec: "#1F4FB8, r8, shadow",
     style: {
       ...base,
       background: "#1F4FB8",
@@ -142,7 +142,7 @@ export const messyButtons: MessyButton[] = [
     label: "Create order",
     foundOn: "Dashboard",
     intent: "primary",
-    spec: "#2C64D2 · r6 · + icon",
+    spec: "#2C64D2, r6, + icon",
     style: {
       ...base,
       background: "#2C64D2",
@@ -159,7 +159,7 @@ export const messyButtons: MessyButton[] = [
     label: "Cancel",
     foundOn: "Order form",
     intent: "secondary",
-    spec: "white · 1px #C4C4C4",
+    spec: "white, 1px #C4C4C4",
     style: {
       ...base,
       background: "#FFFFFF",
@@ -178,7 +178,7 @@ export const messyButtons: MessyButton[] = [
     label: "Back",
     foundOn: "Onboarding",
     intent: "secondary",
-    spec: "white · 2px #2C64D2",
+    spec: "white, 2px #2C64D2",
     style: {
       ...base,
       background: "#FFFFFF",
@@ -196,7 +196,7 @@ export const messyButtons: MessyButton[] = [
     label: "Export",
     foundOn: "Reports",
     intent: "secondary",
-    spec: "#E4E4E1 · no border",
+    spec: "#E4E4E1, no border",
     style: {
       ...base,
       background: "#E4E4E1",
@@ -213,7 +213,7 @@ export const messyButtons: MessyButton[] = [
     label: "Show details",
     foundOn: "Order list",
     intent: "ghost",
-    spec: "text only · #2C64D2",
+    spec: "text only, #2C64D2",
     style: {
       ...base,
       background: "transparent",
@@ -231,7 +231,7 @@ export const messyButtons: MessyButton[] = [
     label: "Skip",
     foundOn: "Onboarding",
     intent: "ghost",
-    spec: "text only · #777777",
+    spec: "text only, #777777",
     style: {
       ...base,
       background: "transparent",
@@ -250,7 +250,7 @@ export const messyButtons: MessyButton[] = [
     label: "Delete",
     foundOn: "Supplier profile",
     intent: "destructive",
-    spec: "#D93025 · r8",
+    spec: "#D93025, r8",
     style: {
       ...base,
       background: "#D93025",
@@ -268,7 +268,7 @@ export const messyButtons: MessyButton[] = [
     label: "Remove supplier",
     foundOn: "Admin",
     intent: "destructive",
-    spec: "white · red text + border",
+    spec: "white, red text + border",
     style: {
       ...base,
       background: "#FFFFFF",

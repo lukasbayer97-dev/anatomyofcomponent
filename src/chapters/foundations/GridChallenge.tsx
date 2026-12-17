@@ -124,7 +124,7 @@ export function GridChallenge({ onComplete, onFeedback, solutionRevealed, onSolu
         brand="cobalt"
         role="img"
         aria-label={t.specimenLabel(GAPS.map((g) => `${t.gaps[g.id].label} ${gaps[g.id]}px`).join(", "))}
-        className="relative justify-self-center rounded-card border border-border-default shadow-raised lg:sticky lg:top-28 lg:justify-self-stretch"
+        className="relative justify-self-center rounded-card border-2 border-text-default lg:sticky lg:top-28 lg:justify-self-stretch"
       >
         <motion.div
           initial={false}

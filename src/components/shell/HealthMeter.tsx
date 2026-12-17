@@ -47,6 +47,25 @@ export function HealthMeter({ size = "compact" }: { size?: "compact" | "large" }
   }, [value, reduce, mv]);
 
   const large = size === "large";
+  if (!large) {
+    // In the nav: a plain pill, label and number, like every other chip up there.
+    return (
+      <div
+        role="meter"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={value}
+        aria-valuetext={`${value}%`}
+        aria-label={content.ui.health.label}
+        title={content.ui.health.description}
+        className="relative hidden h-10 shrink-0 items-center gap-2 rounded-pill border-2 border-current px-4 text-label font-semibold sm:inline-flex"
+      >
+        <span className="hidden lg:inline">{content.ui.health.label}</span>
+        <span className="font-mono tabular-nums">{shown}%</span>
+        <Pulse trigger={pulse} />
+      </div>
+    );
+  }
   return (
     <div
       role="meter"
@@ -55,14 +74,10 @@ export function HealthMeter({ size = "compact" }: { size?: "compact" | "large" }
       aria-valuenow={value}
       aria-valuetext={`${value}%`}
       aria-label={content.ui.health.label}
-      className={`flex items-center gap-3 ${large ? "w-full max-w-md" : "shrink-0"}`}
+      className="flex w-full max-w-md items-center gap-3"
     >
-      <span className={`text-caption text-text-muted ${large ? "sr-only" : "hidden 2xl:inline"}`}>
-        {content.ui.health.label}
-      </span>
-      <span
-        className={`relative block overflow-hidden rounded-pill bg-surface-sunken ${large ? "h-3 flex-1" : "hidden h-2 w-20 sm:block lg:w-28"}`}
-      >
+      <span className="sr-only">{content.ui.health.label}</span>
+      <span className="relative block h-3 flex-1 overflow-hidden rounded-pill bg-surface-sunken">
         <motion.span className="absolute inset-y-0 left-0 rounded-pill bg-text-default" style={{ width }} />
         {/* quarter ticks, like a ruler */}
         {[25, 50, 75].map((t) => (

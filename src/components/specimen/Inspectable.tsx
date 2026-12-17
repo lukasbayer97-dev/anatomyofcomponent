@@ -64,7 +64,7 @@ export function Inspectable({
                 placement === "bottom" ? "bottom-full" : "top-full"
               }`}
             />
-            <span className="block rounded-card border border-wayfinding-annotation-line bg-surface-raised p-3 text-left text-text-default shadow-overlay">
+            <span className="block rounded-card border-2 border-text-default bg-surface-raised p-3 text-left text-text-default">
               <span className="annotation-label mb-2">{label}</span>
               <span className="flex flex-col gap-3">
                 {tokens.map((t) => (

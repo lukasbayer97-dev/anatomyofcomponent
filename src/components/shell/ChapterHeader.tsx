@@ -6,41 +6,49 @@ import { pad2 } from "./accent";
 import { ChapterShape } from "./ChapterShape";
 
 /**
- * The chapter opener as a row of tiles. The big tile in the chapter's colour says where I am (number,
- * title, promise) and carries the chapter's cut-out shape; the ink tile next to it says why it matters. Below it, the story and the lesson.
- * Skimmers read the coloured tile and the ink tile and can move on.
+ * The chapter opener, a poster that fills the first screen: a giant outlined chapter number and the chapter's
+ * cut-out shape behind, the title and promise at the bottom (where am I), and the ink tile beside them (why
+ * it matters). Skimmers read this screen and move on. Below the fold: the story and the lesson.
  */
 export function ChapterTiles({ chapter, headingId }: { chapter: Chapter; headingId: string }) {
   const { ui } = content;
   return (
-    <div className="grid gap-(--ds-space-gutter) lg:grid-cols-3">
-      <header className="tile group relative isolate grid min-h-[22rem] content-between gap-10 overflow-hidden bg-(--field) text-(--on-field) lg:col-span-2">
-        <ChapterShape id={chapter.id} className="absolute -top-[14%] -right-[3%] -z-10 w-[min(34%,17rem)]" />
-        <p aria-hidden className="display-type text-display tabular-nums lg:text-poster">
+    <>
+      <header className="chapter-opener group relative isolate grid grid-cols-[minmax(0,1fr)] content-end gap-(--ds-space-gutter) lg:grid-cols-3 lg:items-end">
+        <p aria-hidden className="outline-number display-type absolute top-0 left-0 -z-10 tabular-nums">
           {pad2(chapter.number)}
         </p>
-        <div className="grid gap-4">
-          <h2 id={headingId} className="display-type max-w-[18ch] text-title text-balance sm:text-display">
+        <ChapterShape
+          id={chapter.id}
+          className="chapter-shape absolute top-0 right-0 -z-10 w-[min(48%,32rem,52svh)]"
+        />
+        <div className="grid gap-5 pt-[30svh] lg:col-span-2">
+          <h2
+            id={headingId}
+            className="display-type max-w-[14ch] text-title text-balance min-[420px]:text-display lg:text-poster"
+          >
             <span className="sr-only">{ui.nav.chapter(chapter.number)}: </span>
             {chapter.title}
           </h2>
-          <p className="max-w-[46ch] text-heading text-pretty">{chapter.promise}</p>
+          <p className="max-w-[40ch] text-heading text-pretty sm:text-title sm:leading-snug">
+            {chapter.promise}
+          </p>
         </div>
+        <Tile label={ui.sections.why} className="content-end bg-surface-inverse text-text-inverse">
+          <RichBlock block={chapter.why} className="text-heading text-pretty" />
+        </Tile>
       </header>
 
-      <Tile label={ui.sections.why} className="content-end bg-surface-inverse text-text-inverse">
-        <RichBlock block={chapter.why} className="text-heading text-pretty" />
-      </Tile>
-
-      <Tile label={ui.sections.story} className="tile--line content-start">
-        <RichBlocks blocks={chapter.beat} className="text-pretty" />
-      </Tile>
-
-      <Tile label={ui.sections.lesson} className="tile--line content-start lg:col-span-2">
-        <p className="display-type text-heading sm:text-title">{chapter.lesson.title}</p>
-        <RichBlocks blocks={chapter.lesson.body} className="max-w-[62ch] text-pretty" />
-      </Tile>
-    </div>
+      <div className="grid gap-(--ds-space-gutter) lg:grid-cols-3">
+        <Tile label={ui.sections.story} className="tile--line content-start">
+          <RichBlocks blocks={chapter.beat} className="text-pretty" />
+        </Tile>
+        <Tile label={ui.sections.lesson} className="tile--line content-start lg:col-span-2">
+          <p className="display-type text-heading sm:text-title">{chapter.lesson.title}</p>
+          <RichBlocks blocks={chapter.lesson.body} className="max-w-[62ch] text-pretty" />
+        </Tile>
+      </div>
+    </>
   );
 }
 

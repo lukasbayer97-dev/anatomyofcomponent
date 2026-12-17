@@ -171,6 +171,7 @@ export function TokenFlow() {
         <li className="grid content-start gap-3 rounded-card border border-border-default p-4">
           <p className="text-label font-semibold">{t.result}</p>
           <DsScope
+            data-own-brand
             theme={activeTheme}
             brand={brand}
             overrides={scopeOverrides}

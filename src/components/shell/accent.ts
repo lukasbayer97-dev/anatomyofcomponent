@@ -27,6 +27,7 @@ export function chapterStyle(id: SectionId): CSSProperties {
     ["--field" as string]: v("field"),
     ["--on-field" as string]: v("on-field"),
     ["--swatch" as string]: v("swatch"),
+    ["--muted" as string]: v("muted"),
     ["--on-swatch" as string]: v("on-swatch"),
     ["--ds-color-surface-canvas" as string]: v("base"),
     ["--ds-color-surface-default" as string]: v("base"),
@@ -40,6 +41,10 @@ export function chapterStyle(id: SectionId): CSSProperties {
     ["--ds-color-border-strong" as string]: v("line-strong"),
     // The brand focus ring can vanish on a chapter's colour; the section foreground always reads on its base.
     ["--ds-color-focus-ring" as string]: v("fg"),
+    // Annotation labels and lines follow the section too: ink labels on white, ink lines.
+    ["--ds-color-wayfinding-annotation-strong" as string]: v("fg"),
+    ["--ds-color-wayfinding-annotation-line" as string]: v("fg"),
+    ["--ds-color-wayfinding-annotation-subtle" as string]: v("base"),
   };
 }
 

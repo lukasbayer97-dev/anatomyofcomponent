@@ -9,9 +9,9 @@ export const introCopy = {
     "The button taken apart into four layers: focus ring, container, icon and label. Each layer has an annotation listing its specs.",
   anatomyIntro: "Four parts, each with its own rules. Hover or focus a label to see the tokens behind it.",
   layers: {
-    ring: { name: "Focus ring", spec: "2px · 2px offset · only on keyboard focus" },
-    container: { name: "Container", spec: "radius 8 · padding 12 / 20 · min height 48" },
-    icon: { name: "Icon", spec: "20px · 8px gap · inherits label color" },
+    ring: { name: "Focus ring", spec: "2px, 2px offset, only on keyboard focus" },
+    container: { name: "Container", spec: "radius pill, padding 12 / 20, min height 48" },
+    icon: { name: "Icon", spec: "20px, 8px gap, inherits label color" },
     label: { name: "Label", spec: "Host Grotesk, 16px, semibold" },
   },
   tallyHeading: "Count the decisions",

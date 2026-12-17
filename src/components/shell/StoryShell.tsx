@@ -58,7 +58,7 @@ export function StoryShell({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <ProgressNav active={active} onNavigate={go} />
+      <ProgressNav active={active} />
       <main id="story" tabIndex={-1} className="outline-none">
         {children}
       </main>

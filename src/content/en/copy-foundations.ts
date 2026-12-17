@@ -38,7 +38,7 @@ export const foundationsCopy = {
     `${name} is ${ratio}: very readable, though so dark it barely steps back from the title. A fine choice, just a strong one.`,
   card: {
     title: "Northwind Components",
-    meta: "Supplier · Hamburg · 42 open orders",
+    meta: "Supplier, Hamburg, 42 open orders",
     body: "Delivers fasteners and small parts. Average delivery time 3.2 days, rated 4.6 by the purchasing team.",
     primary: "Open supplier",
     secondary: "Message",

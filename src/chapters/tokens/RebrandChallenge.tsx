@@ -157,7 +157,7 @@ export function RebrandChallenge({
             </h4>
             <Counter value={changed.size} total={TOTAL} files={filesTouched} label={t.valuesLabel} />
           </header>
-          <DsScope theme="light" brand="cobalt" className="rounded-card">
+          <DsScope data-own-brand theme="light" brand="cobalt" className="rounded-card">
             <MiniOrderScreen paint={hardPaint} label={t.previewLabel(t.hardTitle, changed.size, TOTAL)} />
           </DsScope>
 
@@ -251,7 +251,7 @@ export function RebrandChallenge({
             </h4>
             <Counter value={tokensDone ? 1 : 0} total={1} files={tokensDone ? 1 : 0} label={t.aliasLabel} />
           </header>
-          <DsScope theme="light" brand={brand} className="rounded-card">
+          <DsScope data-own-brand theme="light" brand={brand} className="rounded-card">
             <MiniOrderScreen paint={tokenPaint} label={t.previewLabel(t.tokenTitle, tokensDone ? 1 : 0, 1)} />
           </DsScope>
           <fieldset className="grid gap-3 rounded-card border border-border-default bg-surface-canvas p-3">

@@ -4,7 +4,7 @@ import { content } from "@/content";
 /** A visible placeholder for a story only Lukas can tell. Deliberately impossible to miss. */
 export function TodoNote({ text }: { text: string }) {
   return (
-    <span className="my-1 block rounded-card border border-dashed border-wayfinding-annotation-line bg-wayfinding-annotation-subtle px-3 py-2 text-label text-wayfinding-annotation-strong">
+    <span className="my-1 block border-2 border-dashed border-current px-3 py-2 text-label">
       <span className="font-mono font-medium">TODO(Lukas):</span> {text}
       <span className="sr-only"> ({content.ui.todo})</span>
     </span>

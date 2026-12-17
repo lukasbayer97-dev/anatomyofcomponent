@@ -26,8 +26,13 @@ Rules:
 - Second reference, layered on top: ILLO's Storytel visual system (Behance). Square-cornered colour blocks, a black
   stage for the splash (`color-stage-*`), and one abstract cut-out shape per chapter (`ChapterShape`), drawn by us,
   never traced from theirs. Shapes are decorative (aria-hidden) and only "boil" on hover, never under reduced motion.
-- The specimen button (`.ds-button`) is the protagonist, not chrome: it keeps its own tokens and never takes the page style.
+- The specimen button (`.ds-button`) follows each chapter (Lukas, Dec 2026): an ink pill with the chapter colour as
+  its label, set unlayered in components.css. Only specimens whose brand is the lesson (`DsScope data-own-brand`,
+  the token chapter) keep their own tokens.
 - Read .claude/skills/frontend-design before restyling: no all-caps mono labels, middle-dot meta strings or identical rounded cards.
+- Every chapter (and the contents) fills at least the viewport; its opener is a full-screen poster (outlined number,
+  shape, title, ink "why" tile). The nav is the wordmark, one outlined pill of chapter numbers, and plain pills.
+  Unbuilt challenges are one outlined tile with the plan folded in <details>; open questions render in dev only.
 - Every chapter (and the overview) is one full-bleed section with one palette (color-chapter-<id>-*): base background,
   fg foreground, field accent, plus tones of them. chapterStyle() sets it and remaps the semantic surface/text/border
   colours inside the section, so components just use semantic utilities. Panels inside a section are outlined
