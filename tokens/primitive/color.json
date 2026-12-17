@@ -323,6 +323,42 @@
       "950": {
         "$value": "#002235"
       },
+      "$description": "Info feedback."
+    },
+    "plum": {
+      "50": {
+        "$value": "#FEF2FF"
+      },
+      "100": {
+        "$value": "#FEE0FF"
+      },
+      "200": {
+        "$value": "#F5C2F7"
+      },
+      "300": {
+        "$value": "#E49DE8"
+      },
+      "400": {
+        "$value": "#CC7BD1"
+      },
+      "500": {
+        "$value": "#AF60B4"
+      },
+      "600": {
+        "$value": "#944A98"
+      },
+      "700": {
+        "$value": "#7A3B7F"
+      },
+      "800": {
+        "$value": "#622C66"
+      },
+      "900": {
+        "$value": "#491F4C"
+      },
+      "950": {
+        "$value": "#301032"
+      },
       "$description": "Wayfinding: organisms."
     },
     "slate": {

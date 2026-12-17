@@ -202,13 +202,13 @@
       },
       "organism": {
         "strong": {
-          "$value": "{color.sky.600}"
+          "$value": "{color.plum.600}"
         },
         "subtle": {
-          "$value": "{color.sky.50}"
+          "$value": "{color.plum.50}"
         },
         "line": {
-          "$value": "{color.sky.500}"
+          "$value": "{color.plum.500}"
         }
       },
       "template": {
@@ -322,16 +322,16 @@
       },
       "organisms": {
         "field": {
-          "$value": "{color.sky.700}"
+          "$value": "{color.plum.700}"
         },
         "on-field": {
-          "$value": "{color.sky.50}"
+          "$value": "{color.plum.50}"
         },
         "ink": {
-          "$value": "{color.sky.700}"
+          "$value": "{color.plum.700}"
         },
         "tint": {
-          "$value": "{color.sky.50}"
+          "$value": "{color.plum.50}"
         }
       },
       "templates": {

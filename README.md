@@ -100,7 +100,7 @@ These change the story, scope, game balance or visual direction, so I haven't de
    - a) **Keep it inside primitive (current).**
    - b) Call it a fourth "brand" tier: more accurate, but the lesson is less simple.
 5. **Wayfinding palette** (updated). You asked for a main color per chapter, so the chapter colors are now the main color system, and the tier and level colors match them where they overlap. Two things are still open:
-   - Intro (blue) and Organisms (sky) are close. a) **Move Organisms to amber, which no chapter uses yet.** b) Keep it.
+   - Decided: Organisms (chapter and organism level color) moved from sky to a new plum ramp (OKLCH hue 325, between violet and magenta), so it no longer echoes the blue intro. Amber was tried first, but at the dark band shade it's nearly identical to Foundations' ochre. Sky stays for info feedback.
    - The outro is red, the same family as the red-line annotations ("your spec, signed off"). a) **Keep it.** b) Make the outro neutral so the celebration brings its own color.
 6. **Specimens stay light inside dark mode** in the rebrand challenge (both mini screens are pinned to light, for a fair comparison). Alternative: let the tokenized one follow the theme, which shows a second advantage of tokens but makes the comparison less direct. **Recommend: add a later "Now try dark mode" beat where only the tokenized one can follow.**
 7. **"14 variants → 3" (Chapter 1).** Implemented as recommended: 3 or 4 both count as right, and the feedback explains the trade-off. To make 3 the only right answer, change `acceptedGroups` in `chapters/audit/mess-data.ts`.
