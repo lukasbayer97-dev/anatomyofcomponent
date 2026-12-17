@@ -332,6 +332,7 @@
  * their own tokens.
  */
 .chapter-section,
+.traveller-stage,
 .chapter-section .ds-scope:not([data-own-brand]) {
   --ds-button-bg-default: var(--fg);
   --ds-button-bg-hover: var(--muted);
@@ -358,4 +359,35 @@
   --ds-button-secondary-fg: var(--ds-color-ink);
   --ds-button-tertiary-fg: var(--ds-color-ink);
   --ds-button-tertiary-bg-hover: transparent;
+}
+
+/*
+ * The travelling button. An anchor is a box of the stage canvas (320 × 220) scaled by --traveller-k; its
+ * still copy is scaled to match. While the Traveller runs (html[data-traveller="on"]) the still copies hide.
+ */
+.traveller-anchor {
+  --traveller-k: 0.62;
+  width: calc(80 * var(--ds-space-1) * var(--traveller-k));
+  aspect-ratio: 320 / 220;
+  pointer-events: none;
+}
+@media (min-width: 64rem) {
+  .traveller-anchor {
+    --traveller-k: 1.1;
+  }
+}
+.traveller-anchor__still {
+  transform: scale(var(--traveller-k));
+  transform-origin: top left;
+}
+html[data-traveller="on"] .traveller-anchor__still {
+  visibility: hidden;
+}
+.traveller {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  pointer-events: none;
+  will-change: transform;
 }

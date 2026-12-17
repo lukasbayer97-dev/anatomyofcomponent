@@ -4,6 +4,7 @@ import { content } from "@/content";
 import { RichBlock, RichBlocks } from "../RichText";
 import { pad2 } from "./accent";
 import { ChapterShape } from "./ChapterShape";
+import { TravellerAnchor } from "../traveller/TravellerAnchor";
 
 /**
  * The chapter opener, a poster that fills the first screen: a giant outlined chapter number and the chapter's
@@ -21,6 +22,10 @@ export function ChapterTiles({ chapter, headingId }: { chapter: Chapter; heading
         <ChapterShape
           id={chapter.id}
           className="chapter-shape absolute top-0 right-0 -z-10 w-[min(48%,32rem,52svh)]"
+        />
+        <TravellerAnchor
+          id={chapter.id}
+          className="absolute top-28 left-0 lg:top-[26%] lg:left-1/2 lg:-translate-x-1/2"
         />
         <div className="grid gap-5 pt-[30svh] lg:col-span-2">
           <h2
