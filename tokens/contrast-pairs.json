@@ -227,6 +227,11 @@
       "kind": "text"
     },
     {
+      "each": "color-chapter-*-on-swatch",
+      "bg": "color-chapter-*-swatch",
+      "kind": "text"
+    },
+    {
       "each": "color-chapter-*-line-strong",
       "bg": "color-chapter-*-base",
       "kind": "ui"

@@ -49,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-dvh bg-surface-canvas text-body text-text-default">{children}</body>
+      <body className="min-h-dvh text-body text-text-default">{children}</body>
     </html>
   );
 }

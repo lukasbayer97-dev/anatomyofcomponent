@@ -227,8 +227,8 @@
     min-height: var(--ds-space-32);
     padding: var(--ds-space-5);
     border-radius: var(--ds-radius-tile);
-    background: var(--field);
-    color: var(--on-field);
+    background: var(--swatch);
+    color: var(--on-swatch);
     text-decoration: none;
     transition: color var(--ds-motion-duration-standard) var(--ds-motion-easing-standard);
   }
@@ -287,5 +287,19 @@
   .chapter-section {
     background: var(--base);
     color: var(--fg);
+  }
+  /* With the shared backdrop running (SectionBackdrop), sections let it show through. */
+  [data-backdrop="on"] .chapter-section {
+    background: transparent;
+  }
+  .section-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .section-backdrop__layer {
+    position: absolute;
+    inset: 0;
   }
 }

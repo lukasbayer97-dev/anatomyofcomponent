@@ -272,6 +272,12 @@
         "on-field": {
           "$value": "{color.ink}",
           "$description": "Text and shapes on the accent."
+        },
+        "swatch": {
+          "$value": "{color.tile.orange}"
+        },
+        "on-swatch": {
+          "$value": "{color.ink}"
         }
       },
       "audit": {
@@ -300,6 +306,12 @@
           "$value": "{color.tile.red}"
         },
         "on-field": {
+          "$value": "{color.ink}"
+        },
+        "swatch": {
+          "$value": "{color.tile.red}"
+        },
+        "on-swatch": {
           "$value": "{color.ink}"
         }
       },
@@ -330,6 +342,12 @@
         },
         "on-field": {
           "$value": "{color.ink}"
+        },
+        "swatch": {
+          "$value": "{color.tile.amber}"
+        },
+        "on-swatch": {
+          "$value": "{color.ink}"
         }
       },
       "tokens": {
@@ -358,6 +376,12 @@
           "$value": "{color.tile.teal}"
         },
         "on-field": {
+          "$value": "{color.ink}"
+        },
+        "swatch": {
+          "$value": "{color.tile.teal}"
+        },
+        "on-swatch": {
           "$value": "{color.ink}"
         }
       },
@@ -388,6 +412,12 @@
         },
         "on-field": {
           "$value": "{color.ink}"
+        },
+        "swatch": {
+          "$value": "{color.tile.purple}"
+        },
+        "on-swatch": {
+          "$value": "{color.ink}"
         }
       },
       "molecules": {
@@ -416,6 +446,12 @@
           "$value": "{color.tile.green}"
         },
         "on-field": {
+          "$value": "{color.ink}"
+        },
+        "swatch": {
+          "$value": "{color.tile.green}"
+        },
+        "on-swatch": {
           "$value": "{color.ink}"
         }
       },
@@ -446,6 +482,12 @@
         },
         "on-field": {
           "$value": "{color.ink}"
+        },
+        "swatch": {
+          "$value": "{color.tile.lilac}"
+        },
+        "on-swatch": {
+          "$value": "{color.ink}"
         }
       },
       "templates": {
@@ -474,6 +516,12 @@
           "$value": "{color.tile.blue}"
         },
         "on-field": {
+          "$value": "{color.ink}"
+        },
+        "swatch": {
+          "$value": "{color.tile.blue}"
+        },
+        "on-swatch": {
           "$value": "{color.ink}"
         }
       },
@@ -504,6 +552,12 @@
         },
         "on-field": {
           "$value": "{color.ink}"
+        },
+        "swatch": {
+          "$value": "{color.tile.pink}"
+        },
+        "on-swatch": {
+          "$value": "{color.ink}"
         }
       },
       "outro": {
@@ -532,6 +586,12 @@
           "$value": "{color.white}"
         },
         "on-field": {
+          "$value": "{color.ink}"
+        },
+        "swatch": {
+          "$value": "{color.white}"
+        },
+        "on-swatch": {
           "$value": "{color.ink}"
         }
       },
@@ -562,6 +622,12 @@
         },
         "on-field": {
           "$value": "{color.ink}"
+        },
+        "swatch": {
+          "$value": "{color.ink}"
+        },
+        "on-swatch": {
+          "$value": "{color.white}"
         }
       }
     },

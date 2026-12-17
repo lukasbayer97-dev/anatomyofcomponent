@@ -32,6 +32,9 @@ Rules:
   fg foreground, field accent, plus tones of them. chapterStyle() sets it and remaps the semantic surface/text/border
   colours inside the section, so components just use semantic utilities. Panels inside a section are outlined
   (`.tile--line`), not differently coloured. Never a raw hue.
+- Light bases are the saturated chapter colour (`swatch` is that colour in every mode: nav rail, contents tiles).
+  One fixed `SectionBackdrop` paints the page behind every `[data-palette]` section and grows the next section's
+  colour as a circle when the active section changes; sections are transparent while it runs.
 - No AI-slop patterns: no purple-blue gradients, glassmorphism, icon feature cards, sparkle/rocket
   emoji, XP/levels/badges/leaderboards, confetti. One big celebration only, in the outro.
 - Flag, don't guess: scope, story, balance or visual-direction questions go to README "Decisions for Lukas".

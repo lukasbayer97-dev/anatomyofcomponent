@@ -238,271 +238,316 @@
       "$description": "Every chapter is one section with one palette: base background, fg foreground, field accent (plus tones of them). chapterStyle() maps these onto the page's semantic colours for the section.",
       "intro": {
         "base": {
-          "$value": "{color.ember.100}",
-          "$description": "The section background."
-        },
-        "fg": {
-          "$value": "{color.ink}",
-          "$description": "Every text and hairline in the section."
-        },
-        "muted": {
-          "$value": "{color.ember.800}",
-          "$description": "Secondary text: a darker (or lighter) tone of the chapter hue."
-        },
-        "tint": {
-          "$value": "{color.ember.200}",
-          "$description": "A sunken panel, one step from the base."
-        },
-        "line": {
-          "$value": "{color.ember.300}",
-          "$description": "Quiet dividers."
-        },
-        "line-strong": {
-          "$value": "{color.ember.700}",
-          "$description": "Interactive borders (3:1 on the base)."
-        },
-        "ink": {
-          "$value": "{color.ember.700}",
-          "$description": "Accent as text or a line, readable on the base."
-        },
-        "field": {
-          "$value": "{color.tile.orange}",
-          "$description": "The accent: the chapter's saturated tile colour, as a fill."
-        },
-        "on-field": {
-          "$value": "{color.ink}",
-          "$description": "Text and shapes on the accent."
-        }
-      },
-      "audit": {
-        "base": {
-          "$value": "{color.red.100}"
+          "$value": "{color.tile.orange}"
         },
         "fg": {
           "$value": "{color.ink}"
         },
         "muted": {
-          "$value": "{color.red.800}"
+          "$value": "{color.ember.950}"
+        },
+        "tint": {
+          "$value": "{color.ember.200}"
+        },
+        "line": {
+          "$value": "{color.ember.900}"
+        },
+        "line-strong": {
+          "$value": "{color.ink}"
+        },
+        "ink": {
+          "$value": "{color.ink}"
+        },
+        "field": {
+          "$value": "{color.white}"
+        },
+        "on-field": {
+          "$value": "{color.ink}"
+        },
+        "swatch": {
+          "$value": "{color.tile.orange}"
+        },
+        "on-swatch": {
+          "$value": "{color.ink}"
+        }
+      },
+      "audit": {
+        "base": {
+          "$value": "{color.tile.red}"
+        },
+        "fg": {
+          "$value": "{color.ink}"
+        },
+        "muted": {
+          "$value": "{color.ink}"
         },
         "tint": {
           "$value": "{color.red.200}"
         },
         "line": {
-          "$value": "{color.red.300}"
+          "$value": "{color.red.900}"
         },
         "line-strong": {
-          "$value": "{color.red.700}"
+          "$value": "{color.ink}"
         },
         "ink": {
-          "$value": "{color.red.700}"
+          "$value": "{color.ink}"
         },
         "field": {
-          "$value": "{color.tile.red}"
+          "$value": "{color.white}"
         },
         "on-field": {
+          "$value": "{color.ink}"
+        },
+        "swatch": {
+          "$value": "{color.tile.red}"
+        },
+        "on-swatch": {
           "$value": "{color.ink}"
         }
       },
       "foundations": {
         "base": {
-          "$value": "{color.amber.100}"
+          "$value": "{color.tile.amber}"
         },
         "fg": {
           "$value": "{color.ink}"
         },
         "muted": {
-          "$value": "{color.amber.800}"
+          "$value": "{color.amber.950}"
         },
         "tint": {
           "$value": "{color.amber.200}"
         },
         "line": {
-          "$value": "{color.amber.300}"
+          "$value": "{color.amber.900}"
         },
         "line-strong": {
-          "$value": "{color.amber.700}"
+          "$value": "{color.ink}"
         },
         "ink": {
-          "$value": "{color.amber.700}"
+          "$value": "{color.ink}"
         },
         "field": {
-          "$value": "{color.tile.amber}"
+          "$value": "{color.white}"
         },
         "on-field": {
+          "$value": "{color.ink}"
+        },
+        "swatch": {
+          "$value": "{color.tile.amber}"
+        },
+        "on-swatch": {
           "$value": "{color.ink}"
         }
       },
       "tokens": {
         "base": {
-          "$value": "{color.teal.100}"
+          "$value": "{color.tile.teal}"
         },
         "fg": {
           "$value": "{color.ink}"
         },
         "muted": {
-          "$value": "{color.teal.800}"
+          "$value": "{color.teal.950}"
         },
         "tint": {
           "$value": "{color.teal.200}"
         },
         "line": {
-          "$value": "{color.teal.300}"
+          "$value": "{color.teal.900}"
         },
         "line-strong": {
-          "$value": "{color.teal.700}"
+          "$value": "{color.ink}"
         },
         "ink": {
-          "$value": "{color.teal.700}"
+          "$value": "{color.ink}"
         },
         "field": {
-          "$value": "{color.tile.teal}"
+          "$value": "{color.white}"
         },
         "on-field": {
+          "$value": "{color.ink}"
+        },
+        "swatch": {
+          "$value": "{color.tile.teal}"
+        },
+        "on-swatch": {
           "$value": "{color.ink}"
         }
       },
       "atoms": {
         "base": {
-          "$value": "{color.violet.100}"
+          "$value": "{color.tile.purple}"
         },
         "fg": {
           "$value": "{color.ink}"
         },
         "muted": {
-          "$value": "{color.violet.800}"
+          "$value": "{color.ink}"
         },
         "tint": {
           "$value": "{color.violet.200}"
         },
         "line": {
-          "$value": "{color.violet.300}"
+          "$value": "{color.violet.900}"
         },
         "line-strong": {
-          "$value": "{color.violet.700}"
+          "$value": "{color.ink}"
         },
         "ink": {
-          "$value": "{color.violet.700}"
+          "$value": "{color.ink}"
         },
         "field": {
-          "$value": "{color.tile.purple}"
+          "$value": "{color.white}"
         },
         "on-field": {
+          "$value": "{color.ink}"
+        },
+        "swatch": {
+          "$value": "{color.tile.purple}"
+        },
+        "on-swatch": {
           "$value": "{color.ink}"
         }
       },
       "molecules": {
         "base": {
-          "$value": "{color.green.100}"
+          "$value": "{color.tile.green}"
         },
         "fg": {
           "$value": "{color.ink}"
         },
         "muted": {
-          "$value": "{color.green.800}"
+          "$value": "{color.green.950}"
         },
         "tint": {
           "$value": "{color.green.200}"
         },
         "line": {
-          "$value": "{color.green.300}"
+          "$value": "{color.green.900}"
         },
         "line-strong": {
-          "$value": "{color.green.700}"
+          "$value": "{color.ink}"
         },
         "ink": {
-          "$value": "{color.green.700}"
+          "$value": "{color.ink}"
         },
         "field": {
-          "$value": "{color.tile.green}"
+          "$value": "{color.white}"
         },
         "on-field": {
+          "$value": "{color.ink}"
+        },
+        "swatch": {
+          "$value": "{color.tile.green}"
+        },
+        "on-swatch": {
           "$value": "{color.ink}"
         }
       },
       "organisms": {
         "base": {
-          "$value": "{color.plum.100}"
+          "$value": "{color.tile.lilac}"
         },
         "fg": {
           "$value": "{color.ink}"
         },
         "muted": {
-          "$value": "{color.plum.800}"
+          "$value": "{color.plum.950}"
         },
         "tint": {
           "$value": "{color.plum.200}"
         },
         "line": {
-          "$value": "{color.plum.300}"
+          "$value": "{color.plum.900}"
         },
         "line-strong": {
-          "$value": "{color.plum.700}"
+          "$value": "{color.ink}"
         },
         "ink": {
-          "$value": "{color.plum.700}"
+          "$value": "{color.ink}"
         },
         "field": {
-          "$value": "{color.tile.lilac}"
+          "$value": "{color.white}"
         },
         "on-field": {
+          "$value": "{color.ink}"
+        },
+        "swatch": {
+          "$value": "{color.tile.lilac}"
+        },
+        "on-swatch": {
           "$value": "{color.ink}"
         }
       },
       "templates": {
         "base": {
-          "$value": "{color.blue.100}"
+          "$value": "{color.tile.blue}"
         },
         "fg": {
           "$value": "{color.ink}"
         },
         "muted": {
-          "$value": "{color.blue.800}"
+          "$value": "{color.ink}"
         },
         "tint": {
           "$value": "{color.blue.200}"
         },
         "line": {
-          "$value": "{color.blue.300}"
+          "$value": "{color.blue.900}"
         },
         "line-strong": {
-          "$value": "{color.blue.700}"
+          "$value": "{color.ink}"
         },
         "ink": {
-          "$value": "{color.blue.700}"
+          "$value": "{color.ink}"
         },
         "field": {
-          "$value": "{color.tile.blue}"
+          "$value": "{color.white}"
         },
         "on-field": {
+          "$value": "{color.ink}"
+        },
+        "swatch": {
+          "$value": "{color.tile.blue}"
+        },
+        "on-swatch": {
           "$value": "{color.ink}"
         }
       },
       "living": {
         "base": {
-          "$value": "{color.magenta.100}"
+          "$value": "{color.tile.pink}"
         },
         "fg": {
           "$value": "{color.ink}"
         },
         "muted": {
-          "$value": "{color.magenta.800}"
+          "$value": "{color.magenta.950}"
         },
         "tint": {
           "$value": "{color.magenta.200}"
         },
         "line": {
-          "$value": "{color.magenta.300}"
+          "$value": "{color.magenta.900}"
         },
         "line-strong": {
-          "$value": "{color.magenta.700}"
+          "$value": "{color.ink}"
         },
         "ink": {
-          "$value": "{color.magenta.700}"
+          "$value": "{color.ink}"
         },
         "field": {
-          "$value": "{color.tile.pink}"
+          "$value": "{color.white}"
         },
         "on-field": {
+          "$value": "{color.ink}"
+        },
+        "swatch": {
+          "$value": "{color.tile.pink}"
+        },
+        "on-swatch": {
           "$value": "{color.ink}"
         }
       },
@@ -533,6 +578,12 @@
         },
         "on-field": {
           "$value": "{color.ink}"
+        },
+        "swatch": {
+          "$value": "{color.white}"
+        },
+        "on-swatch": {
+          "$value": "{color.ink}"
         }
       },
       "overview": {
@@ -561,6 +612,12 @@
           "$value": "{color.ink}"
         },
         "on-field": {
+          "$value": "{color.white}"
+        },
+        "swatch": {
+          "$value": "{color.ink}"
+        },
+        "on-swatch": {
           "$value": "{color.white}"
         }
       }

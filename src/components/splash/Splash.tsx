@@ -24,11 +24,11 @@ const SCENES: WaveTypeScene[] = [
 
 // The splash is a poster, so it always uses the light values: the canvas can't read CSS variables.
 const MODE = "light-cobalt";
-const chapterColor = (id: ChapterId, part: "field" | "on-field") =>
+const chapterColor = (id: ChapterId, part: "swatch" | "on-swatch") =>
   valueOf(`color-chapter-${id}-${part}` as TokenName, MODE);
 const field = (id: ChapterId): WaveTypePalette => ({
-  background: chapterColor(id, "field"),
-  ink: chapterColor(id, "on-field"),
+  background: chapterColor(id, "swatch"),
+  ink: chapterColor(id, "on-swatch"),
 });
 
 const ids = content.chapters.map((c) => c.id);
@@ -39,7 +39,7 @@ const PALETTES: WaveTypePalette[] = [
   field("foundations"),
   {
     background: valueOf("color-surface-canvas" as TokenName, MODE),
-    ink: ids.filter((id) => id !== "outro").map((id) => chapterColor(id, "field")),
+    ink: ids.filter((id) => id !== "outro").map((id) => chapterColor(id, "swatch")),
   },
   field("tokens"),
   field("atoms"),

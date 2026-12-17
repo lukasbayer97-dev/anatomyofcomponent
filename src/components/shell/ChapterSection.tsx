@@ -19,6 +19,7 @@ export function ChapterSection({
       id={chapter.id}
       aria-labelledby={headingId}
       data-chapter={chapter.id}
+      data-palette={chapter.id}
       style={chapterStyle(chapter.id)}
       className="chapter-section scroll-mt-18"
     >

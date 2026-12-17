@@ -13,6 +13,7 @@ export function OverviewSection() {
   return (
     <section
       id="contents"
+      data-palette="overview"
       aria-labelledby="contents-title"
       style={chapterStyle("overview")}
       className="chapter-section scroll-mt-18"

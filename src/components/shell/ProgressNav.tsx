@@ -63,7 +63,7 @@ export function ProgressNav({
                     </span>
                     <span
                       aria-hidden
-                      className={`grid h-6 place-items-center rounded-[0.375rem] bg-(--field) text-(--on-field) transition-[width] duration-200 ${
+                      className={`grid h-6 place-items-center rounded-[0.375rem] bg-(--swatch) text-(--on-swatch) transition-[width] duration-200 ${
                         isCurrent ? "w-10 outline-2 outline-offset-2 outline-text-default" : "w-6"
                       } ${!isCurrent && !done && i > index ? "opacity-60 group-hover:opacity-100" : ""}`}
                     >
