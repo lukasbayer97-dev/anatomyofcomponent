@@ -1,0 +1,50 @@
+/** Chapter 0 interactive copy. */
+export const introCopy = {
+  eyebrow: "Anatomy of a Component · an interactive story by Lukas Bayer",
+  specimenLabel: "Continue",
+  takeApart: "Take it apart",
+  putTogether: "Put it back together",
+  anatomyHeading: "The anatomy",
+  srAssembled: "The specimen: a primary button labelled Continue, with an arrow icon.",
+  srExploded:
+    "The button taken apart into four layers: focus ring, container, icon and label. Each layer has an annotation listing its specs.",
+  anatomyIntro: "Four parts, each with its own rules. Hover or focus a label to see the tokens behind it.",
+  layers: {
+    ring: { name: "Focus ring", spec: "2px · 2px offset · only on keyboard focus" },
+    container: { name: "Container", spec: "radius 8 · padding 12 / 20 · min height 48" },
+    icon: { name: "Icon", spec: "20px · 8px gap · inherits label color" },
+    label: { name: "Label", spec: "DM Sans · 16px · semibold" },
+  },
+  tallyHeading: "Count the decisions",
+  tallyIntro: "Every row is a choice someone has to make, document and keep consistent.",
+  tally: [
+    {
+      part: "Container",
+      items: ["background × 5 states", "radius", "padding x", "padding y", "min height", "elevation"],
+      count: 10,
+    },
+    {
+      part: "Label",
+      items: ["font family", "size", "weight", "line height", "color × 2", "casing", "wrapping"],
+      count: 8,
+    },
+    { part: "Icon", items: ["size", "gap", "position", "color", "when to use one"], count: 5 },
+    { part: "Focus ring", items: ["color", "width", "offset", "shape"], count: 4 },
+    {
+      part: "States",
+      items: ["default", "hover", "focus-visible", "active", "disabled", "loading", "touch target"],
+      count: 7,
+    },
+  ],
+  tallyTotal: (n: number) => `${n} decisions`,
+  tallyModes: "× 2 themes × 2 brands",
+  tallyResult: (n: number) => `${n} values to get right, for one button.`,
+  tallyAfter:
+    "And that's before German copy, 200% zoom or the next component. Without a system, every team makes these calls again, slightly differently.",
+  healthHeading: "Your System Health",
+  healthBody:
+    "As you go, you'll make the decisions I make at work. Good system decisions raise System Health. It starts where every product starts: at 0%.",
+  cardsBody:
+    "Each chapter you finish adds a spec card to your collection. At the end, the cards come together into a summary of the system you built.",
+  start: "Start with chapter 1",
+} as const;

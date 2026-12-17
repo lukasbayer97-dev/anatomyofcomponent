@@ -1,0 +1,31 @@
+{
+  "duration": {
+    "$type": "duration",
+    "instant": { "$value": { "value": 0, "unit": "ms" } },
+    "fast": { "$value": { "value": 120, "unit": "ms" } },
+    "base": { "$value": { "value": 220, "unit": "ms" } },
+    "slow": { "$value": { "value": 400, "unit": "ms" } }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "standard": { "$value": [0.2, 0, 0, 1] },
+    "enter": { "$value": [0, 0, 0, 1] },
+    "exit": { "$value": [0.3, 0, 1, 1] }
+  },
+  "spring": {
+    "$type": "number",
+    "$description": "Spring physics for Motion. Not a DTCG type yet, so stored as plain numbers and read by src/motion/springs.ts.",
+    "snappy": {
+      "stiffness": { "$value": 520 },
+      "damping": { "$value": 34 }
+    },
+    "settle": {
+      "stiffness": { "$value": 260 },
+      "damping": { "$value": 26 }
+    },
+    "gentle": {
+      "stiffness": { "$value": 140 },
+      "damping": { "$value": 22 }
+    }
+  }
+}

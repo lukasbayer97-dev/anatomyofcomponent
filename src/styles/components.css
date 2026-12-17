@@ -1,0 +1,114 @@
+/*
+ * Component styles that read component-tier tokens directly. Tailwind utilities cover layout; anything a
+ * component token describes is styled here so the chain (component → semantic → primitive) stays visible.
+ */
+@layer components {
+  /* ---------- The protagonist: the system button ---------- */
+  .ds-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ds-button-gap);
+    min-height: var(--ds-space-12);
+    padding: var(--ds-button-padding-y) var(--ds-button-padding-x);
+    border: 0;
+    border-radius: var(--ds-button-radius);
+    background: var(--ds-button-bg-default);
+    color: var(--ds-button-fg-default);
+    font-family: var(--ds-font-family-sans);
+    font-size: var(--ds-button-font-size);
+    font-weight: var(--ds-button-font-weight);
+    line-height: var(--ds-line-height-snug);
+    box-shadow: var(--ds-button-elevation);
+    cursor: pointer;
+    transition:
+      background-color var(--ds-motion-duration-micro) var(--ds-motion-easing-standard),
+      transform var(--ds-motion-duration-micro) var(--ds-motion-easing-standard);
+  }
+  .ds-button:hover,
+  .ds-button[data-force="hover"] {
+    background: var(--ds-button-bg-hover);
+  }
+  .ds-button:active,
+  .ds-button[data-force="active"] {
+    background: var(--ds-button-bg-active);
+  }
+  .ds-button:focus-visible,
+  .ds-button[data-force="focus"] {
+    outline: var(--ds-button-focus-ring-width) solid var(--ds-button-focus-ring-color);
+    outline-offset: var(--ds-button-focus-ring-offset);
+  }
+  .ds-button:disabled,
+  .ds-button[aria-disabled="true"] {
+    background: var(--ds-button-bg-disabled);
+    color: var(--ds-button-fg-disabled);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ds-button:active {
+      transform: translateY(1px);
+    }
+  }
+
+  /* ---------- Shell controls (site chrome, built on semantic tokens) ---------- */
+  .ui-control {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ds-space-2);
+    min-height: var(--ds-space-10);
+    padding: var(--ds-space-2) var(--ds-space-3);
+    border: var(--ds-border-width-hairline) solid var(--ds-color-border-default);
+    border-radius: var(--ds-radius-control);
+    background: var(--ds-color-surface-default);
+    color: var(--ds-color-text-default);
+    font-size: var(--ds-text-style-label);
+    font-weight: var(--ds-font-weight-medium);
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color var(--ds-motion-duration-micro) var(--ds-motion-easing-standard);
+  }
+  .ui-control:hover {
+    background: var(--ds-color-surface-sunken);
+  }
+  .ui-control[aria-pressed="true"],
+  .ui-control[aria-checked="true"] {
+    background: var(--ds-color-surface-inverse);
+    border-color: var(--ds-color-surface-inverse);
+    color: var(--ds-color-text-inverse);
+  }
+  .ui-control:disabled {
+    color: var(--ds-color-text-disabled);
+    cursor: not-allowed;
+  }
+  .ui-control--quiet {
+    border-color: transparent;
+    background: transparent;
+  }
+  .ui-control--icon {
+    padding: var(--ds-space-2);
+    min-width: var(--ds-space-10);
+    justify-content: center;
+  }
+
+  /* ---------- Annotation aesthetic: red-line specs ---------- */
+  .annotation-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ds-space-1);
+    padding: var(--ds-space-0-5) var(--ds-space-1);
+    border-radius: var(--ds-radius-sm);
+    background: var(--ds-color-wayfinding-annotation-subtle);
+    color: var(--ds-color-wayfinding-annotation-strong);
+    font-family: var(--ds-font-family-mono);
+    font-size: var(--ds-text-style-caption);
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .token-name {
+    font-family: var(--ds-font-family-mono);
+    font-size: var(--ds-text-style-label);
+    overflow-wrap: anywhere;
+  }
+}

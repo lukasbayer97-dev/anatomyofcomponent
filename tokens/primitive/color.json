@@ -1,0 +1,443 @@
+{
+  "color": {
+    "$type": "color",
+    "neutral": {
+      "50": {
+        "$value": "#F7F7F6"
+      },
+      "100": {
+        "$value": "#EBEBE9"
+      },
+      "200": {
+        "$value": "#D6D6D3"
+      },
+      "300": {
+        "$value": "#BBBAB7"
+      },
+      "400": {
+        "$value": "#9F9E9A"
+      },
+      "500": {
+        "$value": "#84837F"
+      },
+      "600": {
+        "$value": "#6D6C68"
+      },
+      "700": {
+        "$value": "#595855"
+      },
+      "800": {
+        "$value": "#464542"
+      },
+      "900": {
+        "$value": "#333331"
+      },
+      "950": {
+        "$value": "#201F1E"
+      },
+      "$description": "Warm off-white to near-black. Canvas, text, borders."
+    },
+    "blue": {
+      "50": {
+        "$value": "#F3F7FE"
+      },
+      "100": {
+        "$value": "#E1ECFF"
+      },
+      "200": {
+        "$value": "#C1D7FE"
+      },
+      "300": {
+        "$value": "#95BBFF"
+      },
+      "400": {
+        "$value": "#679CFF"
+      },
+      "500": {
+        "$value": "#3F7CF3"
+      },
+      "600": {
+        "$value": "#2C64D2"
+      },
+      "700": {
+        "$value": "#2051B0"
+      },
+      "800": {
+        "$value": "#153E90"
+      },
+      "900": {
+        "$value": "#0D2D6E"
+      },
+      "950": {
+        "$value": "#041B4B"
+      },
+      "$description": "Cobalt. The default brand palette."
+    },
+    "ember": {
+      "50": {
+        "$value": "#FFF4F1"
+      },
+      "100": {
+        "$value": "#FFE5DD"
+      },
+      "200": {
+        "$value": "#FFC7B6"
+      },
+      "300": {
+        "$value": "#FE9E80"
+      },
+      "400": {
+        "$value": "#FD6A3A"
+      },
+      "500": {
+        "$value": "#DC4C15"
+      },
+      "600": {
+        "$value": "#B93A02"
+      },
+      "700": {
+        "$value": "#992E02"
+      },
+      "800": {
+        "$value": "#7A2301"
+      },
+      "900": {
+        "$value": "#5C1801"
+      },
+      "950": {
+        "$value": "#3C0D01"
+      },
+      "$description": "Ember. The alternate brand palette, used in the rebrand challenge."
+    },
+    "teal": {
+      "50": {
+        "$value": "#E8FCF9"
+      },
+      "100": {
+        "$value": "#CDF5EF"
+      },
+      "200": {
+        "$value": "#9FE6DC"
+      },
+      "300": {
+        "$value": "#63D0C3"
+      },
+      "400": {
+        "$value": "#17B6A8"
+      },
+      "500": {
+        "$value": "#0A978B"
+      },
+      "600": {
+        "$value": "#077D73"
+      },
+      "700": {
+        "$value": "#04665E"
+      },
+      "800": {
+        "$value": "#02514A"
+      },
+      "900": {
+        "$value": "#003C37"
+      },
+      "950": {
+        "$value": "#002622"
+      },
+      "$description": "Wayfinding: the semantic token tier."
+    },
+    "ochre": {
+      "50": {
+        "$value": "#FEF5EB"
+      },
+      "100": {
+        "$value": "#FFE7CB"
+      },
+      "200": {
+        "$value": "#F9CD99"
+      },
+      "300": {
+        "$value": "#EAAE5F"
+      },
+      "400": {
+        "$value": "#D38E22"
+      },
+      "500": {
+        "$value": "#B27402"
+      },
+      "600": {
+        "$value": "#935F01"
+      },
+      "700": {
+        "$value": "#794E03"
+      },
+      "800": {
+        "$value": "#603C01"
+      },
+      "900": {
+        "$value": "#472C02"
+      },
+      "950": {
+        "$value": "#2E1B01"
+      },
+      "$description": "Wayfinding: the primitive token tier."
+    },
+    "magenta": {
+      "50": {
+        "$value": "#FEF4F8"
+      },
+      "100": {
+        "$value": "#FFE2EE"
+      },
+      "200": {
+        "$value": "#FEC2DB"
+      },
+      "300": {
+        "$value": "#FF93C4"
+      },
+      "400": {
+        "$value": "#EE67AA"
+      },
+      "500": {
+        "$value": "#CF4A8E"
+      },
+      "600": {
+        "$value": "#B03576"
+      },
+      "700": {
+        "$value": "#932761"
+      },
+      "800": {
+        "$value": "#761A4C"
+      },
+      "900": {
+        "$value": "#5A1139"
+      },
+      "950": {
+        "$value": "#3C0524"
+      },
+      "$description": "Wayfinding: the component token tier."
+    },
+    "violet": {
+      "50": {
+        "$value": "#F7F5FF"
+      },
+      "100": {
+        "$value": "#ECE8FE"
+      },
+      "200": {
+        "$value": "#D8CEFF"
+      },
+      "300": {
+        "$value": "#C0ABFF"
+      },
+      "400": {
+        "$value": "#A884FF"
+      },
+      "500": {
+        "$value": "#8D67E2"
+      },
+      "600": {
+        "$value": "#7550C2"
+      },
+      "700": {
+        "$value": "#6040A3"
+      },
+      "800": {
+        "$value": "#4C3084"
+      },
+      "900": {
+        "$value": "#392264"
+      },
+      "950": {
+        "$value": "#241244"
+      },
+      "$description": "Wayfinding: atoms."
+    },
+    "green": {
+      "50": {
+        "$value": "#EBFCEB"
+      },
+      "100": {
+        "$value": "#D5F6D5"
+      },
+      "200": {
+        "$value": "#AEE7AF"
+      },
+      "300": {
+        "$value": "#80D183"
+      },
+      "400": {
+        "$value": "#54B85B"
+      },
+      "500": {
+        "$value": "#359B40"
+      },
+      "600": {
+        "$value": "#1D812B"
+      },
+      "700": {
+        "$value": "#116A20"
+      },
+      "800": {
+        "$value": "#045514"
+      },
+      "900": {
+        "$value": "#013F0C"
+      },
+      "950": {
+        "$value": "#012805"
+      },
+      "$description": "Wayfinding: molecules. Also success feedback."
+    },
+    "sky": {
+      "50": {
+        "$value": "#EFF8FF"
+      },
+      "100": {
+        "$value": "#D9EFFE"
+      },
+      "200": {
+        "$value": "#ABDDFF"
+      },
+      "300": {
+        "$value": "#72C5F9"
+      },
+      "400": {
+        "$value": "#3FA9E5"
+      },
+      "500": {
+        "$value": "#158DC7"
+      },
+      "600": {
+        "$value": "#0074A7"
+      },
+      "700": {
+        "$value": "#045F89"
+      },
+      "800": {
+        "$value": "#024A6D"
+      },
+      "900": {
+        "$value": "#003752"
+      },
+      "950": {
+        "$value": "#002235"
+      },
+      "$description": "Wayfinding: organisms."
+    },
+    "slate": {
+      "50": {
+        "$value": "#F4F7FB"
+      },
+      "100": {
+        "$value": "#E6ECF3"
+      },
+      "200": {
+        "$value": "#CDD7E4"
+      },
+      "300": {
+        "$value": "#AEBCCE"
+      },
+      "400": {
+        "$value": "#90A0B4"
+      },
+      "500": {
+        "$value": "#758598"
+      },
+      "600": {
+        "$value": "#5F6D7F"
+      },
+      "700": {
+        "$value": "#4D5969"
+      },
+      "800": {
+        "$value": "#3C4653"
+      },
+      "900": {
+        "$value": "#2B343E"
+      },
+      "950": {
+        "$value": "#1A2028"
+      },
+      "$description": "Wayfinding: templates and pages."
+    },
+    "red": {
+      "50": {
+        "$value": "#FFF4F3"
+      },
+      "100": {
+        "$value": "#FFE4E1"
+      },
+      "200": {
+        "$value": "#FFC6C0"
+      },
+      "300": {
+        "$value": "#FE9B93"
+      },
+      "400": {
+        "$value": "#FF645F"
+      },
+      "500": {
+        "$value": "#E23F40"
+      },
+      "600": {
+        "$value": "#C2272D"
+      },
+      "700": {
+        "$value": "#A21921"
+      },
+      "800": {
+        "$value": "#830C16"
+      },
+      "900": {
+        "$value": "#63060D"
+      },
+      "950": {
+        "$value": "#420105"
+      },
+      "$description": "Annotation red-lines. Also danger feedback."
+    },
+    "amber": {
+      "50": {
+        "$value": "#FFF6E4"
+      },
+      "100": {
+        "$value": "#FDE9C1"
+      },
+      "200": {
+        "$value": "#F3D18B"
+      },
+      "300": {
+        "$value": "#E2B345"
+      },
+      "400": {
+        "$value": "#C79608"
+      },
+      "500": {
+        "$value": "#A57C04"
+      },
+      "600": {
+        "$value": "#886602"
+      },
+      "700": {
+        "$value": "#705301"
+      },
+      "800": {
+        "$value": "#594100"
+      },
+      "900": {
+        "$value": "#423000"
+      },
+      "950": {
+        "$value": "#2A1D01"
+      },
+      "$description": "Warning feedback."
+    },
+    "white": {
+      "$value": "#FFFFFF"
+    },
+    "black": {
+      "$value": "#000000"
+    }
+  }
+}

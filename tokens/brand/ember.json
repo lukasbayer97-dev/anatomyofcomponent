@@ -1,0 +1,19 @@
+{
+  "color": {
+    "brand": {
+      "$type": "color",
+      "$description": "Brand palette alias. Ember maps it onto the ember ramp. Semantic tokens only ever reference brand.*, never a raw ramp directly, so a rebrand is one file.",
+      "50": { "$value": "{color.ember.50}" },
+      "100": { "$value": "{color.ember.100}" },
+      "200": { "$value": "{color.ember.200}" },
+      "300": { "$value": "{color.ember.300}" },
+      "400": { "$value": "{color.ember.400}" },
+      "500": { "$value": "{color.ember.500}" },
+      "600": { "$value": "{color.ember.600}" },
+      "700": { "$value": "{color.ember.700}" },
+      "800": { "$value": "{color.ember.800}" },
+      "900": { "$value": "{color.ember.900}" },
+      "950": { "$value": "{color.ember.950}" }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "button": {
+    "$description": "Component tier. The button only knows semantic tokens. It has no idea which brand or theme it is in.",
+    "bg": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.action.primary}"
+      },
+      "hover": {
+        "$value": "{color.action.primary-hover}"
+      },
+      "active": {
+        "$value": "{color.action.primary-active}"
+      },
+      "disabled": {
+        "$value": "{color.action.disabled}"
+      }
+    },
+    "fg": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.action.on-primary}"
+      },
+      "disabled": {
+        "$value": "{color.action.on-disabled}"
+      }
+    },
+    "focus-ring": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.focus.ring}"
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{focus.width}"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{focus.offset}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.control.padding-x}"
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{space.control.padding-y}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.control.gap}"
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{text-style.body}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.semibold}"
+    },
+    "elevation": {
+      "$type": "shadow",
+      "$value": "{elevation.flat}"
+    }
+  }
+}

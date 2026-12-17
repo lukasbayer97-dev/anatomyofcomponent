@@ -1,0 +1,25 @@
+# Anatomy of a Component: notes for Claude
+
+@AGENTS.md
+
+Portfolio piece for Lukas (UX/product designer, design systems). Read README.md first: it has the structure,
+the token pipeline and the open "Decisions for Lukas".
+
+Check every change against the intent:
+
+- Story first, tutorial second, game as the way in. One concept per chapter.
+- Every screen answers: where am I in the story, what am I learning, why does it matter.
+- Both paths work: someone who plays every challenge, and someone who skims in two minutes.
+
+Rules:
+
+- Never invent Lukas's experiences. Use `{ todo: "…" }` blocks in src/content (rendered as TODO(Lukas)).
+- All copy in src/content/. No hard-coded colors, spacing or radii in components: tokens only (ESLint enforces hex).
+- Token changes: edit tokens/*.json, then `npm run tokens` (build + WCAG contrast check for every pairing).
+- New challenge: implement ChallengeProps (src/game/contract.ts), register in src/game/registry.ts.
+- Every drag has a keyboard and click alternative; results are announced via the store's `announce`;
+  never color alone; respect reduced motion (MotionRoot + `springs`/`fade`).
+- No AI-slop patterns: no purple-blue gradients, glassmorphism, bento grids, icon feature cards, sparkle/rocket
+  emoji, XP/levels/badges/leaderboards, confetti. One big celebration only, in the outro.
+- Flag, don't guess: scope, story, balance or visual-direction questions go to README "Decisions for Lukas".
+- `npm run check` must pass before committing.

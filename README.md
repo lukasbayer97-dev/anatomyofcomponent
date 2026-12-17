@@ -1,0 +1,115 @@
+# Anatomy of a Component
+
+An interactive, playable story about building a design system. One button grows from a single atom into a full product page. Each chapter is a moment from the work, teaches one concept, and, where it fits, lets the visitor make the decision themselves.
+
+**Status:** scaffold plus one finished vertical slice (Chapter 0 _Intro_ and Chapter 3 _Design tokens_, with the full "Survive the rebrand" challenge). Every other chapter is a written stub.
+
+## Run it
+
+```bash
+npm install      # also builds the tokens
+npm run dev      # http://localhost:3000
+npm run check    # tokens + contrast check, typecheck, lint, prettier
+```
+
+Node 20.9 or newer is required. It deploys to Vercel without extra configuration: `prebuild` regenerates the tokens.
+
+## Structure
+
+```
+tokens/                     W3C DTCG source of truth (the token pipeline is part of the showcase)
+  primitive/                raw values: color ramps (OKLCH-generated), space, radius, type, motion, shadow
+  brand/                    brand alias: color.brand.* → a primitive ramp (cobalt | ember)
+  semantic/                 intent: base.json + color.light.json / color.dark.json
+  component/                per component: button.json
+  contrast-pairs.json       every fg/bg pairing the system promises
+scripts/
+  build-tokens.mjs          Style Dictionary 5 → CSS variables, Tailwind theme, typed TS registry
+  check-contrast.mjs        verifies every pairing in every theme × brand (WCAG 2.2 AA), fails the build otherwise
+  generate-ramps.mjs        one-off: how the primitive color ramps were generated
+src/
+  app/                      Next.js App Router: layout (fonts, pre-paint theme), page, globals.css
+  content/                  ALL visitor-facing copy (en/), typed. German = add de/ and switch in content/index.ts
+  tokens/                   typed helpers over the generated registry: chainOf, dependentsOf, cssVar
+  styles/components.css     component styles reading component tokens (.ds-button) + shell controls
+  game/                     progress store (Zustand + safe localStorage), challenge contract, ChallengeFrame,
+                            System Health policy, challenge registry, aria-live announcer
+  motion/                   springs (read from motion tokens), MotionRoot (reduced motion), Pulse
+  components/shell/         StoryShell (scroll tracking, J/K keys), ProgressNav, HealthMeter, SpecDrawer, ChapterHeader
+  components/specimen/      SystemButton, DsScope (isolated token scope), Inspectable (token inspector), TokenChain
+  chapters/                 one folder per built chapter; ChapterStub renders unbuilt chapters from content
+```
+
+The boundaries that matter:
+
+- **Copy lives in `src/content/`, never in components.** Components get strings from `content`.
+- **Challenges are self-contained.** Each one implements `ChallengeProps` (`game/contract.ts`) and is registered in `game/registry.ts`. `ChallengeFrame` owns skipping, solutions, feedback, persistence, System Health and the spec card. A chapter whose challenge isn't registered renders its written spec instead.
+- **No hard-coded values in components.** Tailwind's default palette, radii, shadows, fonts and type scale are switched off (`--color-*: initial` etc.), so only token utilities exist. ESLint rejects hex literals in `src/`. The one deliberate exception is `chapters/tokens/rebrand-data.ts`, the "before" exhibit.
+
+## Token pipeline
+
+```
+tokens/*.json (DTCG) ──Style Dictionary──▶ src/styles/generated/tokens.css         CSS custom properties, var() chains kept
+                                        ├▶ src/styles/generated/tailwind-theme.css  @theme mapped onto semantic tokens
+                                        └▶ src/tokens/generated/tokens.ts|json      typed registry: tier, refs and value per mode
+```
+
+- **Three tiers.** `button-bg-default` → `color-action-primary` → `color-brand-600` → `color-blue-600` → `#2c64d2`. Each tier only references the tier below it.
+- **Modes = theme × brand.** Only the files that differ are re-emitted under `[data-theme="dark"]` / `[data-brand="ember"]`. Because aliases stay `var()` references, changing one primitive at runtime flows through every tier. The Chapter 3 demo does exactly that.
+- **`.ds-scope`** re-declares the whole chain on an element, so a specimen can have its own brand, theme or primitive override without touching the page.
+- **Contrast is a build step.** 220 pairings × 4 modes are checked against WCAG 2.2 AA; the build fails on any miss.
+- **Wayfinding colors** (`color-wayfinding-*`): one strong color per token tier and atomic level. Primitive = ochre, semantic = teal, component = magenta, atom = violet, molecule = green, organism = sky, template = slate, annotation = red.
+
+## What's built
+
+**Chapter 0, Intro.** The specimen button, "Take it apart" into four layers (focus ring, container, icon, label) with red-line annotations and token inspection, a decision tally (34 decisions × 2 themes × 2 brands = 136), System Health introduced at 0%, and a play/skim choice.
+
+**Chapter 3, Design tokens.**
+
+- _Live token flow:_ edit the primitive at the bottom of the button's chain (presets or a custom color) and watch it travel through every tier into the live button. The blast radius ("changes 2 semantic and 2 component tokens") and the label contrast ratio update live, and one preset fails AA on purpose. Brand and theme switches re-route the chain.
+- _Survive the rebrand:_ a hard-coded screen and a tokenized screen. Find & replace catches 10 of 18 values; the rest were typed differently (lowercase, `rgb()`, hover shades, near-miss blues, an email template). After a few manual fixes you can fast-forward. The tokenized side takes one alias change. The payoff compares 18 values in 9 files with 1 alias in 1 file. It has a spec card, System Health, a solution path and skip.
+
+**Shell and game foundation.** Sticky progress bar (chapter rail, current chapter, J/K and buttons for chapter navigation, System Health meter, spec-card drawer as a native modal dialog, theme, reset), progress persisted in `localStorage` with an in-memory fallback, one `aria-live` region, and reduced motion handled globally.
+
+## Decisions for Lukas
+
+These change the story, scope, game balance or visual direction, so I haven't decided them. Recommendations are in **bold**.
+
+1. **Credit for "Show me the solution".** Watching a solution currently earns half credit; skipping earns nothing; both still let you continue.
+   - a) **Half credit and the spec card (current).** Skimmers end with a real summary.
+   - b) No System Health, but the card. Health then means "decisions you made yourself".
+   - c) Full credit. Simplest, but the meter stops meaning anything.
+2. **Do skimmers get spec cards?** Today, cards come only from playing or watching the solution, so a pure skimmer reaches the outro with an empty collection.
+   - a) **Show unearned cards in the outro as "the decisions I made", greyed out, so the summary always works.**
+   - b) Award every card on scroll.
+   - c) Keep it as is.
+3. **Chapter 6 brief was cut off** ("find the places where the layout breaks, and…"). The stub guesses the rest. Should du vs. Sie be a second step of that challenge?
+   - a) **Add a short du/Sie decision after the layout fixes (it's the more senior insight).**
+   - b) Keep it to layout only.
+4. **Brand alias as a tier.** The chain has four steps (`component → semantic → brand alias → primitive ramp`); the UI shows the brand alias inside the primitive tier, so "three tiers" stays true.
+   - a) **Keep it inside primitive (current).**
+   - b) Call it a fourth "brand" tier: more accurate, but the lesson is less simple.
+5. **Wayfinding palette.** Eight strong colors plus annotation red is a lot to learn. The specimen brand (cobalt blue) is also close to the organism color (sky).
+   - a) **Keep tier colors (3) as the main system and use a single neutral ink for atomic levels, with level shown by the number.**
+   - b) Keep all eight (current).
+   - c) Pick a different specimen brand color.
+6. **Specimens stay light inside dark mode** in the rebrand challenge (both mini screens are pinned to light, for a fair comparison). Alternative: let the tokenized one follow the theme, which shows a second advantage of tokens but makes the comparison less direct. **Recommend: add a later "Now try dark mode" beat where only the tokenized one can follow.**
+7. **"14 variants → 3" (Chapter 1).** Is 3 the only correct answer, or is 4 (with a tertiary/ghost) acceptable? **Recommend: accept 3–4 and explain the trade-off.**
+8. **Outro links.** The portfolio URL and contact method are needed.
+
+## Small things I fixed or chose along the way
+
+- `color-text-muted` failed AA on the sunken surface (4.40:1); moved it to `neutral-700`.
+- Added `color-action-primary-border` (needed by the status chip) and `space-control-*` semantic tokens, so the button's padding doesn't borrow "inline/stack" names.
+- Chapter 7's promise is "…and a way to measure how much of it really is", to introduce the coverage meter.
+- Keyboard: chapter navigation uses J/K (ignored inside form fields and dialogs). Moving between chapters moves focus to the chapter heading.
+- `@dnd-kit` isn't installed yet: neither built challenge uses drag. Add it with Chapter 1.
+- System Health weights are equal (1/8 per challenge). They're set in `game/policy.ts`.
+
+## Placeholders
+
+`TODO(Lukas): …` blocks render as visible dashed callouts wherever a real story is needed. To list them all:
+
+```bash
+grep -rn "todo:" src/content
+```

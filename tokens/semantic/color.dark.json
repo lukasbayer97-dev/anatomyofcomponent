@@ -1,0 +1,223 @@
+{
+  "color": {
+    "$type": "color",
+    "surface": {
+      "$description": "Backgrounds, from the page canvas up to raised cards.",
+      "canvas": {
+        "$value": "{color.neutral.950}"
+      },
+      "default": {
+        "$value": "{color.neutral.900}"
+      },
+      "sunken": {
+        "$value": "{color.neutral.950}"
+      },
+      "raised": {
+        "$value": "{color.neutral.800}"
+      },
+      "inverse": {
+        "$value": "{color.neutral.50}"
+      }
+    },
+    "text": {
+      "default": {
+        "$value": "{color.neutral.50}"
+      },
+      "muted": {
+        "$value": "{color.neutral.300}"
+      },
+      "inverse": {
+        "$value": "{color.neutral.900}"
+      },
+      "disabled": {
+        "$value": "{color.neutral.500}"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "{color.neutral.800}"
+      },
+      "default": {
+        "$value": "{color.neutral.700}"
+      },
+      "strong": {
+        "$value": "{color.neutral.400}"
+      }
+    },
+    "action": {
+      "$description": "Interactive elements. Everything here references the brand alias.",
+      "primary": {
+        "$value": "{color.brand.300}"
+      },
+      "primary-hover": {
+        "$value": "{color.brand.200}"
+      },
+      "primary-active": {
+        "$value": "{color.brand.100}"
+      },
+      "on-primary": {
+        "$value": "{color.neutral.950}"
+      },
+      "primary-subtle": {
+        "$value": "{color.brand.900}"
+      },
+      "on-primary-subtle": {
+        "$value": "{color.brand.100}"
+      },
+      "primary-border": {
+        "$value": "{color.brand.700}"
+      },
+      "disabled": {
+        "$value": "{color.neutral.800}"
+      },
+      "on-disabled": {
+        "$value": "{color.neutral.500}"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{color.brand.300}"
+      },
+      "ring-offset": {
+        "$value": "{color.neutral.900}"
+      }
+    },
+    "feedback": {
+      "success": {
+        "fg": {
+          "$value": "{color.green.300}"
+        },
+        "bg": {
+          "$value": "{color.green.950}"
+        },
+        "border": {
+          "$value": "{color.green.400}"
+        }
+      },
+      "danger": {
+        "fg": {
+          "$value": "{color.red.300}"
+        },
+        "bg": {
+          "$value": "{color.red.950}"
+        },
+        "border": {
+          "$value": "{color.red.400}"
+        }
+      },
+      "warning": {
+        "fg": {
+          "$value": "{color.amber.300}"
+        },
+        "bg": {
+          "$value": "{color.amber.950}"
+        },
+        "border": {
+          "$value": "{color.amber.400}"
+        }
+      },
+      "info": {
+        "fg": {
+          "$value": "{color.sky.300}"
+        },
+        "bg": {
+          "$value": "{color.sky.950}"
+        },
+        "border": {
+          "$value": "{color.sky.400}"
+        }
+      }
+    },
+    "wayfinding": {
+      "$description": "One strong color per token tier and atomic level, used the same way everywhere so it works as a map.",
+      "primitive": {
+        "strong": {
+          "$value": "{color.ochre.300}"
+        },
+        "subtle": {
+          "$value": "{color.ochre.950}"
+        },
+        "line": {
+          "$value": "{color.ochre.400}"
+        }
+      },
+      "semantic": {
+        "strong": {
+          "$value": "{color.teal.300}"
+        },
+        "subtle": {
+          "$value": "{color.teal.950}"
+        },
+        "line": {
+          "$value": "{color.teal.400}"
+        }
+      },
+      "component": {
+        "strong": {
+          "$value": "{color.magenta.300}"
+        },
+        "subtle": {
+          "$value": "{color.magenta.950}"
+        },
+        "line": {
+          "$value": "{color.magenta.400}"
+        }
+      },
+      "atom": {
+        "strong": {
+          "$value": "{color.violet.300}"
+        },
+        "subtle": {
+          "$value": "{color.violet.950}"
+        },
+        "line": {
+          "$value": "{color.violet.400}"
+        }
+      },
+      "molecule": {
+        "strong": {
+          "$value": "{color.green.300}"
+        },
+        "subtle": {
+          "$value": "{color.green.950}"
+        },
+        "line": {
+          "$value": "{color.green.400}"
+        }
+      },
+      "organism": {
+        "strong": {
+          "$value": "{color.sky.300}"
+        },
+        "subtle": {
+          "$value": "{color.sky.950}"
+        },
+        "line": {
+          "$value": "{color.sky.400}"
+        }
+      },
+      "template": {
+        "strong": {
+          "$value": "{color.slate.300}"
+        },
+        "subtle": {
+          "$value": "{color.slate.950}"
+        },
+        "line": {
+          "$value": "{color.slate.400}"
+        }
+      },
+      "annotation": {
+        "strong": {
+          "$value": "{color.red.300}"
+        },
+        "subtle": {
+          "$value": "{color.red.950}"
+        },
+        "line": {
+          "$value": "{color.red.400}"
+        }
+      }
+    }
+  }
+}

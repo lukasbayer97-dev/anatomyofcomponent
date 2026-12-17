@@ -1,0 +1,32 @@
+{
+  "$description": "Every foreground/background pairing the system promises. scripts/check-contrast.mjs verifies each one in every theme × brand mode against WCAG 2.2 AA. text = 4.5:1, large = 3:1, ui = 3:1 (non-text contrast, 1.4.11).",
+  "pairs": [
+    { "fg": "color-text-default", "bg": "color-surface-canvas", "kind": "text" },
+    { "fg": "color-text-default", "bg": "color-surface-default", "kind": "text" },
+    { "fg": "color-text-default", "bg": "color-surface-sunken", "kind": "text" },
+    { "fg": "color-text-muted", "bg": "color-surface-canvas", "kind": "text" },
+    { "fg": "color-text-muted", "bg": "color-surface-default", "kind": "text" },
+    { "fg": "color-text-muted", "bg": "color-surface-sunken", "kind": "text" },
+    { "fg": "color-text-inverse", "bg": "color-surface-inverse", "kind": "text" },
+    { "fg": "color-border-strong", "bg": "color-surface-default", "kind": "ui" },
+    { "fg": "color-border-strong", "bg": "color-surface-canvas", "kind": "ui" },
+    { "fg": "button-fg-default", "bg": "button-bg-default", "kind": "text" },
+    { "fg": "button-fg-default", "bg": "button-bg-hover", "kind": "text" },
+    { "fg": "button-fg-default", "bg": "button-bg-active", "kind": "text" },
+    { "fg": "color-action-primary", "bg": "color-surface-default", "kind": "text" },
+    { "fg": "color-action-primary", "bg": "color-surface-canvas", "kind": "text" },
+    { "fg": "color-action-on-primary-subtle", "bg": "color-action-primary-subtle", "kind": "text" },
+    { "fg": "color-focus-ring", "bg": "color-surface-canvas", "kind": "ui" },
+    { "fg": "color-focus-ring", "bg": "color-surface-default", "kind": "ui" },
+    { "fg": "color-feedback-success-fg", "bg": "color-feedback-success-bg", "kind": "text" },
+    { "fg": "color-feedback-danger-fg", "bg": "color-feedback-danger-bg", "kind": "text" },
+    { "fg": "color-feedback-warning-fg", "bg": "color-feedback-warning-bg", "kind": "text" },
+    { "fg": "color-feedback-info-fg", "bg": "color-feedback-info-bg", "kind": "text" },
+    { "fg": "color-feedback-success-border", "bg": "color-surface-default", "kind": "ui" },
+    { "fg": "color-feedback-danger-border", "bg": "color-surface-default", "kind": "ui" },
+    { "each": "color-wayfinding-*-strong", "bg": "color-surface-canvas", "kind": "text" },
+    { "each": "color-wayfinding-*-strong", "bg": "color-surface-default", "kind": "text" },
+    { "each": "color-wayfinding-*-strong", "bg": "color-wayfinding-*-subtle", "kind": "text" },
+    { "each": "color-wayfinding-*-line", "bg": "color-surface-canvas", "kind": "ui" }
+  ]
+}

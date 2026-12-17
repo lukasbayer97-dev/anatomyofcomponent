@@ -1,0 +1,136 @@
+{
+  "space": {
+    "$type": "dimension",
+    "inline": {
+      "xs": {
+        "$value": "{space.1}"
+      },
+      "sm": {
+        "$value": "{space.2}"
+      },
+      "md": {
+        "$value": "{space.3}"
+      },
+      "lg": {
+        "$value": "{space.4}"
+      }
+    },
+    "stack": {
+      "xs": {
+        "$value": "{space.2}"
+      },
+      "sm": {
+        "$value": "{space.4}"
+      },
+      "md": {
+        "$value": "{space.6}"
+      },
+      "lg": {
+        "$value": "{space.12}"
+      },
+      "xl": {
+        "$value": "{space.24}"
+      }
+    },
+    "inset": {
+      "sm": {
+        "$value": "{space.3}"
+      },
+      "md": {
+        "$value": "{space.6}"
+      },
+      "lg": {
+        "$value": "{space.10}"
+      }
+    },
+    "control": {
+      "padding-x": {
+        "$value": "{space.5}"
+      },
+      "padding-y": {
+        "$value": "{space.3}"
+      },
+      "gap": {
+        "$value": "{space.2}"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": {
+      "$value": "{radius.md}"
+    },
+    "card": {
+      "$value": "{radius.lg}"
+    },
+    "panel": {
+      "$value": "{radius.xl}"
+    },
+    "pill": {
+      "$value": "{radius.full}"
+    }
+  },
+  "elevation": {
+    "$type": "shadow",
+    "flat": {
+      "$value": "{shadow.1}"
+    },
+    "raised": {
+      "$value": "{shadow.2}"
+    },
+    "overlay": {
+      "$value": "{shadow.3}"
+    }
+  },
+  "focus": {
+    "$type": "dimension",
+    "width": {
+      "$value": "{border-width.thick}"
+    },
+    "offset": {
+      "$value": "{border-width.thick}"
+    }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "micro": {
+        "$value": "{duration.fast}"
+      },
+      "standard": {
+        "$value": "{duration.base}"
+      },
+      "emphasis": {
+        "$value": "{duration.slow}"
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard": {
+        "$value": "{easing.standard}"
+      }
+    }
+  },
+  "text-style": {
+    "$description": "Font sizes by role, not by size.",
+    "$type": "dimension",
+    "display": {
+      "$value": "{font-size.900}"
+    },
+    "title": {
+      "$value": "{font-size.700}"
+    },
+    "heading": {
+      "$value": "{font-size.500}"
+    },
+    "body": {
+      "$value": "{font-size.300}"
+    },
+    "label": {
+      "$value": "{font-size.200}"
+    },
+    "caption": {
+      "$value": "{font-size.100}"
+    }
+  }
+}
