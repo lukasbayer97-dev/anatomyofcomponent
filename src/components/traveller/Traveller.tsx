@@ -75,6 +75,7 @@ export function Traveller() {
     };
 
     const request = () => {
+      if (reduce.matches) return;
       if (!frame) frame = requestAnimationFrame(place);
     };
 
