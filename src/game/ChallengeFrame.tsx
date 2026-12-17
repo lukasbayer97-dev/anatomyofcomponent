@@ -116,15 +116,15 @@ export function ChallengeFrame({
   return (
     <section
       aria-labelledby={`${spec.id}-title`}
-      className="relative grid gap-6 rounded-panel border border-border-default bg-surface-default p-5 sm:p-8"
+      className="relative grid gap-6 border-t-4 border-(--accent) bg-(--accent-subtle) px-5 py-6 sm:px-8 sm:py-8"
     >
       <Pulse trigger={pulse} />
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="grid max-w-2xl gap-2">
-          <p className="flex items-center gap-2 font-mono text-caption tracking-wide text-(--accent) uppercase">
+          <p className="flex items-center gap-2 text-label font-semibold text-(--accent)">
             {ui.challenge.eyebrow}
             {statusLabel && (
-              <span className="inline-flex items-center gap-1 rounded-pill bg-(--accent-subtle) px-2 py-0.5 normal-case">
+              <span className="font-normal inline-flex items-center gap-1 rounded-pill bg-surface-default px-2 py-0.5">
                 {record?.status !== "skipped" && <Icon name="check" size={14} />}
                 {statusLabel}
               </span>
@@ -215,7 +215,7 @@ export function ChallengeFrame({
         <div
           ref={resultRef}
           tabIndex={-1}
-          className="grid gap-4 rounded-card border border-(--accent-line) bg-(--accent-subtle) p-5 outline-none"
+          className="grid gap-4 border-l-4 border-(--accent) bg-surface-default p-5 outline-none"
         >
           {result && (
             <p className="flex items-start gap-2 font-medium">
@@ -225,9 +225,7 @@ export function ChallengeFrame({
           )}
           <p className="text-pretty">{spec.explanation}</p>
           <div className="grid gap-1">
-            <p className="font-mono text-caption tracking-wide text-text-muted uppercase">
-              {ui.challenge.inPractice}
-            </p>
+            <p className="text-label font-semibold text-(--accent)">{ui.challenge.inPractice}</p>
             <RichBlock block={spec.inPractice} />
           </div>
           <p className="flex items-center gap-2 text-label text-(--accent)">

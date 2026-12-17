@@ -57,9 +57,7 @@ export function HealthMeter({ size = "compact" }: { size?: "compact" | "large" }
       aria-label={content.ui.health.label}
       className={`flex items-center gap-3 ${large ? "w-full max-w-md" : "shrink-0"}`}
     >
-      <span
-        className={`font-mono text-caption text-text-muted uppercase ${large ? "sr-only" : "hidden 2xl:inline"}`}
-      >
+      <span className={`text-caption text-text-muted ${large ? "sr-only" : "hidden 2xl:inline"}`}>
         {content.ui.health.label}
       </span>
       <span

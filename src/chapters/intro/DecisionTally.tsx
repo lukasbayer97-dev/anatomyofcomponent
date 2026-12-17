@@ -18,7 +18,7 @@ export function DecisionTally() {
               <th scope="row" className="w-32 py-2 pr-4 font-medium">
                 {row.part}
               </th>
-              <td className="py-2 pr-4 text-text-muted">{row.items.join(" · ")}</td>
+              <td className="py-2 pr-4 text-text-muted">{row.items.join(", ")}</td>
               <td className="py-2 text-right font-mono tabular-nums">{row.count}</td>
             </tr>
           ))}

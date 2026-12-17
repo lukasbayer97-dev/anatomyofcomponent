@@ -7,7 +7,7 @@ import { HealthIntro } from "./HealthIntro";
 export function IntroChapter() {
   const chapter = content.chapterById.intro;
   return (
-    <ChapterSection chapter={chapter} level={1} eyebrow={content.copy.intro.eyebrow} lead={<Anatomy />}>
+    <ChapterSection chapter={chapter} lead={<Anatomy />}>
       <DecisionTally />
       <HealthIntro />
     </ChapterSection>

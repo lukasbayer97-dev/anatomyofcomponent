@@ -1,9 +1,9 @@
 /** Chapter 2 interactive copy. */
 export const foundationsCopy = {
-  spacingHeading: "1 · Snap to the scale",
+  spacingHeading: "1. Snap to the scale",
   spacingIntro:
     "This card was built by eye. Move each gap onto the spacing scale. The sliders only stop on scale steps. Related things should sit closer together than separate groups.",
-  colorHeading: "2 · Pick the secondary text color",
+  colorHeading: "2. Pick the secondary text color",
   colorIntro:
     "The supplier details need a quieter color than the title. Pick one that's still readable: body text needs at least 4.5:1 against its background.",
   gaps: {
@@ -14,7 +14,7 @@ export const foundationsCopy = {
     buttonGap: { label: "Between buttons", hint: "two siblings" },
   },
   offScale: "off scale",
-  onScale: (token: string) => `on scale · ${token}`,
+  onScale: (token: string) => `on scale (${token})`,
   rhythmOk: "rhythm works",
   rhythmHint: {
     padding: "Padding should give the content room: 16 to 32px.",

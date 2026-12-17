@@ -114,6 +114,10 @@
   "text-style": {
     "$description": "Font sizes by role, not by size.",
     "$type": "dimension",
+    "poster": {
+      "$value": "{font-size.1000}",
+      "$description": "The splash title only."
+    },
     "display": {
       "$value": "{font-size.900}"
     },

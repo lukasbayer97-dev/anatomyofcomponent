@@ -55,7 +55,7 @@ export const ui = {
     cardEarned: (title: string) => `Spec card added: ${title}`,
   },
   stub: {
-    status: "In production",
+    status: "Not built yet. Here is the plan for its challenge.",
     specHeading: "Challenge spec",
     goal: "Goal",
     interaction: "Interaction",

@@ -2,6 +2,7 @@ import { chapters, chapterById } from "./en/chapters";
 import { auditCopy } from "./en/copy-audit";
 import { foundationsCopy } from "./en/copy-foundations";
 import { introCopy } from "./en/copy-intro";
+import { splashCopy } from "./en/copy-splash";
 import { tokensCopy } from "./en/copy-tokens";
 import { ui } from "./en/ui";
 
@@ -13,6 +14,12 @@ export const content = {
   chapters,
   chapterById,
   ui,
-  copy: { intro: introCopy, audit: auditCopy, foundations: foundationsCopy, tokens: tokensCopy },
+  copy: {
+    splash: splashCopy,
+    intro: introCopy,
+    audit: auditCopy,
+    foundations: foundationsCopy,
+    tokens: tokensCopy,
+  },
 };
 export type { Block, Chapter, ChapterId, ChallengeSpec, Wayfinding } from "./types";

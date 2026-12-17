@@ -328,7 +328,7 @@ function Counter({
       >
         {value}/{total}
       </motion.span>{" "}
-      {label} · {files} {files === 1 ? "file" : "files"}
+      {label}, {files} {files === 1 ? "file" : "files"}
     </p>
   );
 }

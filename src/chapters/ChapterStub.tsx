@@ -15,12 +15,10 @@ export function ChapterStub({ chapter }: { chapter: Chapter }) {
       {spec && (
         <section
           aria-labelledby={`${spec.id}-spec`}
-          className="grid gap-5 rounded-panel border border-dashed border-border-strong p-5 sm:p-8"
+          className="grid gap-6 border-t-4 border-dashed border-(--accent) pt-6"
         >
           <header className="grid gap-1">
-            <p className="font-mono text-caption tracking-wide text-(--accent) uppercase">
-              {ui.challenge.eyebrow} · {ui.stub.status}
-            </p>
+            <p className="text-label font-semibold text-(--accent)">{ui.stub.status}</p>
             <h3 id={`${spec.id}-spec`} className="text-heading font-semibold">
               {ui.stub.specHeading}: {spec.title}
             </h3>
@@ -38,14 +36,12 @@ export function ChapterStub({ chapter }: { chapter: Chapter }) {
               ] as const
             ).map(([label, text]) => (
               <div key={label} className="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-6">
-                <dt className="font-mono text-caption tracking-wide text-text-muted uppercase">{label}</dt>
+                <dt className="text-label font-semibold text-text-muted">{label}</dt>
                 <dd className="max-w-3xl text-pretty">{text}</dd>
               </div>
             ))}
             <div className="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-6">
-              <dt className="font-mono text-caption tracking-wide text-text-muted uppercase">
-                {ui.challenge.inPractice}
-              </dt>
+              <dt className="text-label font-semibold text-text-muted">{ui.challenge.inPractice}</dt>
               <dd className="max-w-3xl">
                 <RichBlock block={spec.inPractice} />
               </dd>
@@ -55,9 +51,7 @@ export function ChapterStub({ chapter }: { chapter: Chapter }) {
       )}
       {chapter.flags && chapter.flags.length > 0 && (
         <aside aria-label={ui.stub.flags} className="grid gap-2">
-          <p className="font-mono text-caption tracking-wide text-wayfinding-annotation-strong uppercase">
-            {ui.stub.flags}
-          </p>
+          <p className="text-label font-semibold text-wayfinding-annotation-strong">{ui.stub.flags}</p>
           <ul className="grid max-w-3xl list-disc gap-1 pl-5 text-label text-text-muted">
             {chapter.flags.map((f) => (
               <li key={f}>{f}</li>

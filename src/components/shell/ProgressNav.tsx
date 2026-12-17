@@ -8,7 +8,7 @@ import { earnsCard, challengeIds } from "@/game/policy";
 import { useHydrated } from "@/game/GameProvider";
 import { fade } from "@/motion/springs";
 import { Icon } from "../Icon";
-import { accentStyle, pad2 } from "./accent";
+import { chapterStyle, pad2 } from "./accent";
 import { HealthMeter } from "./HealthMeter";
 import { SpecDrawer, type SpecDrawerHandle } from "./SpecDrawer";
 import { useTheme } from "./useTheme";
@@ -37,8 +37,8 @@ export function ProgressNav({
 
   return (
     <header
-      style={accentStyle(current.accent)}
-      className="sticky top-0 z-40 border-b border-border-subtle bg-surface-canvas/90 backdrop-blur-sm supports-[not(backdrop-filter:blur(0))]:bg-surface-canvas"
+      style={chapterStyle(current.id)}
+      className="sticky top-0 z-40 border-b-2 border-(--accent) bg-surface-canvas"
     >
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2 sm:gap-4 sm:px-10">
         <a href="#intro" className="hidden shrink-0 text-label font-semibold 2xl:inline">
@@ -51,7 +51,7 @@ export function ProgressNav({
               const done = c.challenge ? earnsCard(hydrated ? records[c.challenge.id] : undefined) : false;
               const isCurrent = c.id === active;
               return (
-                <li key={c.id} style={accentStyle(c.accent)}>
+                <li key={c.id} style={chapterStyle(c.id)}>
                   <a
                     href={`#${c.id}`}
                     aria-current={isCurrent ? "location" : undefined}
@@ -88,7 +88,7 @@ export function ProgressNav({
                 transition={fade}
                 className="flex min-w-0 items-baseline gap-2"
               >
-                <span className="font-mono text-(--accent)">{pad2(current.number)}</span>
+                <span className="font-semibold text-(--accent) tabular-nums">{pad2(current.number)}</span>
                 <span className="truncate font-medium">{current.title}</span>
               </motion.span>
             </AnimatePresence>

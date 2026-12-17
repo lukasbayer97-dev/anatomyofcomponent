@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Chapter } from "@/content";
-import { accentStyle, pad2 } from "./accent";
+import { chapterStyle, pad2 } from "./accent";
 
 /** A spec card: a small spec-sheet of what the visitor decided in one chapter. */
 export function SpecCard({
@@ -18,17 +18,17 @@ export function SpecCard({
   if (!card) return null;
   return (
     <article
-      style={accentStyle(chapter.accent)}
+      style={chapterStyle(chapter.id)}
       className={`relative grid gap-3 rounded-card border p-4 ${
         earned
-          ? "border-(--accent-line) bg-surface-default shadow-flat"
+          ? "border-(--accent-line) bg-(--accent-subtle)"
           : "border-dashed border-border-default bg-transparent text-text-muted"
       }`}
     >
       <header className="flex items-baseline justify-between gap-3">
         <h3 className="font-semibold">{card.title}</h3>
-        <span className={`font-mono text-caption ${earned ? "text-(--accent)" : ""}`}>
-          {pad2(chapter.number)} · {chapter.title}
+        <span className={`text-caption tabular-nums ${earned ? "text-(--accent)" : ""}`}>
+          {pad2(chapter.number)} {chapter.title}
         </span>
       </header>
       {earned ? (

@@ -175,6 +175,126 @@
       "each": "color-wayfinding-*-line",
       "bg": "color-surface-canvas",
       "kind": "ui"
+    },
+    {
+      "each": "color-chapter-*-on-field",
+      "bg": "color-chapter-*-field",
+      "kind": "text"
+    },
+    {
+      "each": "color-chapter-*-ink",
+      "bg": "color-surface-canvas",
+      "kind": "text"
+    },
+    {
+      "each": "color-chapter-*-ink",
+      "bg": "color-surface-default",
+      "kind": "text"
+    },
+    {
+      "each": "color-chapter-*-ink",
+      "bg": "color-chapter-*-tint",
+      "kind": "text"
+    },
+    {
+      "fg": "color-text-default",
+      "bg": "color-chapter-intro-tint",
+      "kind": "text"
+    },
+    {
+      "fg": "color-text-muted",
+      "bg": "color-chapter-intro-tint",
+      "kind": "text"
+    },
+    {
+      "fg": "color-text-default",
+      "bg": "color-chapter-audit-tint",
+      "kind": "text"
+    },
+    {
+      "fg": "color-text-muted",
+      "bg": "color-chapter-audit-tint",
+      "kind": "text"
+    },
+    {
+      "fg": "color-text-default",
+      "bg": "color-chapter-foundations-tint",
+      "kind": "text"
+    },
+    {
+      "fg": "color-text-muted",
+      "bg": "color-chapter-foundations-tint",
+      "kind": "text"
+    },
+    {
+      "fg": "color-text-default",
+      "bg": "color-chapter-tokens-tint",
+      "kind": "text"
+    },
+    {
+      "fg": "color-text-muted",
+      "bg": "color-chapter-tokens-tint",
+      "kind": "text"
+    },
+    {
+      "fg": "color-text-default",
+      "bg": "color-chapter-atoms-tint",
+      "kind": "text"
+    },
+    {
+      "fg": "color-text-muted",
+      "bg": "color-chapter-atoms-tint",
+      "kind": "text"
+    },
+    {
+      "fg": "color-text-default",
+      "bg": "color-chapter-molecules-tint",
+      "kind": "text"
+    },
+    {
+      "fg": "color-text-muted",
+      "bg": "color-chapter-molecules-tint",
+      "kind": "text"
+    },
+    {
+      "fg": "color-text-default",
+      "bg": "color-chapter-organisms-tint",
+      "kind": "text"
+    },
+    {
+      "fg": "color-text-muted",
+      "bg": "color-chapter-organisms-tint",
+      "kind": "text"
+    },
+    {
+      "fg": "color-text-default",
+      "bg": "color-chapter-templates-tint",
+      "kind": "text"
+    },
+    {
+      "fg": "color-text-muted",
+      "bg": "color-chapter-templates-tint",
+      "kind": "text"
+    },
+    {
+      "fg": "color-text-default",
+      "bg": "color-chapter-living-tint",
+      "kind": "text"
+    },
+    {
+      "fg": "color-text-muted",
+      "bg": "color-chapter-living-tint",
+      "kind": "text"
+    },
+    {
+      "fg": "color-text-default",
+      "bg": "color-chapter-outro-tint",
+      "kind": "text"
+    },
+    {
+      "fg": "color-text-muted",
+      "bg": "color-chapter-outro-tint",
+      "kind": "text"
     }
   ]
 }

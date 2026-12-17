@@ -71,7 +71,7 @@ export const tokensCopy = {
     result: (values: number, files: number) =>
       `Rebranded both. Hard-coded: ${values} values in ${files} files, after a search that missed almost half of them. Tokens: 1 alias in 1 file.`,
     compareTitle: "What the rebrand cost",
-    compareHard: (values: number, files: number) => `${values} values · ${files} files`,
-    compareTokens: "1 alias · 1 file",
+    compareHard: (values: number, files: number) => `${values} values in ${files} files`,
+    compareTokens: "1 alias in 1 file",
   },
 } as const;

@@ -167,14 +167,14 @@ export function GridChallenge({ onComplete, onFeedback, solutionRevealed, onSolu
                   <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                     <span id={labelId} className="text-label font-medium">
                       {t.gaps[g.id].label}{" "}
-                      <span className="font-normal text-text-muted">· {t.gaps[g.id].hint}</span>
+                      <span className="font-normal text-text-muted">({t.gaps[g.id].hint})</span>
                     </span>
                     <span className="flex items-center gap-1.5 font-mono text-caption">
                       <span className="tabular-nums">{px}px</span>
                       {token ? (
                         <span className={ok ? "text-feedback-success-fg" : "text-text-muted"}>
                           {ok && <Icon name="check" size={12} className="mr-0.5 inline" />}
-                          {ok ? `${t.onScale(token)} · ${t.rhythmOk}` : t.onScale(token)}
+                          {ok ? `${t.onScale(token)}, ${t.rhythmOk}` : t.onScale(token)}
                         </span>
                       ) : (
                         <span className="text-wayfinding-annotation-strong">{t.offScale}</span>

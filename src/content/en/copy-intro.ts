@@ -1,6 +1,5 @@
 /** Chapter 0 interactive copy. */
 export const introCopy = {
-  eyebrow: "Anatomy of a Component · an interactive story by Lukas Bayer",
   specimenLabel: "Continue",
   takeApart: "Take it apart",
   putTogether: "Put it back together",

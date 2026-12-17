@@ -22,7 +22,8 @@
     "600": { "$value": { "value": 1.75, "unit": "rem" } },
     "700": { "$value": { "value": 2.25, "unit": "rem" } },
     "800": { "$value": { "value": 3, "unit": "rem" } },
-    "900": { "$value": { "value": 4, "unit": "rem" } }
+    "900": { "$value": { "value": 4, "unit": "rem" } },
+    "1000": { "$value": { "value": 5.5, "unit": "rem" } }
   },
   "line-height": {
     "$type": "number",

@@ -1,16 +1,21 @@
 import type { CSSProperties } from "react";
-import type { Wayfinding } from "@/content";
+import type { ChapterId } from "@/content";
 import { cssVar, type TokenName } from "@/tokens";
 
 /**
- * Sets --accent / --accent-subtle / --accent-line for a subtree from a wayfinding color. Utilities then use
- * text-(--accent) etc., so a chapter's color is applied the same way everywhere, including feedback.
+ * Every chapter has one main color (tokens: color-chapter-<id>-*). This sets it for a subtree:
+ * --accent (ink on the canvas), --accent-subtle (a quiet chapter-colored surface), --accent-line,
+ * and --field / --on-field for the chapter opener band. Utilities then use text-(--accent) etc., so a
+ * chapter's color is applied the same way everywhere, including feedback.
  */
-export function accentStyle(accent: Wayfinding): CSSProperties {
+export function chapterStyle(id: ChapterId): CSSProperties {
+  const v = (part: string) => cssVar(`color-chapter-${id}-${part}` as TokenName);
   return {
-    ["--accent" as string]: cssVar(`color-wayfinding-${accent}-strong` as TokenName),
-    ["--accent-subtle" as string]: cssVar(`color-wayfinding-${accent}-subtle` as TokenName),
-    ["--accent-line" as string]: cssVar(`color-wayfinding-${accent}-line` as TokenName),
+    ["--accent" as string]: v("ink"),
+    ["--accent-subtle" as string]: v("tint"),
+    ["--accent-line" as string]: v("ink"),
+    ["--field" as string]: v("field"),
+    ["--on-field" as string]: v("on-field"),
   };
 }
 

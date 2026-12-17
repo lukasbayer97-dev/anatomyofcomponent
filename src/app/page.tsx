@@ -1,6 +1,7 @@
 import { content } from "@/content";
 import { Chapters } from "@/chapters";
 import { StoryShell } from "@/components/shell/StoryShell";
+import { Splash } from "@/components/splash/Splash";
 import { Announcer } from "@/game/Announcer";
 import { GameProvider } from "@/game/GameProvider";
 import { MotionRoot } from "@/motion/MotionRoot";
@@ -15,6 +16,7 @@ export default function Home() {
         >
           {content.ui.skipToContent}
         </a>
+        <Splash />
         <StoryShell>
           <Chapters />
         </StoryShell>

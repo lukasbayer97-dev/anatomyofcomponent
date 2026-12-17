@@ -186,7 +186,11 @@ async function main() {
   for (const n of semantic("text-style-")) {
     const role = n.replace("text-style-", "");
     lines.push(`  --text-${role}: var(--${PREFIX}-${n});`);
-    const lh = ["display", "title"].includes(role) ? "tight" : role === "heading" ? "snug" : "normal";
+    const lh = ["poster", "display", "title"].includes(role)
+      ? "tight"
+      : role === "heading"
+        ? "snug"
+        : "normal";
     lines.push(`  --text-${role}--line-height: var(--${PREFIX}-line-height-${lh});`);
   }
   lines.push(

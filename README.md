@@ -36,6 +36,8 @@ src/
                             System Health policy, challenge registry, aria-live announcer
   motion/                   springs (read from motion tokens), MotionRoot (reduced motion), Pulse
   components/shell/         StoryShell (scroll tracking, J/K keys), ProgressNav, HealthMeter, SpecDrawer, ChapterHeader
+  components/splash/        Splash (the entry screen)
+  components/ui/            vendored components (wave-type.tsx); see "Splash" below
   components/specimen/      SystemButton, DsScope (isolated token scope), Inspectable (token inspector), TokenChain
   chapters/                 one folder per built chapter; ChapterStub renders unbuilt chapters from content
 ```
@@ -73,6 +75,10 @@ tokens/*.json (DTCG) ──Style Dictionary──▶ src/styles/generated/tokens
 - _Live token flow:_ edit the primitive at the bottom of the button's chain (presets or a custom color) and watch it travel through every tier into the live button. The blast radius ("changes 2 semantic and 2 component tokens") and the label contrast ratio update live, and one preset fails AA on purpose. Brand and theme switches re-route the chain.
 - _Survive the rebrand:_ a hard-coded screen and a tokenized screen. Find & replace catches 10 of 18 values; the rest were typed differently (lowercase, `rgb()`, hover shades, near-miss blues, an email template). After a few manual fixes you can fast-forward. The tokenized side takes one alias change. The payoff compares 18 values in 9 files with 1 alias in 1 file. It has a spec card, System Health, a solution path and skip.
 
+**Splash.** The entry screen in front of Chapter 0. A live type field (`components/ui/wave-type.tsx`) runs one scene per chapter, each in that chapter's color, in story order. One scene sets all ten chapter colors on the canvas at once. The title re-sets itself through three line breaks ("Anatomy / of / a / Component", "Anatomy of / a Component", "Anatomy of a Component") with a spring, because the same words in a different layout are what a component has to survive. With reduced motion, the field holds a still frame and the title stays put. The pointer bends the letters and a click changes the scene; the field is decorative (`aria-hidden`), and the real `h1` is plain text.
+
+**Chapter colors.** Every chapter has one main color, as tokens: `color-chapter-<id>-field` / `-on-field` (the chapter opener band), `-ink` (accents on the canvas) and `-tint` (the challenge surface). They're checked for contrast like every other pair. Where it fits, a chapter reuses its wayfinding color: Foundations is ochre (primitive tier), Tokens is teal (semantic tier), and Atoms to Templates use their atomic-level colors. The sticky nav carries the current chapter's color in its bottom rule and number.
+
 **Shell and game foundation.** Sticky progress bar (chapter rail, current chapter, J/K and buttons for chapter navigation, System Health meter, spec-card drawer as a native modal dialog, theme, reset), progress persisted in `localStorage` with an in-memory fallback, one `aria-live` region, and reduced motion handled globally.
 
 ## Decisions for Lukas
@@ -93,10 +99,9 @@ These change the story, scope, game balance or visual direction, so I haven't de
 4. **Brand alias as a tier.** The chain has four steps (`component → semantic → brand alias → primitive ramp`); the UI shows the brand alias inside the primitive tier, so "three tiers" stays true.
    - a) **Keep it inside primitive (current).**
    - b) Call it a fourth "brand" tier: more accurate, but the lesson is less simple.
-5. **Wayfinding palette.** Eight strong colors plus annotation red is a lot to learn. The specimen brand (cobalt blue) is also close to the organism color (sky).
-   - a) **Keep tier colors (3) as the main system and use a single neutral ink for atomic levels, with level shown by the number.**
-   - b) Keep all eight (current).
-   - c) Pick a different specimen brand color.
+5. **Wayfinding palette** (updated). You asked for a main color per chapter, so the chapter colors are now the main color system, and the tier and level colors match them where they overlap. Two things are still open:
+   - Intro (blue) and Organisms (sky) are close. a) **Move Organisms to amber, which no chapter uses yet.** b) Keep it.
+   - The outro is red, the same family as the red-line annotations ("your spec, signed off"). a) **Keep it.** b) Make the outro neutral so the celebration brings its own color.
 6. **Specimens stay light inside dark mode** in the rebrand challenge (both mini screens are pinned to light, for a fair comparison). Alternative: let the tokenized one follow the theme, which shows a second advantage of tokens but makes the comparison less direct. **Recommend: add a later "Now try dark mode" beat where only the tokenized one can follow.**
 7. **"14 variants → 3" (Chapter 1).** Implemented as recommended: 3 or 4 both count as right, and the feedback explains the trade-off. To make 3 the only right answer, change `acceptedGroups` in `chapters/audit/mess-data.ts`.
 8. **The audit board in dark mode.** The 14 found buttons keep their original (light-product) colors on the dark canvas, because they're a picture of the old product. Alternatively, put the board on a light "screenshot" surface in both themes. **Recommend: the light surface, so it reads as evidence.**
@@ -107,6 +112,10 @@ These change the story, scope, game balance or visual direction, so I haven't de
     - Ranges live in `GAPS` in `chapters/foundations/scale.ts`.
 
 ## Small things I fixed or chose along the way
+
+- De-slop pass (with the `frontend-design` skill, installed in `.agents/skills/`): removed the all-caps mono labels ("THE STORY", "CHALLENGE · IN PRODUCTION"), the "00 —— Chapter 0" eyebrow, middle-dot meta strings and the translucent blurred nav. Replaced the identical rounded bordered cards with a full-bleed chapter band, and gave challenges a chapter-tinted surface with a top rule in the chapter color. Mono type is now only for real spec values (px, token names, ratios).
+- `wave-type.tsx` is vendored with two changes: the "latest props" ref is updated in an effect, not during render (React Compiler lint rule), and one unused helper is removed. Its hex constants are only its demo palettes; the splash always passes token colors.
+- There's no shadcn setup (no `components.json`), on purpose: the brief rules out default shadcn styling, and this project's components are built on its own tokens. Vendored components still go in `src/components/ui/`, so a later `npx shadcn init` would find them where it expects.
 
 - `color-text-muted` failed AA on the sunken surface (4.40:1); moved it to `neutral-700`.
 - Added `color-action-primary-border` (needed by the status chip) and `space-control-*` semantic tokens, so the button's padding doesn't borrow "inline/stack" names.

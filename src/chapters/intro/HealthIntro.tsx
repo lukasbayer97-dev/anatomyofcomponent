@@ -15,7 +15,7 @@ export function HealthIntro() {
   const setPace = useGame((s) => s.setPace);
 
   return (
-    <div className="grid gap-10 rounded-panel border border-border-default bg-surface-default p-6 sm:p-10 lg:grid-cols-2">
+    <div className="grid gap-10 border-t-4 border-(--accent) bg-(--accent-subtle) p-6 sm:p-10 lg:grid-cols-2">
       <div className="grid content-start gap-4">
         <h3 className="text-heading font-semibold">{t.healthHeading}</h3>
         <HealthMeter size="large" />
@@ -32,7 +32,7 @@ export function HealthIntro() {
         ).map(([value, label, hint]) => (
           <label
             key={value}
-            className="flex cursor-pointer items-start gap-3 rounded-card border border-border-default p-4 has-checked:border-text-default has-checked:bg-surface-sunken has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus-ring"
+            className="flex cursor-pointer items-start gap-3 rounded-card border border-border-default bg-surface-default p-4 has-checked:border-text-default has-checked:bg-surface-sunken has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus-ring"
           >
             <input
               type="radio"

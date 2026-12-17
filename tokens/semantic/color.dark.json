@@ -233,6 +233,149 @@
           "$value": "{color.red.400}"
         }
       }
+    },
+    "chapter": {
+      "$description": "One main color per chapter. field + on-field set the chapter opener band; ink is the chapter accent on the canvas; tint is a quiet chapter-colored surface.",
+      "intro": {
+        "field": {
+          "$value": "{color.blue.700}"
+        },
+        "on-field": {
+          "$value": "{color.blue.50}"
+        },
+        "ink": {
+          "$value": "{color.blue.300}"
+        },
+        "tint": {
+          "$value": "{color.blue.950}"
+        }
+      },
+      "audit": {
+        "field": {
+          "$value": "{color.ember.700}"
+        },
+        "on-field": {
+          "$value": "{color.ember.50}"
+        },
+        "ink": {
+          "$value": "{color.ember.300}"
+        },
+        "tint": {
+          "$value": "{color.ember.950}"
+        }
+      },
+      "foundations": {
+        "field": {
+          "$value": "{color.ochre.700}"
+        },
+        "on-field": {
+          "$value": "{color.ochre.50}"
+        },
+        "ink": {
+          "$value": "{color.ochre.300}"
+        },
+        "tint": {
+          "$value": "{color.ochre.950}"
+        }
+      },
+      "tokens": {
+        "field": {
+          "$value": "{color.teal.700}"
+        },
+        "on-field": {
+          "$value": "{color.teal.50}"
+        },
+        "ink": {
+          "$value": "{color.teal.300}"
+        },
+        "tint": {
+          "$value": "{color.teal.950}"
+        }
+      },
+      "atoms": {
+        "field": {
+          "$value": "{color.violet.700}"
+        },
+        "on-field": {
+          "$value": "{color.violet.50}"
+        },
+        "ink": {
+          "$value": "{color.violet.300}"
+        },
+        "tint": {
+          "$value": "{color.violet.950}"
+        }
+      },
+      "molecules": {
+        "field": {
+          "$value": "{color.green.700}"
+        },
+        "on-field": {
+          "$value": "{color.green.50}"
+        },
+        "ink": {
+          "$value": "{color.green.300}"
+        },
+        "tint": {
+          "$value": "{color.green.950}"
+        }
+      },
+      "organisms": {
+        "field": {
+          "$value": "{color.sky.700}"
+        },
+        "on-field": {
+          "$value": "{color.sky.50}"
+        },
+        "ink": {
+          "$value": "{color.sky.300}"
+        },
+        "tint": {
+          "$value": "{color.sky.950}"
+        }
+      },
+      "templates": {
+        "field": {
+          "$value": "{color.slate.700}"
+        },
+        "on-field": {
+          "$value": "{color.slate.50}"
+        },
+        "ink": {
+          "$value": "{color.slate.300}"
+        },
+        "tint": {
+          "$value": "{color.slate.950}"
+        }
+      },
+      "living": {
+        "field": {
+          "$value": "{color.magenta.700}"
+        },
+        "on-field": {
+          "$value": "{color.magenta.50}"
+        },
+        "ink": {
+          "$value": "{color.magenta.300}"
+        },
+        "tint": {
+          "$value": "{color.magenta.950}"
+        }
+      },
+      "outro": {
+        "field": {
+          "$value": "{color.red.700}"
+        },
+        "on-field": {
+          "$value": "{color.red.50}"
+        },
+        "ink": {
+          "$value": "{color.red.300}"
+        },
+        "tint": {
+          "$value": "{color.red.950}"
+        }
+      }
     }
   }
 }

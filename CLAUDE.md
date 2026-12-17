@@ -19,6 +19,8 @@ Rules:
 - New challenge: implement ChallengeProps (src/game/contract.ts), register in src/game/registry.ts.
 - Every drag has a keyboard and click alternative; results are announced via the store's `announce`;
   never color alone; respect reduced motion (MotionRoot + `springs`/`fade`).
+- Read .claude/skills/frontend-design before restyling: no all-caps mono labels, middle-dot meta strings or identical rounded cards.
+- Each chapter has one main color (color-chapter-<id>-*), set via chapterStyle(); use --accent / --field, never a raw hue.
 - No AI-slop patterns: no purple-blue gradients, glassmorphism, bento grids, icon feature cards, sparkle/rocket
   emoji, XP/levels/badges/leaderboards, confetti. One big celebration only, in the outro.
 - Flag, don't guess: scope, story, balance or visual-direction questions go to README "Decisions for Lukas".
