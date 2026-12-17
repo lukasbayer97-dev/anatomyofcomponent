@@ -80,7 +80,7 @@ export const chapters: Chapter[] = [
     title: "Foundations",
     promise: "Color, type, space, shape and motion: the raw ingredients, chosen on purpose.",
     accent: "primitive",
-    status: "stub",
+    status: "built",
     beat: [
       {
         todo: "A moment where the foundations were missing or wrong: e.g. a spacing scale nobody followed, or a brand color that failed contrast on white.",
@@ -97,14 +97,15 @@ export const chapters: Chapter[] = [
     challenge: {
       id: "on-the-grid",
       title: "On the grid",
-      goal: "Snap misaligned elements onto the 4/8 pt spacing scale, then pick a text color that passes contrast.",
+      goal: "Move a card's five gaps onto the 4 pt spacing scale, then pick a secondary text color that passes contrast.",
       interaction:
-        "A card has five gaps measured in odd values (7px, 13px, 22px…), drawn as red-line measurements. Drag each gap's handle; it snaps to the nearest scale step. Then choose a label color from five swatches; the live ratio appears next to each.",
+        "A supplier card built by eye, with each gap drawn as a red-line measurement (7px, 13px, 22px…). Each gap has a slider that only stops on scale steps, so it snaps. A gap counts once it's on the scale and keeps related items closer than separate groups. Then pick the details' color from five swatches, each labelled with its actual contrast ratio.",
       keyboard:
-        "Each gap is a slider (arrow keys step through the scale only). Swatches are a radio group. Ratios are read out with the choice.",
+        "Each gap is a slider: arrow keys and Page Up/Down move one scale step, Home and End jump to the ends. The swatches are a radio group whose names include the ratio and verdict.",
       success:
-        "Gaps snap with a short spring and show their token name (space-4 = 16px). The color choice shows the actual ratio, e.g. '5.2:1, passes AA for body text'.",
-      solution: "Moves every gap to its intended step and selects the passing color, with each ratio shown.",
+        "A gap snaps with a short spring and shows its token (space-4 = 16px). A gap that's on the scale but breaks the rhythm gets a hint. Each color shows its ratio and what it's good for: '5.25:1, readable body text'.",
+      solution:
+        "Snaps every gap to its intended step (24 / 4 / 12 / 24 / 8) and picks neutral-600 at 5.25:1.",
       explanation:
         "A scale is only useful if it's the only option. And contrast is a number, not a feeling: 4.5:1 for body text, 3:1 for large text and UI.",
       inPractice: {

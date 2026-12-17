@@ -2,7 +2,7 @@
 
 An interactive, playable story about building a design system. One button grows from a single atom into a full product page. Each chapter is a moment from the work, teaches one concept, and, where it fits, lets the visitor make the decision themselves.
 
-**Status:** scaffold plus finished chapters 0 (_Intro_), 1 (_The mess_, with "Merge the mess") and 3 (_Design tokens_, with "Survive the rebrand"). Every other chapter is a written stub.
+**Status:** scaffold plus finished chapters 0 (_Intro_), 1 (_The mess_, with "Merge the mess"), 2 (_Foundations_, with "On the grid") and 3 (_Design tokens_, with "Survive the rebrand"). Every other chapter is a written stub.
 
 ## Run it
 
@@ -66,6 +66,8 @@ tokens/*.json (DTCG) ──Style Dictionary──▶ src/styles/generated/tokens
 
 **Chapter 1, The mess.** "Merge the mess": 14 buttons found in one product (each with a red-line spec and the screen it was found on) are sorted by what they're for into Primary, Secondary, Tertiary or Destructive. A live counter runs from 14 variants down to 3 or 4. Every placement explains which differences were intentional and which were accidental; a wrong group explains why and leaves the button where it was. When everything is sorted, each group merges into the real system variant. You can drag (dnd-kit, pointer), click a button and then "Move here", or do the same with Tab and Enter. Score: 1 minus 0.08 per wrong placement, minimum 0.5.
 
+**Chapter 2, Foundations.** "On the grid": a supplier card built by eye (padding 22, gaps 7 / 13 / 18 / 10) with live red-line measurements. Part 1: five sliders that only stop on the spacing scale (4–48px, read from the `space-*` tokens), each showing its token and whether the gap fits the rhythm (related things closer than separate groups). Each gap accepts a small range, e.g. padding 16–32. Part 2: pick the secondary text color from five swatches, each with its real contrast ratio and what it's good for (one is large-text only). The card springs to each new gap. Keyboard: arrows, Page Up/Down, Home/End on each slider. Score: 1 minus 0.1 per failing color, minimum 0.5.
+
 **Chapter 3, Design tokens.**
 
 - _Live token flow:_ edit the primitive at the bottom of the button's chain (presets or a custom color) and watch it travel through every tier into the live button. The blast radius ("changes 2 semantic and 2 component tokens") and the label contrast ratio update live, and one preset fails AA on purpose. Brand and theme switches re-route the chain.
@@ -99,6 +101,10 @@ These change the story, scope, game balance or visual direction, so I haven't de
 7. **"14 variants → 3" (Chapter 1).** Implemented as recommended: 3 or 4 both count as right, and the feedback explains the trade-off. To make 3 the only right answer, change `acceptedGroups` in `chapters/audit/mess-data.ts`.
 8. **The audit board in dark mode.** The 14 found buttons keep their original (light-product) colors on the dark canvas, because they're a picture of the old product. Alternatively, put the board on a light "screenshot" surface in both themes. **Recommend: the light surface, so it reads as evidence.**
 9. **Outro links.** The portfolio URL and contact method are needed.
+10. **How strict is "on the grid" (Chapter 2)?** Each gap accepts a small range instead of one value (padding 16–32, title → details 4–8, details → description 12–16, description → actions 20–32, between buttons 8–12), because rhythm is a judgment call. The solution shows one answer (24 / 4 / 12 / 24 / 8).
+    - a) **Keep the ranges (current); the feedback explains the trade-off.**
+    - b) One right value per gap: clearer lesson, more "guess what I was thinking".
+    - Ranges live in `GAPS` in `chapters/foundations/scale.ts`.
 
 ## Small things I fixed or chose along the way
 
@@ -108,6 +114,8 @@ These change the story, scope, game balance or visual direction, so I haven't de
 - Keyboard: chapter navigation uses J/K (ignored inside form fields and dialogs). Moving between chapters moves focus to the chapter heading.
 - Drag and drop uses `@dnd-kit/core` with the pointer sensor only. Keyboard and click go through plain buttons (select, then "Move here"), so there's never a hidden keyboard drag mode to learn.
 - The button now has secondary, tertiary and destructive variants as component tokens (`button-secondary-*` etc.), with semantic `color-action-danger-*`. All 252 pairings pass AA.
+- Contrast ratios are rounded down when shown (5.258 shows as 5.25:1), so a value displayed as passing always really passes.
+- The Chapter 2 card is pinned to light, like the Chapter 3 mini screens (see decision 6).
 - System Health weights are equal (1/8 per challenge). They're set in `game/policy.ts`.
 
 ## Placeholders

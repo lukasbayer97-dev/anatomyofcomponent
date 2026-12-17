@@ -1,6 +1,7 @@
 import type { ChallengeDefinition } from "./contract";
 import { challengeWeight } from "./policy";
 import { MergeChallenge } from "@/chapters/audit/MergeChallenge";
+import { GridChallenge } from "@/chapters/foundations/GridChallenge";
 import { RebrandChallenge } from "@/chapters/tokens/RebrandChallenge";
 
 /**
@@ -9,5 +10,6 @@ import { RebrandChallenge } from "@/chapters/tokens/RebrandChallenge";
  */
 export const challengeRegistry: Partial<Record<string, ChallengeDefinition>> = {
   "merge-the-mess": { id: "merge-the-mess", weight: challengeWeight, Component: MergeChallenge },
+  "on-the-grid": { id: "on-the-grid", weight: challengeWeight, Component: GridChallenge },
   "survive-the-rebrand": { id: "survive-the-rebrand", weight: challengeWeight, Component: RebrandChallenge },
 };
