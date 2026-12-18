@@ -96,14 +96,14 @@ const SHAPES: Record<SectionId, Part[]> = {
     { d: frame(100, 100, 96, 5) },
     ...group(100, 100, 4, 78, 6, (i, j) => (i === 0 ? 1 : j === 0 ? 0.6 : 0.35)),
   ],
-  // A system that keeps growing: a solid core with new pieces arriving around it.
-  living: group(100, 100, 4, 92, 6, (i, j) => {
+  // A living system: the whole page in its frame, every part in use and governed.
+  living: [{ d: frame(100, 100, 96, 5) }, ...group(100, 100, 4, 78, 6)],
+  // What I learned: a solid core, with new pieces still arriving around it.
+  outro: group(100, 100, 4, 92, 6, (i, j) => {
     if (i >= 1 && i <= 2 && j >= 1 && j <= 2) return 1;
     const grow: Record<string, number> = { "0,2": 0.6, "1,0": 0.35, "3,1": 0.6, "2,3": 0.35, "3,3": 0.35 };
     return grow[`${i},${j}`] ?? null;
   }),
-  // Shipped: the frame filled, every part decided.
-  outro: [{ d: frame(100, 100, 96, 5) }, ...group(100, 100, 4, 78, 6)],
 };
 
 export function ChapterShape({ id, className = "" }: { id: SectionId; className?: string }) {
