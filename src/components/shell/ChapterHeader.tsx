@@ -36,7 +36,7 @@ export function ChapterTiles({
           id={chapter.id}
           className="absolute top-0 right-0 w-[min(48%,52svh)] lg:w-[min(calc(40%-0.6*var(--ds-space-gutter)),52svh)]"
         />
-        <div className="grid gap-5 pt-[30svh] lg:col-span-6">
+        <div className="grid gap-5 pt-[30svh] lg:col-span-full">
           <h2 id={headingId} className="type-h2 max-w-[14ch]">
             <span className="sr-only">{ui.nav.chapter(chapter.number)}: </span>
             {chapter.title}

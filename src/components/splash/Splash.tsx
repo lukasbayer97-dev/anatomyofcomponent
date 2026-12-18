@@ -82,7 +82,7 @@ export function Splash() {
           transition={springs.gentle}
           className="page-grid grid justify-items-start gap-8"
         >
-          <p className="type-lead text-stage-muted lg:col-span-6">{copy.byline}</p>
+          <p className="type-lead text-stage-muted lg:col-span-full">{copy.byline}</p>
           <a
             href="#contents"
             className="pill-primary pill-primary--stage lg:col-span-6 lg:col-start-1 lg:justify-self-start"
