@@ -55,7 +55,16 @@ export const outroCopy = {
     "german-stress-test": (s: Stats) =>
       s.found === undefined
         ? undefined
-        : `${s.found} German breakages found and fixed: label, chip and button.`,
+        : `${s.found} German breakages fixed: label, chip and button.${
+            // address is the index of the rule in copy-organisms (0 Sie, 1 du, 2 each team).
+            s.address === 0
+              ? " Sie, everywhere."
+              : s.address === 1
+                ? " Du, everywhere."
+                : s.address === 2
+                  ? " Du or Sie left to each team."
+                  : ""
+          }`,
     "build-with-what-you-have": (s: Stats) =>
       s.coverage === undefined ? undefined : `${s.coverage}% system coverage.`,
     "governance-call": (s: Stats) =>

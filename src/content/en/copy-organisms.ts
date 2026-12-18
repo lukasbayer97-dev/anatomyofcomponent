@@ -50,13 +50,71 @@ export const organismsCopy = {
   fine: (name: string) =>
     `The ${name.toLowerCase()} holds up in German. Look for text that's cut off or squeezed.`,
   already: (name: string) => `The ${name.toLowerCase()} is already flagged and fixed.`,
-  done: (wrong: number) =>
-    `All three breakages found and fixed. The dialog now survives the longest real copy.${
+  solutionResult:
+    "The label truncated, the chip cut its second line and the button clipped its text: each fixed by letting the component grow with its content. Then one rule for address, Sie everywhere, written into the system.",
+  remaining: (n: number) => `${n} still to find.`,
+
+  /** Step 2: the form of address. Opens once the three layout breakages are fixed. */
+  addressHeading: "2. Du or Sie?",
+  addressIntro:
+    "The dialog fits now, but read what it says. Three teams wrote its messages, and they address the user differently: du is informal, Sie is formal. The users are purchasing teams at business customers.",
+  addressLocked: "Fix the three layout breakages first; then the dialog's messages come up here.",
+  messagesLabel: "The dialog's messages",
+  mixedTag: (form: string) => `Uses ${form}`,
+  messages: [
+    {
+      where: "No results",
+      team: "Orders team",
+      du: "Keine Bestellungen gefunden. Passe deine Filter an.",
+      sie: "Keine Bestellungen gefunden. Passen Sie Ihre Filter an.",
+      mixed: "du",
+    },
+    {
+      where: "Reset filters",
+      team: "Platform team",
+      du: "Willst du alle Filter zurücksetzen?",
+      sie: "Möchten Sie alle Filter zurücksetzen?",
+      mixed: "sie",
+    },
+    {
+      where: "Loading failed",
+      team: "Supplier team",
+      du: "Das hat nicht geklappt. Versuch es noch einmal.",
+      sie: "Das hat nicht geklappt. Bitte versuchen Sie es noch einmal.",
+      mixed: "du",
+    },
+  ],
+  ruleLabel: "Which rule goes into the system?",
+  rules: [
+    {
+      id: "sie",
+      label: "Sie, everywhere",
+      detail: "One rule in the system's content guidelines, followed by every component string.",
+      tone: "positive",
+      result:
+        "One form, written down once: every message now says Sie. For purchasing teams at business customers, Sie is the expected default; a consumer brand might choose du. Either way, it's one decision for the whole product, not one per screen.",
+    },
+    {
+      id: "du",
+      label: "Du, everywhere",
+      detail: "One rule in the system's content guidelines, followed by every component string.",
+      tone: "neutral",
+      result:
+        "Consistent, which is the main point: every message now says du. For a formal B2B audience it's a bold choice, and it has to be a brand decision, made once, not a translator's guess.",
+    },
+    {
+      id: "team",
+      label: "Each team decides",
+      detail: "Whatever fits the screen and the team's taste.",
+      tone: "neutral",
+      result:
+        "That's how the dialog got here: three teams, two forms, one dialog. Users notice the switch mid-task. Address is a product decision; it belongs in the system once, so every component speaks the same way.",
+    },
+  ],
+  done: (wrong: number, rule: string) =>
+    `All three breakages fixed${rule === "team" ? ", but the dialog still mixes du and Sie" : ", and the dialog speaks one way"}.${
       wrong === 0
         ? ""
         : ` ${wrong} ${wrong === 1 ? "part" : "parts"} checked that were fine: worth checking too.`
     }`,
-  solutionResult:
-    "The label truncated, the chip cut its second line and the button clipped its text. Each fixed by letting the component grow with its content.",
-  remaining: (n: number) => `${n} still to find.`,
 } as const;

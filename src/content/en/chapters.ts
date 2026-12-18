@@ -261,26 +261,23 @@ export const chapters: Chapter[] = [
     challenge: {
       id: "german-stress-test",
       title: "German stress test",
-      goal: "Switch the filter dialog to German and find the places where the layout breaks.",
+      goal: "Switch the filter dialog to German, find the places where the layout breaks, then decide how it addresses the user: du or Sie.",
       interaction:
-        "Toggle the dialog between English and German. Click each spot where something breaks (a truncated label, a button that overflows, a chip that wraps badly) to flag it.",
+        "Toggle the dialog between English and German. Click each spot where something breaks (a truncated label, a button that overflows, a chip that wraps badly) to flag it. Then pick the system's rule for du or Sie; the dialog's messages follow it.",
       keyboard:
         "The language toggle is a switch. Each candidate area is a focusable region; Enter flags it. A list of flagged issues is shown as text.",
       success:
         "Each correct flag shows the fix the system needs (e.g. 'Buttons must allow wrapping or grow; never fix their width'), in the organism color.",
       solution: "Flags every breaking spot and shows the fixed dialog next to the broken one.",
       explanation:
-        "Components have to be designed for the longest real content, not the shortest mockup copy.",
+        "Components have to be designed for the longest real content, not the shortest mockup copy. And how a product speaks is a system decision too: one form of address, written down once.",
       inPractice: { todo: "How you handled du vs. Sie and long compound words in a real product." },
       card: {
         title: "Stress-tested dialog",
-        summary: "Works in English and German, with the longest real copy.",
+        summary: "Works in English and German, with the longest real copy and one form of address.",
       },
     },
-    flags: [
-      "The brief was cut off mid-sentence in this chapter ('find the places where the layout breaks, and…'). The challenge spec above guesses the rest; please supply the missing part.",
-      "The du vs. Sie decision is mentioned in the story beat but has no interaction yet. Should it be part of this challenge (e.g. a second step choosing the tone for a B2B product)?",
-    ],
+    flags: [],
   },
   {
     id: "templates",

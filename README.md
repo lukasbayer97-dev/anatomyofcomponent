@@ -79,7 +79,7 @@ tokens/*.json (DTCG) ──Style Dictionary──▶ src/styles/generated/tokens
 
 **Chapter 5, Molecules.** "Assemble it": four atoms (label, input, hint, error) go into four slots in reading order, by drag, or select and "Place here". Then the real, wired field appears (`for`/`id`, `aria-describedby`, `aria-invalid`) with the wiring spelled out, and you choose the most helpful of three error messages. Score: 1 minus 0.1 per wrong move, minimum 0.5.
 
-**Chapter 6, Organisms.** "German stress test": a filter dialog that fits in English. Switch it to German and click every spot that breaks (a truncated label, a clipped chip, a fixed-width primary button); a flagged spot is fixed in place with its rule. Parts that were fine say so. Score: 1 minus 0.1 per wrong flag, minimum 0.5.
+**Chapter 6, Organisms.** "German stress test": a filter dialog that fits in English. Switch it to German and click every spot that breaks (a truncated label, a clipped chip, a fixed-width primary button); a flagged spot is fixed in place with its rule. Parts that were fine say so. Then step 2, du or Sie: the dialog's three messages mix both forms, and you choose the system's rule (Sie everywhere, du everywhere, or each team decides); the messages follow it. Score: 1 minus 0.1 per wrong flag, minus 0.15 for du or 0.3 for "each team decides", minimum 0.5.
 
 **Chapter 7, Templates.** "Build with what you have": fill five regions of a list page, each from the system or from a quicker one-off. A coverage meter and a page preview show the result; each one-off explains what it costs. Score: 0.5 plus 0.5 × coverage.
 
@@ -103,9 +103,7 @@ These change the story, scope, game balance or visual direction, so I haven't de
    - a) **Show unearned cards in the outro as "the decisions I made", greyed out, so the summary always works.**
    - b) Award every card on scroll.
    - c) Keep it as is.
-3. **Chapter 6 brief was cut off** ("find the places where the layout breaks, and…"). The challenge is built as layout only: find and fix three breakages. Should du vs. Sie be a second step of that challenge?
-   - a) **Add a short du/Sie decision after the layout fixes (it's the more senior insight).**
-   - b) Keep it to layout only.
+3. **Chapter 6: du/Sie added as a second step (Lukas, Dec 2026).** After the three layout fixes, the dialog's three messages (written by three teams, mixing du and Sie) come up, and you choose the rule the system writes down: Sie everywhere (full credit; the expected default for purchasing teams at business customers), du everywhere (consistent, so most of the credit) or each team decides (the least). The messages switch to the chosen form. Still open: the rest of the cut-off brief ("find the places where the layout breaks, and…"), if it said more.
 4. **Brand alias as a tier.** The chain has four steps (`component → semantic → brand alias → primitive ramp`); the UI shows the brand alias inside the primitive tier, so "three tiers" stays true.
    - a) **Keep it inside primitive (current).**
    - b) Call it a fourth "brand" tier: more accurate, but the lesson is less simple.
