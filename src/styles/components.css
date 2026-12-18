@@ -391,3 +391,79 @@ html[data-traveller="on"] .traveller-anchor__still {
   pointer-events: none;
   will-change: transform;
 }
+.traveller-anchor--slot {
+  --traveller-k: 0.75;
+}
+@media (min-width: 64rem) {
+  .traveller-anchor--slot {
+    --traveller-k: 0.95;
+  }
+}
+
+/*
+ * The outro's final page. Before the button lands it is a blueprint: every part a dashed outline in the
+ * outro's foreground. On landing ([data-landed]) the parts fill with their own chapter colours one after
+ * another, starting at the slot the button landed in. The one big celebration; instant under reduced motion.
+ */
+.landing-page {
+  --page-fg: var(--fg);
+  display: grid;
+  gap: var(--ds-space-gutter);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "header" "action" "field" "dialog" "list" "variants" "side" "footer";
+}
+@media (min-width: 64rem) {
+  .landing-page {
+    grid-template-columns: minmax(0, 0.8fr) repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "header header header header"
+      "side dialog dialog field"
+      "side list list action"
+      "side variants variants action"
+      "footer footer footer footer";
+  }
+}
+.landing-part {
+  display: grid;
+  align-content: space-between;
+  gap: var(--ds-space-4);
+  min-height: var(--ds-space-32);
+  padding: var(--ds-space-tile);
+  border: var(--ds-border-width-thick) dashed var(--page-fg);
+  border-radius: var(--ds-radius-tile);
+  color: var(--page-fg);
+  transition:
+    background-color var(--ds-motion-duration-emphasis) var(--ds-motion-easing-standard),
+    border-color var(--ds-motion-duration-emphasis) var(--ds-motion-easing-standard),
+    color var(--ds-motion-duration-emphasis) var(--ds-motion-easing-standard);
+  transition-delay: calc(var(--i) * 110ms);
+}
+.landing-part--action {
+  align-content: start;
+}
+.landing-page[data-landed] .landing-part {
+  border-style: solid;
+  border-color: var(--swatch);
+  background: var(--swatch);
+  color: var(--on-swatch);
+  animation: part-pop 520ms var(--ds-motion-easing-standard) both;
+  animation-delay: calc(var(--i) * 110ms);
+}
+@keyframes part-pop {
+  0% {
+    transform: scale(0.96);
+  }
+  55% {
+    transform: scale(1.025);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-part,
+  .landing-page[data-landed] .landing-part {
+    transition: none;
+    animation: none;
+  }
+}

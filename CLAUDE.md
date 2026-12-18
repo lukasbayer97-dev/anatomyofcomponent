@@ -39,6 +39,8 @@ Rules:
   (`.tile--line`), not differently coloured. Never a raw hue.
 - One travelling button (src/components/traveller): a fixed, aria-hidden copy flies between `TravellerAnchor`s in the
   chapter openers and grows stage by stage. Anchors draw still copies, so reduced motion and no-JS still work.
+  Its last anchor is the open slot on the outro's final page (`OutroLanding`): `TRAVELLER_LANDED` fills the blueprint
+  with chapter colours. That landing is the outro's one celebration; with no traveller it lands when the slot is in view.
 - Light bases are the saturated chapter colour (`swatch` is that colour in every mode: nav rail, contents tiles).
   One fixed `SectionBackdrop` paints the page behind every `[data-palette]` section and grows the next section's
   colour as a circle when the active section changes; sections are transparent while it runs.

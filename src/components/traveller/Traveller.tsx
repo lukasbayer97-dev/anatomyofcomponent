@@ -7,11 +7,14 @@ import { TravellerStage } from "./TravellerStage";
 const CANVAS_W = 320;
 const easeInOut = (x: number) => -(Math.cos(Math.PI * x) - 1) / 2;
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+/** Fired once, on window, when the button lands in its last anchor (the outro's open slot). */
+export const TRAVELLER_LANDED = "traveller:landed";
 
 /**
- * One button that travels down the whole story, after Stride's travelling bar. Every chapter opener has an
- * anchor (TravellerAnchor). While a chapter's section rises from the bottom of the screen to the top, this
- * single fixed copy flies from the previous chapter's anchor to the new one, turning edge-on halfway (a
+ * One button that travels down the whole story, after Stride's travelling bar. Every chapter has an anchor
+ * (TravellerAnchor), in its opener or, in the outro, in the final page's open slot. While the next anchor
+ * rises from the bottom of the screen to a quarter of the way down, this single fixed copy flies from the
+ * previous anchor to it, turning edge-on halfway (a
  * flip drawn as a horizontal squash) and coming back as the next stage of its growth: a lone button, the
  * mess, the grid, a token, its states, a field, a dialog, a page, a page in versions, shipped.
  *
@@ -28,6 +31,7 @@ export function Traveller() {
     const ids = content.chapters.map((c) => c.id);
     let frame = 0;
     let shown: ChapterId | null = null;
+    let landed = false;
 
     const place = () => {
       frame = 0;
@@ -35,23 +39,25 @@ export function Traveller() {
       const flip = flipRef.current;
       if (!box || !flip) return;
       const vh = window.innerHeight;
-      const sections = ids.map((id) => document.getElementById(id));
       const anchors = ids.map((id) => document.querySelector<HTMLElement>(`[data-traveller-anchor="${id}"]`));
+      const rects = anchors.map((a) => a?.getBoundingClientRect());
 
-      // The segment: the last chapter whose section has started to come up from the bottom of the screen.
+      // The segment: the last anchor that has started to come up from the bottom of the screen.
       let i = 0;
-      sections.forEach((s, k) => {
-        if (s && s.getBoundingClientRect().top < vh) i = k;
+      rects.forEach((r, k) => {
+        if (r && r.top < vh) i = k;
       });
-      const to = anchors[i]?.getBoundingClientRect();
+      const to = rects[i];
       if (!to) return;
 
       let rect = { x: to.left, y: to.top, w: to.width, h: to.height };
       let e = 1;
       if (i > 0) {
-        const from = anchors[i - 1]?.getBoundingClientRect();
-        const top = sections[i]!.getBoundingClientRect().top;
-        e = easeInOut(clamp01(1 - top / vh));
+        const from = rects[i - 1];
+        // 0 as the anchor enters at the bottom, 1 once it is a quarter of the way down the screen.
+        // The last anchor (the outro's open slot) lands once its centre is a little below the middle.
+        const end = i === ids.length - 1 ? Math.max(0, 0.6 * vh - to.height / 2) : 0.25 * vh;
+        e = easeInOut(clamp01((vh - to.top) / Math.max(1, vh - end)));
         if (from && e < 1) {
           // Keep both ends just off-screen at most, so the button drops in from the top and lands below.
           const a = { x: from.left, y: Math.max(from.top, -from.height), w: from.width };
@@ -59,6 +65,11 @@ export function Traveller() {
           const w = a.w + (b.w - a.w) * e;
           rect = { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, w, h: (w * 220) / CANVAS_W };
         }
+      }
+
+      if (!landed && i === ids.length - 1 && e >= 1) {
+        landed = true;
+        window.dispatchEvent(new Event(TRAVELLER_LANDED));
       }
 
       const next = i > 0 && e < 0.5 ? ids[i - 1] : ids[i];

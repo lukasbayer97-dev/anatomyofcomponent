@@ -11,7 +11,16 @@ import { TravellerAnchor } from "../traveller/TravellerAnchor";
  * cut-out shape behind, the title and promise at the bottom (where am I), and the ink tile beside them (why
  * it matters). Skimmers read this screen and move on. Below the fold: the story and the lesson.
  */
-export function ChapterTiles({ chapter, headingId }: { chapter: Chapter; headingId: string }) {
+export function ChapterTiles({
+  chapter,
+  headingId,
+  travellerInOpener = true,
+}: {
+  chapter: Chapter;
+  headingId: string;
+  /** False where the chapter places its own TravellerAnchor (the outro's landing slot). */
+  travellerInOpener?: boolean;
+}) {
   const { ui } = content;
   return (
     <>
@@ -23,10 +32,12 @@ export function ChapterTiles({ chapter, headingId }: { chapter: Chapter; heading
           id={chapter.id}
           className="chapter-shape absolute top-0 right-0 -z-10 w-[min(48%,32rem,52svh)]"
         />
-        <TravellerAnchor
-          id={chapter.id}
-          className="absolute top-28 left-0 lg:top-[26%] lg:left-1/2 lg:-translate-x-1/2"
-        />
+        {travellerInOpener && (
+          <TravellerAnchor
+            id={chapter.id}
+            className="absolute top-28 left-0 lg:top-[26%] lg:left-1/2 lg:-translate-x-1/2"
+          />
+        )}
         <div className="grid gap-5 pt-[30svh] lg:col-span-2">
           <h2
             id={headingId}
