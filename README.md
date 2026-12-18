@@ -136,7 +136,7 @@ These change the story, scope, game balance or visual direction, so I haven't de
 14. **Governance answers (Chapter 8), confirmed (Lukas, Dec 2026).** Each request has one recommended call (purple button: keep local; date range picker: accept; editable cells: adapt); a defensible second choice earns half credit. The copy is in `src/content/en/copy-living.ts`.
 15. **Atoms rounds.** "Play again" moves to the next broken state (focus, disabled in dark, loading width), so a replay is a new puzzle, not the same answer. Recommend keeping it; the alternative is a random round.
 
-16. **Challenges on white, components in the chapter colour (Lukas, Dec 2026).** Every challenge is a full-width white band inside its chapter (ink band in dark mode); the chapter colour stays for the story around it. On the band the specimen buttons are filled with the chapter colour and have ink labels, and the result panel is the chapter colour. To make the chapter colour match the component it's about, Chapter 1 (the mess, whose found buttons are blue) is now blue and Chapter 7 (templates) took its red.
+16. **Challenges on white, components in the chapter colour (Lukas, Dec 2026).** Every challenge is a full-width white band inside its chapter (ink band in dark mode); the chapter colour stays for the story around it. On the band the specimen buttons are filled with the chapter colour and have ink labels, and the result panel is the chapter colour. To make the chapter colour match the component it's about, Chapter 1 (the mess, whose found buttons are blue) is now blue and Chapter 7 (templates) took its red (confirmed by Lukas, Dec 2026).
 
 ## Credits
 
