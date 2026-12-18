@@ -29,6 +29,9 @@
     color-scheme: light;
     /* Leave room for the sticky progress bar when jumping to a chapter. */
     scroll-padding-top: calc(var(--ds-space-24) + var(--ds-space-4));
+    /* Every section is a stop: home, contents and each chapter. A section taller than the screen scrolls
+       freely inside; scrolling past its end stops at the start of the next one. */
+    scroll-snap-type: y mandatory;
     /* Decorative shapes and full-bleed bands may reach past the edge; the page never scrolls sideways. */
     overflow-x: clip;
   }

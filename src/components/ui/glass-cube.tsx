@@ -237,6 +237,17 @@ float edgeness(vec3 own) {
   return 1.0 - max(abs(own.x), max(abs(own.y), abs(own.z)));
 }
 
+// the rounded edges catch light split into colours, like a prism: across a bevel (edgeness 0 on a flat face,
+// growing towards the corner of the bevel) red comes first, then green, then blue
+float band(float e, float at) {
+  float x = (e - at) / 0.07;
+  return exp(-x * x);
+}
+vec3 fringe(float e) {
+  float on = smoothstep(0.0005, 0.01, e);
+  return on * vec3(band(e, 0.06) + 0.35 * band(e, 0.22), band(e, 0.13), band(e, 0.2) + 0.3 * band(e, 0.06));
+}
+
 // one small cube of glass, in the cluster's frame: light given off (premultiplied) and how much it covers
 vec4 glassCube(vec3 o, vec3 d, float t) {
   vec3 p = o + d * t;
@@ -268,16 +279,18 @@ vec4 glassCube(vec3 o, vec3 d, float t) {
   vec3 trans = vec3(0.0);
   if (dot(leaving, leaving) > 1e-6) trans = through * uGlass;
   else {
+    // light caught inside: clean glass mostly passes the page on, with a faint sheen where it meets the sky
     float k = sky(gOri * reflect(inside, nFar));
-    seen += through * uGlass * 0.75 * k;
-    trans = through * uGlass * (1.0 - min(k, 1.0));
+    seen += through * uGlass * 0.18 * k;
+    trans = through * uGlass * (1.0 - 0.35 * min(k, 1.0));
   }
-  seen += through * smoothstep(0.006, 0.03, edgeness(ownFar)) * mix(uGlass, vec3(1.0), 0.5) * 0.35;
+  seen += through * fringe(edgeness(ownFar)) * 0.45;
   seen += smoothstep(0.0005, 0.004, edgeness(ownNormal)) * cubeGlow(own - ownNormal * 0.12, glowColor) * 0.35;
+  seen += fringe(edgeness(ownNormal)) * 0.7;
   vec3 r = gOri * reflect(d, n);
   float f = 0.04 + 0.96 * pow(1.0 - clamp(dot(-d, n), 0.0, 1.0), 5.0);
   float k = sky(r);
-  vec3 light = (1.0 - f) * seen + f * (vec3(0.95 * k) + lamps(r));
+  vec3 light = (1.0 - f) * seen + f * (vec3(0.4 * k) + lamps(r));
   vec3 left = (1.0 - f) * trans + f * (1.0 - min(k, 1.0));
   // frosted: part of what would show through is the page colour, softened and a touch lighter
   light += left * uFrost * mix(uBack, vec3(1.0), 0.12);

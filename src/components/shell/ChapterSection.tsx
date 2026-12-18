@@ -21,7 +21,7 @@ export function ChapterSection({
       data-chapter={chapter.id}
       data-palette={chapter.id}
       style={chapterStyle(chapter.id)}
-      className="chapter-section scroll-mt-18"
+      className="chapter-section"
     >
       <div className="mx-auto grid max-w-[100rem] gap-(--ds-space-gutter) px-(--ds-space-gutter) pt-(--ds-space-gutter) pb-28">
         <ChapterTiles chapter={chapter} headingId={headingId} />

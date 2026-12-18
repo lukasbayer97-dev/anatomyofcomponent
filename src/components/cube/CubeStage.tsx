@@ -30,7 +30,6 @@ const mix3 = (a: Vec3, b: Vec3, t: number): Vec3 => [
 const WHITE: Vec3 = [1, 1, 1];
 const BLACK: Vec3 = [0, 0, 0];
 const GLASS: Vec3 = [0.93, 0.95, 0.98];
-const FROST = 0.55;
 
 /** Rotation about the cube's corner axis, so `corner` 0 sits flat on a face and 1 stands on its corner. */
 const K = [-Math.SQRT1_2, 0, Math.SQRT1_2];
@@ -95,17 +94,11 @@ export function CubeStage() {
         return cssColorToRgb(value || "#888");
       };
       const swatch = (id: string) => read(id, "--swatch");
-      // clean frosted glass: it softens the section colour behind it rather than letting it all through
-      const frosted = (id: CubePlace, look: Look): Look => ({
-        ...look,
-        back: read(id, "--base"),
-        frost: FROST,
-      });
       const system: Look = {
         light: [swatch("audit"), swatch("atoms"), swatch("living"), swatch("foundations")],
         glass: GLASS,
-        glow: 1.55,
-        clarity: 0.78,
+        glow: 0.7,
+        clarity: 1,
       };
       const white: Look = {
         light: [
@@ -115,22 +108,22 @@ export function CubeStage() {
           [1, 1, 1],
         ],
         glass: [0.98, 0.98, 0.99],
-        glow: 1.5,
-        clarity: 0.7,
+        glow: 0.5,
+        clarity: 1,
       };
       looks = new Map(
         places.map((id) => {
-          if (id === "stage") return [id, frosted(id, white)];
-          if (id === "outro") return [id, frosted(id, system)];
+          if (id === "stage") return [id, white];
+          if (id === "outro") return [id, system];
           const s = swatch(id);
           return [
             id,
-            frosted(id, {
+            {
               light: [mix3(s, BLACK, 0.25), s, mix3(s, WHITE, 0.45), WHITE],
               glass: GLASS,
-              glow: 1.45,
-              clarity: 0.8,
-            }),
+              glow: 0.6,
+              clarity: 1,
+            },
           ];
         }),
       );
@@ -247,8 +240,6 @@ export function CubeStage() {
               glass: GLASS,
               glow: lerp(la.glow, lb.glow, e),
               clarity: lb.clarity,
-              back: la.back && lb.back ? mix3(la.back, lb.back, e) : lb.back,
-              frost: lb.frost,
             }
           : lb;
       return { clusters, look };

@@ -375,6 +375,9 @@
   }
   /* A chapter section: full-bleed, one base background, one foreground. */
   .chapter-section {
+    /* A chapter stops right under the sticky nav (72px; html scroll-padding leaves 112px for other jumps). */
+    scroll-snap-align: start;
+    scroll-margin-top: calc(18 * var(--ds-space-1) - var(--ds-space-24) - var(--ds-space-4));
     min-height: 100svh;
     background: var(--base);
     color: var(--fg);
@@ -455,6 +458,7 @@
   }
   /* "Start the story" lands on the contents with its top at the top of the screen (no nav above it yet), so
      the whole contents fills the screen and stops at its bottom; scrolling on reaches chapter 00. */
+  #top,
   #contents {
     scroll-margin-top: calc(-1 * (var(--ds-space-24) + var(--ds-space-4)));
   }

@@ -34,6 +34,9 @@ Rules:
   (subtitles), type-h4 (challenge steps), type-eyebrow (tile labels), body, text-label (meta). No other sizes in chrome;
   each heading level has exactly one look. No caption size.
 - Read .claude/skills/frontend-design before restyling: no all-caps mono labels, middle-dot meta strings or identical rounded cards.
+- Every section is a scroll stop (mandatory snap on html, `.chapter-section` snaps to start; chapters under the
+  72px nav, home and contents at the top). Tall sections scroll freely inside; don't add snap points within them.
+- The cube is clear glass (no frost, faint inner light, prism-coloured edges); never milky.
 - No entry animation: the page opens on the home page, a plain full-screen title on the black stage,
   a palette section ("stage") like the chapters. The page never scrolls sideways (overflow-x: clip on html/body).
 - Every chapter (and the contents) fills at least the viewport; its opener is a full-screen poster (outlined number,
