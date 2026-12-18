@@ -2,7 +2,7 @@
 
 An interactive, playable story about building a design system. One button grows from a single atom into a full product page. Each chapter is a moment from the work, teaches one concept, and, where it fits, lets the visitor make the decision themselves.
 
-**Status:** scaffold plus finished chapters 0 (_Intro_), 1 (_The mess_, with "Merge the mess"), 2 (_Foundations_, with "On the grid") and 3 (_Design tokens_, with "Survive the rebrand"). Every other chapter is a written stub.
+**Status:** every chapter is built and every challenge is playable (eight challenges, chapters 1 to 8), from the intro to the outro landing. What's left needs Lukas: the `TODO(Lukas)` stories, the outro links, and the open decisions below.
 
 ## Run it
 
@@ -39,7 +39,7 @@ src/
   components/splash/        Splash (the entry screen)
   components/ui/            vendored components (wave-type.tsx); see "Splash" below
   components/specimen/      SystemButton, DsScope (isolated token scope), Inspectable (token inspector), TokenChain
-  chapters/                 one folder per built chapter; ChapterStub renders unbuilt chapters from content
+  chapters/                 one folder per chapter; shared/PlayableChapter renders a chapter with its challenge, ChapterStub is the fallback
 ```
 
 The boundaries that matter:
@@ -75,6 +75,16 @@ tokens/*.json (DTCG) ──Style Dictionary──▶ src/styles/generated/tokens
 - _Live token flow:_ edit the primitive at the bottom of the button's chain (presets or a custom color) and watch it travel through every tier into the live button. The blast radius ("changes 2 semantic and 2 component tokens") and the label contrast ratio update live, and one preset fails AA on purpose. Brand and theme switches re-route the chain.
 - _Survive the rebrand:_ a hard-coded screen and a tokenized screen. Find & replace catches 10 of 18 values; the rest were typed differently (lowercase, `rgb()`, hover shades, near-miss blues, an email template). After a few manual fixes you can fast-forward. The tokenized side takes one alias change. The payoff compares 18 values in 9 files with 1 alias in 1 file. It has a spec card, System Health, a solution path and skip.
 
+**Chapter 4, Atoms.** "Spot the broken state": a live button with Disabled and Loading switches sits next to a state matrix (light and dark × default, hover, active, focus, disabled, loading). One state is broken; find it by trying the button and checking cells in the matrix (arrow keys, Home/End, Enter). The round rotates with "Play again": a missing focus ring in light mode (WCAG 2.4.7), a disabled state that vanishes in dark mode, a loading state that changes the button's width. Found shows broken and fixed side by side with the rule. Score: 1 minus 0.15 per wrong cell, minimum 0.5.
+
+**Chapter 5, Molecules.** "Assemble it": four atoms (label, input, hint, error) go into four slots in reading order, by drag, or select and "Place here". Then the real, wired field appears (`for`/`id`, `aria-describedby`, `aria-invalid`) with the wiring spelled out, and you choose the most helpful of three error messages. Score: 1 minus 0.1 per wrong move, minimum 0.5.
+
+**Chapter 6, Organisms.** "German stress test": a filter dialog that fits in English. Switch it to German and click every spot that breaks (a truncated label, a clipped chip, a fixed-width primary button); a flagged spot is fixed in place with its rule. Parts that were fine say so. Score: 1 minus 0.1 per wrong flag, minimum 0.5.
+
+**Chapter 7, Templates.** "Build with what you have": fill five regions of a list page, each from the system or from a quicker one-off. A coverage meter and a page preview show the result; each one-off explains what it costs. Score: 0.5 plus 0.5 × coverage.
+
+**Chapter 8, Living system.** "Governance call": three contribution requests (a purple campaign button, a date range picker three teams built, editable cells for one team's price list), each accepted, adapted or kept local. Consistency and adoption gauges move with each call, and each answer explains its trade-off. Score: the average credit per request, minimum 0.4.
+
 **Splash.** The entry screen in front of Chapter 0. A live type field (`components/ui/wave-type.tsx`) runs one scene per chapter, each in that chapter's color, in story order. One scene sets all ten chapter colors on the canvas at once. The title re-sets itself through three line breaks ("Anatomy / of / a / Component", "Anatomy of / a Component", "Anatomy of a Component") with a spring, because the same words in a different layout are what a component has to survive. With reduced motion, the field holds a still frame and the title stays put. The pointer bends the letters and a click changes the scene; the field is decorative (`aria-hidden`), and the real `h1` is plain text.
 
 **Chapter colors.** Every chapter has one main color, as tokens: `color-chapter-<id>-field` / `-on-field` (the chapter opener band), `-ink` (accents on the canvas) and `-tint` (the challenge surface). They're checked for contrast like every other pair. Where it fits, a chapter reuses its wayfinding color: Foundations is ochre (primitive tier), Tokens is teal (semantic tier), and Atoms to Templates use their atomic-level colors. The sticky nav carries the current chapter's color in its bottom rule and number.
@@ -93,7 +103,7 @@ These change the story, scope, game balance or visual direction, so I haven't de
    - a) **Show unearned cards in the outro as "the decisions I made", greyed out, so the summary always works.**
    - b) Award every card on scroll.
    - c) Keep it as is.
-3. **Chapter 6 brief was cut off** ("find the places where the layout breaks, and…"). The stub guesses the rest. Should du vs. Sie be a second step of that challenge?
+3. **Chapter 6 brief was cut off** ("find the places where the layout breaks, and…"). The challenge is built as layout only: find and fix three breakages. Should du vs. Sie be a second step of that challenge?
    - a) **Add a short du/Sie decision after the layout fixes (it's the more senior insight).**
    - b) Keep it to layout only.
 4. **Brand alias as a tier.** The chain has four steps (`component → semantic → brand alias → primitive ramp`); the UI shows the brand alias inside the primitive tier, so "three tiers" stays true.
@@ -122,6 +132,9 @@ These change the story, scope, game balance or visual direction, so I haven't de
     - Redrawn (Dec 2026) as one family of square diamonds, cleaner after your references: a single diamond is a component, grouped diamonds are patterns, bigger groups in a frame are templates and pages. Intro is an empty outline (the undecided button), the mess is blocks at mismatched angles, sizes and tones, foundations three stacked planes, tokens three diamonds stepping from faint to solid (primitive, semantic, component), then one diamond, four grouped, nine grouped, a framed page whose header, side and content are tones, the frame filled solid, every part in use (living, Lukas, Dec 2026), and a solid core with new pieces still arriving (outro; swapped from living, kept, Lukas, Dec 2026). Tones are the shape's own colour at lower opacity. Open: foundations as stacked planes is my reading of your cut-off note ("foundations maybe just on…").
 
 13. **One palette per section, and one backdrop.** Every chapter, and the contents, is its own full-bleed section with one palette. Decided: option b, after the Stride reference. In light mode the base is the saturated chapter colour itself, the opener is a white block with the ink cut-out shape, the "why it matters" tile is ink with the chapter colour as its text, and panels are outlined in ink. Dark mode keeps the deep bases with the coloured opener. The whole story shares one fixed backdrop (SectionBackdrop): when the section crossing the line 40% down the screen changes, the new colour grows out of the middle of the screen as a soft-edged circle (about 0.7 s; instant under reduced motion). Open: a) the challenge specimens keep their own blue and white, which sits loud on the red, orange and purple chapters; b) should dark mode go bold too; c) **the travelling object, built.** One decorative button (Traveller) flies from chapter opener to chapter opener as you scroll, turns edge-on halfway and comes back as the next stage of its growth: a lone button, the mess, on the grid, with its token, its states, in a text field, in the filter dialog, on a page, a page in versions, shipped. Each opener has an anchor that draws a still copy, so without JavaScript or with reduced motion the stages simply sit in place. It is aria-hidden; the playable specimens are unchanged. Open: the stage drawings are first sketches (copy in src/content/en/copy-traveller.ts). d) **The outro landing, built.** The outro is the one big celebration: "Your system, assembled" is a page made of one part per chapter (header from tokens, sidebar from foundations, dialog, field, list, the button family from the audit, footer from governance), drawn as a dashed blueprint with one slot left open, the primary action. The travelling button's last flight ends in that slot; on landing every part fills with its own chapter colour, one after another starting at the slot, and the line "Shipped. One button, a whole system." appears. Each part says whether it was your call, seen in the solution, or the system default, and shows the decision itself, worded from the stats its challenge saved ("14 found, 4 kept: primary, secondary, tertiary, destructive."); unplayed or unbuilt chapters show their spec card's default. The formatters live in copy-outro.ts; each new challenge adds one. Without motion it lands as soon as the slot is in view. Open: the contact block still needs the portfolio URL and contact method (decision 9).
+
+14. **Governance answers (Chapter 8), decided provisionally.** Each request has one recommended call (purple button: keep local; date range picker: accept; editable cells: adapt); a defensible second choice earns half credit. The copy is in `src/content/en/copy-living.ts`. **Please confirm the three requests and their answers, or swap in real ones from your work (anonymised).**
+15. **Atoms rounds.** "Play again" moves to the next broken state (focus, disabled in dark, loading width), so a replay is a new puzzle, not the same answer. Recommend keeping it; the alternative is a random round.
 
 ## Credits
 

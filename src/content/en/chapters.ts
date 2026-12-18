@@ -164,7 +164,7 @@ export const chapters: Chapter[] = [
     title: "Atoms: the button",
     promise: "A component is every state it can be in, not just the one in the mockup.",
     accent: "atom",
-    status: "stub",
+    status: "built",
     beat: [
       {
         todo: "A bug or support ticket caused by a missing state (e.g. no visible focus, a disabled button nobody could read). Anonymised.",
@@ -203,7 +203,7 @@ export const chapters: Chapter[] = [
     title: "Molecules: the text field",
     promise: "Small parts with clear contracts compose into something people can trust.",
     accent: "molecule",
-    status: "stub",
+    status: "built",
     beat: [
       { todo: "A form that confused users because its parts didn't work together (label, hint and error)." },
     ],
@@ -243,7 +243,7 @@ export const chapters: Chapter[] = [
     title: "Organisms: the filter dialog",
     promise: "Real content, real languages: where a system bends, and where it breaks.",
     accent: "organism",
-    status: "stub",
+    status: "built",
     beat: [
       "German UI copy is a stress test for any system: du or Sie, and compound words long enough to break a layout.",
       {
@@ -272,7 +272,10 @@ export const chapters: Chapter[] = [
       explanation:
         "Components have to be designed for the longest real content, not the shortest mockup copy.",
       inPractice: { todo: "How you handled du vs. Sie and long compound words in a real product." },
-      card: { title: "Stress-tested dialog", summary: "Works in English and German, at 200% zoom." },
+      card: {
+        title: "Stress-tested dialog",
+        summary: "Works in English and German, with the longest real copy.",
+      },
     },
     flags: [
       "The brief was cut off mid-sentence in this chapter ('find the places where the layout breaks, and…'). The challenge spec above guesses the rest; please supply the missing part.",
@@ -285,7 +288,7 @@ export const chapters: Chapter[] = [
     title: "Templates & pages",
     promise: "A whole page built from the system, and a way to measure how much of it really is.",
     accent: "template",
-    status: "stub",
+    status: "built",
     beat: [
       { todo: "A page you built (or reviewed) where a team bypassed the system, and what that cost later." },
     ],
@@ -320,7 +323,7 @@ export const chapters: Chapter[] = [
     title: "A living system",
     promise: "A design system is a product with users, not a library with files.",
     accent: "component",
-    status: "stub",
+    status: "built",
     beat: [
       {
         todo: "A contribution or governance moment: a team asked for something the system didn't have. What happened?",
@@ -352,7 +355,7 @@ export const chapters: Chapter[] = [
       card: { title: "Governance", summary: "3 requests: 1 accepted, 1 adapted, 1 kept local." },
     },
     flags: [
-      "The challenge needs a defined 'right' answer per request for System Health. Should 'Adapt' always be best, or should each request have its own ideal decision?",
+      "Decided provisionally: each request has its own ideal (purple button: keep local, date range picker: accept, editable cells: adapt), a defensible second choice earns half credit. Please confirm the three requests and their answers.",
     ],
   },
   {
@@ -361,7 +364,7 @@ export const chapters: Chapter[] = [
     title: "What I learned",
     promise: "Your decisions, assembled into a system of your own.",
     accent: "annotation",
-    status: "stub",
+    status: "built",
     beat: [{ todo: "A short reflection: what building design systems taught you that you didn't expect." }],
     lesson: {
       title: "Your system",

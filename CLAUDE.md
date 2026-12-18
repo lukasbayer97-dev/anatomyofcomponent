@@ -32,7 +32,7 @@ Rules:
 - Read .claude/skills/frontend-design before restyling: no all-caps mono labels, middle-dot meta strings or identical rounded cards.
 - Every chapter (and the contents) fills at least the viewport; its opener is a full-screen poster (outlined number,
   shape, title, ink "why" tile). The nav is the wordmark, one outlined pill of chapter numbers, and plain pills.
-  Unbuilt challenges are one outlined tile with the plan folded in <details>; open questions render in dev only.
+  All eight challenges are built (chapters 1–8); a chapter without one falls back to ChapterStub: one outlined tile with the plan folded in <details>; open questions render in dev only.
 - Every chapter (and the overview) is one full-bleed section with one palette (color-chapter-<id>-*): base background,
   fg foreground, field accent, plus tones of them. chapterStyle() sets it and remaps the semantic surface/text/border
   colours inside the section, so components just use semantic utilities. Panels inside a section are outlined

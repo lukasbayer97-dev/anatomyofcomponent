@@ -40,6 +40,28 @@ export const outroCopy = {
       s.hardValues === undefined
         ? undefined
         : `${s.hardValues} hard-coded values in ${s.hardFiles} files, replaced by ${s.tokenEdits} alias edit.`,
+    "spot-the-broken-state": (s: Stats) =>
+      s.round === undefined
+        ? undefined
+        : `Found the ${["invisible focus ring", "unreadable disabled label", "loading state that changes width"][s.round] ?? "broken state"}${
+            s.mistakes ? ` after checking ${s.mistakes} working ${s.mistakes === 1 ? "cell" : "cells"}` : ""
+          }.`,
+    "assemble-it": (s: Stats) =>
+      s.mistakes === undefined
+        ? undefined
+        : `Label, input, hint and error wired, and an error that says how to fix it${
+            s.mistakes ? `, ${s.mistakes} ${s.mistakes === 1 ? "move" : "moves"} corrected` : ""
+          }.`,
+    "german-stress-test": (s: Stats) =>
+      s.found === undefined
+        ? undefined
+        : `${s.found} German breakages found and fixed: label, chip and button.`,
+    "build-with-what-you-have": (s: Stats) =>
+      s.coverage === undefined ? undefined : `${s.coverage}% system coverage.`,
+    "governance-call": (s: Stats) =>
+      s.accepted === undefined
+        ? undefined
+        : `3 requests: ${s.accepted} accepted, ${s.adapted} adapted, ${s.local} kept local.`,
   } as Partial<Record<string, (stats: Stats) => string | undefined>>,
   summary: (own: number, total: number) => `${own} of ${total} parts are your own calls.`,
   announce: (own: number, total: number, health: number) =>

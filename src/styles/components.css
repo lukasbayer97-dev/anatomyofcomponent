@@ -471,3 +471,14 @@ html[data-traveller="on"] .traveller-anchor__still {
     animation: none;
   }
 }
+
+/* The template chapter's page preview: header on top, filters down the side, then action, list and pages. */
+.tpl-page {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  grid-template-areas:
+    "header header"
+    "filters action"
+    "filters list"
+    "filters pagination";
+  grid-template-rows: auto auto minmax(var(--ds-space-32), 1fr) auto;
+}
