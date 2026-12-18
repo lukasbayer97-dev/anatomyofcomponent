@@ -1,4 +1,12 @@
+/*
+ * Layer order, with Astryx (the design system the story is about) between Tailwind's base and our components:
+ * reset (Astryx) < theme < base (preflight + ours) < astryx-base (Astryx components) < astryx-theme < components
+ * < utilities. Our own token files stay unlayered. The Astryx theme stylesheet comes in through astryx-themes.ts.
+ */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
 @import "tailwindcss";
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
 @import "../styles/generated/tokens.css";
 @import "../styles/generated/tailwind-theme.css";
 @import "../styles/components.css";
@@ -6,6 +14,11 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @layer base {
+  /* The Astryx theme styles bare headings and paragraphs page-wide; the portfolio's own text keeps its section colours. */
+  :where(h1, h2, h3, h4, h5, h6, p, small) {
+    color: inherit;
+    font-family: inherit;
+  }
   html {
     background: var(--ds-color-surface-canvas);
     color: var(--ds-color-text-default);
@@ -52,4 +65,11 @@
     font-family: var(--ds-font-family-mono);
     font-size: 0.92em;
   }
+}
+
+/* The root Astryx Theme wraps the page in a div; it adds no box, colour or type of its own. */
+body > [data-astryx-theme] {
+  display: contents;
+  color: inherit;
+  font: inherit;
 }

@@ -6,6 +6,7 @@ import { content } from "@/content";
 import { cssVar } from "@/tokens";
 import { springs } from "@/motion/springs";
 import { Icon } from "@/components/Icon";
+import { CubeAnchor } from "@/components/cube/CubeStage";
 
 const CYCLE_MS = 2800;
 
@@ -52,8 +53,12 @@ export function Splash() {
       aria-labelledby="splash-title"
       data-palette="stage"
       style={palette}
-      className="chapter-section grid text-stage-text"
+      className="chapter-section relative isolate grid text-stage-text"
     >
+      <CubeAnchor
+        id="stage"
+        className="absolute top-[12svh] right-(--ds-space-gutter) w-[min(78vw,44svh)] sm:top-[8svh] sm:w-[min(42vw,58svh)]"
+      />
       <div className="mx-auto flex w-full max-w-[100rem] flex-col justify-end gap-10 p-(--ds-space-gutter) pb-[8svh]">
         <h1 id="splash-title" className="display-type">
           <span className="sr-only">{copy.title}</span>

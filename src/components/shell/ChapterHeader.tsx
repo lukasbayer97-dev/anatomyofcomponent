@@ -3,12 +3,12 @@ import type { Chapter } from "@/content";
 import { content } from "@/content";
 import { RichBlock, RichBlocks } from "../RichText";
 import { pad2 } from "./accent";
-import { ChapterShape } from "./ChapterShape";
+import { CubeAnchor } from "../cube/CubeStage";
 import { TravellerAnchor } from "../traveller/TravellerAnchor";
 
 /**
- * The chapter opener, a poster that fills the first screen: a giant outlined chapter number and the chapter's
- * cut-out shape behind, the title and promise at the bottom (where am I), and the ink tile beside them (why
+ * The chapter opener, a poster that fills the first screen: a giant outlined chapter number and the travelling
+ * glass cube behind (its anchor; the cube itself is drawn by CubeStage), the title and promise at the bottom (where am I), and the ink tile beside them (why
  * it matters). Skimmers read this screen and move on. Below the fold: the story and the lesson.
  */
 export function ChapterTiles({
@@ -28,10 +28,7 @@ export function ChapterTiles({
         <p aria-hidden className="outline-number display-type absolute top-0 left-0 -z-10 tabular-nums">
           {pad2(chapter.number)}
         </p>
-        <ChapterShape
-          id={chapter.id}
-          className="chapter-shape absolute top-0 right-0 -z-10 w-[min(48%,32rem,52svh)]"
-        />
+        <CubeAnchor id={chapter.id} className="absolute top-0 right-0 w-[min(48%,32rem,52svh)]" />
         {travellerInOpener && (
           <TravellerAnchor
             id={chapter.id}

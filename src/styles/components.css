@@ -407,6 +407,19 @@
     position: absolute;
     inset: 0;
   }
+  /* The glass cube's one canvas: fixed over the backdrop, under the page (see CubeStage). */
+  .cube-stage {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .cube-anchor {
+    aspect-ratio: 1;
+    pointer-events: none;
+  }
 }
 
 /* Unlayered on purpose: it has to beat the token chain that .ds-scope re-declares (also unlayered). */
