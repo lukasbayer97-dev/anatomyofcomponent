@@ -115,3 +115,14 @@ export function ChapterShape({ id, className = "" }: { id: SectionId; className?
     </svg>
   );
 }
+
+/** The site mark: four diamonds grouped, the pattern every chapter builds towards. Also the favicon. */
+export function LogoMark({ className = "" }: { className?: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 200 200" className={className} fill="currentColor">
+      {group(100, 100, 2, 90, 18).map((p, k) => (
+        <path key={k} d={p.d} />
+      ))}
+    </svg>
+  );
+}

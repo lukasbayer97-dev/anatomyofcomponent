@@ -27,13 +27,28 @@ export function SectionBackdrop() {
     if (!sections.length) return;
 
     const colour = (id: string) => cssVar(`color-chapter-${id}-base` as TokenName);
+    // The page canvas follows the active section too, so the browser's scrollbar track (painted on the
+    // canvas, outside this layer) matches the backdrop and its thumb takes the section's foreground.
+    const root = document.documentElement;
+    const paintCanvas = (id: string) => {
+      root.style.setProperty("--page-base", colour(id));
+      root.style.setProperty("--page-fg", cssVar(`color-chapter-${id}-fg` as TokenName));
+    };
+    // The splash paints its own black stage; while it's on screen the canvas takes the stage colours.
+    const splash = document.getElementById("top");
+    const paintStage = () => {
+      root.style.setProperty("--page-base", cssVar("color-stage-bg"));
+      root.style.setProperty("--page-fg", cssVar("color-stage-text"));
+    };
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let current = sections[0].dataset.palette!;
     let frame = 0;
     let pending: string | null = null;
 
     base.style.background = colour(current);
-    document.documentElement.dataset.backdrop = "on";
+    if (splash && splash.getBoundingClientRect().bottom > window.innerHeight * 0.4) paintStage();
+    else paintCanvas(current);
+    root.dataset.backdrop = "on";
 
     const settle = () => {
       cancelAnimationFrame(frame);
@@ -45,6 +60,7 @@ export function SectionBackdrop() {
     };
 
     const show = (id: string) => {
+      paintCanvas(id); // also when coming back from the splash to the same section
       if (id === current) return;
       current = id;
       settle();
@@ -73,16 +89,23 @@ export function SectionBackdrop() {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) show((e.target as HTMLElement).dataset.palette!);
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          if (e.target === splash) paintStage();
+          else show((e.target as HTMLElement).dataset.palette!);
+        }
       },
       { rootMargin: "-40% 0px -59% 0px" },
     );
     sections.forEach((s) => observer.observe(s));
+    if (splash) observer.observe(splash);
 
     return () => {
       observer.disconnect();
       cancelAnimationFrame(frame);
-      delete document.documentElement.dataset.backdrop;
+      delete root.dataset.backdrop;
+      root.style.removeProperty("--page-base");
+      root.style.removeProperty("--page-fg");
     };
   }, []);
 

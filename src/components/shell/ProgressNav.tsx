@@ -9,6 +9,7 @@ import { useHydrated } from "@/game/GameProvider";
 import { springs } from "@/motion/springs";
 import { Icon } from "../Icon";
 import { chapterStyle, pad2 } from "./accent";
+import { LogoMark } from "./ChapterShape";
 import { HealthMeter } from "./HealthMeter";
 import { SpecDrawer, type SpecDrawerHandle } from "./SpecDrawer";
 import { useTheme } from "./useTheme";
@@ -35,8 +36,9 @@ export function ProgressNav({ active }: { active: ChapterId }) {
       className="sticky top-0 z-40 bg-surface-canvas text-text-default transition-colors duration-500"
     >
       <div className="mx-auto flex h-18 max-w-[100rem] items-center gap-3 px-(--ds-space-gutter)">
-        <a href="#top" className="display-type min-w-0 flex-1 truncate text-body">
-          {ui.siteTitle}
+        <a href="#top" className="display-type flex min-w-0 flex-1 items-center gap-2 text-body">
+          <LogoMark className="size-5 shrink-0" />
+          <span className="truncate">{ui.siteTitle}</span>
         </a>
 
         <nav

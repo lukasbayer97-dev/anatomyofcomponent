@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
   <style>
     path { fill: #0e0e10; }
     @media (prefers-color-scheme: dark) { path { fill: #ffffff; } }
   </style>
-  <path d="M16 1L31 16L16 31L1 16Z"/>
+  <path d="M100.00 10.00L138.64 48.64L100.00 87.27L61.36 48.64ZM48.64 61.36L87.27 100.00L48.64 138.64L10.00 100.00ZM151.36 61.36L190.00 100.00L151.36 138.64L112.73 100.00ZM100.00 112.73L138.64 151.36L100.00 190.00L61.36 151.36Z"/>
 </svg>

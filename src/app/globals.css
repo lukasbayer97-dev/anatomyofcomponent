@@ -20,6 +20,11 @@
   html[data-theme="dark"] {
     color-scheme: dark;
   }
+  /* With the backdrop running, the canvas (and the scrollbar on it) takes the active section's colours. */
+  html[data-backdrop="on"] {
+    background: var(--page-base);
+    scrollbar-color: var(--page-fg) var(--page-base);
+  }
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
