@@ -68,12 +68,13 @@ const Dialog = ({ className = "" }: { className?: string }) => (
 
 /** A page: a header bar, a sidebar of lines, and the dialog in the content area. */
 const Page = ({ className = "" }: { className?: string }) => (
-  <Frame className={`grid h-52 w-76 grid-rows-[auto_1fr] ${className}`}>
+  <Frame className={`grid h-52 w-76 grid-rows-[auto_minmax(0,1fr)] ${className}`}>
     <span className="flex items-center justify-between border-b-2 border-current px-3 py-1.5">
       <span className="h-1.5 w-12 rounded-pill bg-current" />
       <span className="h-1.5 w-6 rounded-pill bg-current" />
     </span>
-    <span className="grid grid-cols-[--spacing(12)_1fr]">
+    {/* min-h-0 + overflow: the scaled dialog keeps its full layout height, which must not stretch the page. */}
+    <span className="grid min-h-0 grid-cols-[--spacing(12)_1fr] overflow-hidden">
       <span className="grid content-start gap-2 border-r-2 border-current p-2">
         {[0, 1, 2, 3].map((i) => (
           <span key={i} className="h-1 rounded-pill bg-current" />
