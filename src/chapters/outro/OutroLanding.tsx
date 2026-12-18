@@ -6,7 +6,7 @@ import { useGame, useHealth } from "@/game/store";
 import { useHydrated } from "@/game/GameProvider";
 import { chapterStyle, pad2 } from "@/components/shell/accent";
 import { HealthMeter } from "@/components/shell/HealthMeter";
-import { RichBlock } from "@/components/RichText";
+import { Icon } from "@/components/Icon";
 import { ReadRow } from "@/components/shell/ReadRow";
 
 /** Which chapter built which region of the final page. The open slot (atoms) is where the button takes its place. */
@@ -85,7 +85,7 @@ export function OutroLanding() {
         <h3 id="outro-landing-title" className="type-h3">
           {t.heading}
         </h3>
-        <p className="type-lead max-w-[52ch]">{t.intro}</p>
+        <p className="type-lead">{t.intro}</p>
       </ReadRow>
       <ReadRow label={t.healthLabel}>
         <HealthMeter size="large" />
@@ -131,10 +131,16 @@ export function OutroLanding() {
         <p aria-hidden className="type-h3">
           {landed ? t.landed : t.waiting}
         </p>
-        <RichBlock block={t.contact} />
-        <a href="#top" className="pill-primary justify-self-start">
-          {t.backToTop}
-        </a>
+        <p className="text-pretty">{t.portfolio.text}</p>
+        <div className="flex flex-wrap items-center gap-3">
+          <a href={t.portfolio.href} className="pill-primary">
+            {t.portfolio.label}
+            <Icon name="arrowRight" />
+          </a>
+          <a href="#top" className="ui-control">
+            {t.backToTop}
+          </a>
+        </div>
       </ReadRow>
     </section>
   );

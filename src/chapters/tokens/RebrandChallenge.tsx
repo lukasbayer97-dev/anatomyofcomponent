@@ -138,7 +138,7 @@ export function RebrandChallenge({
 
   return (
     <div className="grid gap-8">
-      <p className="panel max-w-2xl text-pretty">
+      <p className="panel text-pretty lg:w-1/2">
         <span className="text-label font-semibold">{t.briefLabel}</span>
         <br />
         {t.brief}{" "}

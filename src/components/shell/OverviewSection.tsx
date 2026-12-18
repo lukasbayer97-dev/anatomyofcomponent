@@ -25,7 +25,7 @@ export function OverviewSection() {
             <h2 id="contents-title" className="type-h2 max-w-[16ch]">
               {copy.contents}
             </h2>
-            <p className="type-lead max-w-[48ch]">{copy.contentsPromise}</p>
+            <p className="type-lead">{copy.contentsPromise}</p>
           </div>
           <section
             aria-label={copy.scopeLabel}

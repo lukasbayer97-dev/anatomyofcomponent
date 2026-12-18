@@ -9,7 +9,7 @@ export function Primer() {
   const t = content.copy.intro.primer;
   return (
     <ReadRow label={t.label} wide>
-      <p className="type-lead max-w-[40ch]">{t.lead}</p>
+      <p className="type-lead">{t.lead}</p>
       <dl className="grid gap-6 md:grid-cols-3 md:gap-(--ds-space-gutter) lg:w-[calc((100%-3*var(--ds-space-gutter))*0.75+2*var(--ds-space-gutter))]">
         {t.parts.map((part, i) => (
           <div
@@ -24,8 +24,8 @@ export function Primer() {
           </div>
         ))}
       </dl>
-      <p className="max-w-[62ch] text-pretty">{t.why}</p>
-      <p className="max-w-[62ch] font-semibold text-pretty">{t.path}</p>
+      <p className="text-pretty">{t.why}</p>
+      <p className="font-semibold text-pretty">{t.path}</p>
     </ReadRow>
   );
 }

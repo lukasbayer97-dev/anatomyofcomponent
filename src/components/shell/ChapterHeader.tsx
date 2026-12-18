@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Chapter } from "@/content";
 import { content } from "@/content";
-import { RichBlock, RichBlocks } from "../RichText";
+import { hasContent, RichBlock, RichBlocks } from "../RichText";
 import { pad2 } from "./accent";
 import { CubeAnchor } from "../cube/CubeStage";
 import { ReadRow } from "./ReadRow";
@@ -41,7 +41,7 @@ export function ChapterTiles({
             <span className="sr-only">{ui.nav.chapter(chapter.number)}: </span>
             {chapter.title}
           </h2>
-          <p className="type-lead max-w-[40ch]">{chapter.promise}</p>
+          <p className="type-lead">{chapter.promise}</p>
         </div>
       </header>
 
@@ -52,12 +52,14 @@ export function ChapterTiles({
             <RichBlock block={chapter.why} className="type-lead" />
           </div>
         </ReadRow>
-        <ReadRow label={ui.sections.story}>
-          <RichBlocks blocks={chapter.beat} className="max-w-[62ch] text-pretty" />
-        </ReadRow>
+        {hasContent(chapter.beat) && (
+          <ReadRow label={ui.sections.story}>
+            <RichBlocks blocks={chapter.beat} className="text-pretty" />
+          </ReadRow>
+        )}
         <ReadRow label={ui.sections.lesson}>
           <h3 className="type-h3">{chapter.lesson.title}</h3>
-          <RichBlocks blocks={chapter.lesson.body} className="max-w-[62ch] text-pretty" />
+          <RichBlocks blocks={chapter.lesson.body} className="text-pretty" />
         </ReadRow>
         {rows}
       </div>

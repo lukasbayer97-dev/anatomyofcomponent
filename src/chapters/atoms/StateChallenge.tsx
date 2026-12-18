@@ -100,7 +100,7 @@ export function StateChallenge({
   return (
     <div className="grid gap-10">
       <section className="grid gap-4" aria-labelledby="atoms-live">
-        <div className="grid max-w-[60ch] gap-1">
+        <div className="grid gap-1">
           <h4 id="atoms-live" className="type-h4">
             {t.liveHeading}
           </h4>
@@ -134,7 +134,7 @@ export function StateChallenge({
       </section>
 
       <section className="grid gap-4" aria-labelledby="atoms-matrix">
-        <div className="grid max-w-[60ch] gap-1">
+        <div className="grid gap-1">
           <h4 id="atoms-matrix" className="type-h4">
             {t.matrixHeading}
           </h4>

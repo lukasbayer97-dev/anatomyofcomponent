@@ -13,7 +13,8 @@ Check every change against the intent:
 
 Rules:
 
-- Never invent Lukas's experiences. Use `{ todo: "…" }` blocks in src/content (rendered as TODO(Lukas)).
+- Never invent Lukas's experiences. Use `{ todo: "…" }` blocks in src/content. They are hidden for now (`SHOW_TODOS` in src/components/RichText.tsx, Lukas Dec 2026); a row or heading whose only content is a TODO is left out.
+- Text fills its column: no `max-w-[…ch]` on copy. Step intros end where row content ends (column 8 of the page grid).
 - All copy in src/content/. No hard-coded colors, spacing or radii in components: tokens only (ESLint enforces hex).
 - Token changes: edit tokens/*.json, then `npm run tokens` (build + WCAG contrast check for every pairing).
 - New challenge: implement ChallengeProps (src/game/contract.ts), register in src/game/registry.ts.

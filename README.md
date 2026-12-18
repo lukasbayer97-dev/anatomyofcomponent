@@ -2,7 +2,7 @@
 
 An interactive, playable story about building a design system. One button grows from a single atom into a full product page. Each chapter is a moment from the work, teaches one concept, and, where it fits, lets the visitor make the decision themselves.
 
-**Status:** every chapter is built and every challenge is playable (eight challenges, chapters 1 to 8), from the intro to the outro landing. What's left needs Lukas: the `TODO(Lukas)` stories, the outro links, and the open decisions below.
+**Status:** every chapter is built and every challenge is playable (eight challenges, chapters 1 to 8), from the intro to the outro landing. What's left needs Lukas: the `TODO(Lukas)` stories (hidden for now) and the open decisions below. The outro ends on a link to lukasbayer97.com.
 
 ## Run it
 
@@ -194,7 +194,7 @@ These change the story, scope, game balance or visual direction, so I haven't de
 
 ## Placeholders
 
-`TODO(Lukas): …` blocks render as visible dashed callouts wherever a real story is needed. To list them all:
+`TODO(Lukas): …` blocks mark where a real story is needed. They are hidden for now (Lukas, Dec 2026): set `SHOW_TODOS` in src/components/RichText.tsx to true to see them as dashed callouts again; rows and headings whose only content is a TODO (the story row, "How I handled it") are left out meanwhile. To list them all:
 
 ```bash
 grep -rn "todo:" src/content

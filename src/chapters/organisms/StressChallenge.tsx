@@ -216,7 +216,7 @@ export function StressChallenge({
       </div>
 
       <section aria-labelledby="org-address" className="grid gap-5">
-        <div className="grid max-w-[60ch] gap-1">
+        <div className="grid gap-1">
           <h4 id="org-address" className="type-h4">
             {t.addressHeading}
           </h4>

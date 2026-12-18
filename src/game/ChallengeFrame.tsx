@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { content, type ChallengeSpec } from "@/content";
 import { Icon } from "@/components/Icon";
-import { RichBlock } from "@/components/RichText";
+import { hasContent, RichBlock } from "@/components/RichText";
 import { fade, springs } from "@/motion/springs";
 import { Pulse } from "@/motion/Pulse";
 import type { ChallengeDefinition, ChallengeResult, Feedback } from "./contract";
@@ -131,7 +131,7 @@ export function ChallengeFrame({
             <h3 id={`${spec.id}-title`} className="type-h3">
               {spec.title}
             </h3>
-            <p className="max-w-[62ch] text-pretty">{spec.goal}</p>
+            <p className="text-pretty">{spec.goal}</p>
             <div className="flex flex-wrap gap-2">
               {!isOpen && (
                 <button type="button" className="ui-control" onClick={() => setExpanded(true)}>
@@ -220,10 +220,14 @@ export function ChallengeFrame({
                     <span>{result.feedback.message}</span>
                   </p>
                 )}
-                <p className="max-w-[62ch] text-pretty">{spec.explanation}</p>
+                <p className="text-pretty">{spec.explanation}</p>
               </div>
-              <h4 className="type-h4">{ui.challenge.inPractice}</h4>
-              <RichBlock block={spec.inPractice} className="max-w-[62ch] text-pretty" />
+              {hasContent(spec.inPractice) && (
+                <>
+                  <h4 className="type-h4">{ui.challenge.inPractice}</h4>
+                  <RichBlock block={spec.inPractice} className="text-pretty" />
+                </>
+              )}
               <p className="flex items-center gap-2 font-semibold">
                 <Icon name="cards" size={18} />
                 {ui.challenge.cardEarned(spec.card.title)}

@@ -35,7 +35,7 @@ export function DecisionTally() {
           </tr>
         </tfoot>
       </table>
-      <p className="max-w-2xl text-pretty">
+      <p className="text-pretty">
         <strong className="font-semibold">{t.tallyResult(withModes)}</strong> {t.tallyAfter}
       </p>
     </div>

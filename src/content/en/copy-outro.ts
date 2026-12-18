@@ -1,5 +1,3 @@
-import type { Block } from "../types";
-
 type Stats = Record<string, number>;
 
 /** The outro's landing: the final product page every chapter contributed a part to. */
@@ -79,7 +77,10 @@ export const outroCopy = {
     `The button landed. Your system is assembled: ${own} of ${total} parts are your own calls, and System Health is ${health}%.`,
   healthLabel: "System Health",
   backToTop: "Back to the start",
-  contact: {
-    todo: "The final link to your portfolio and a contact method (email or LinkedIn). Please supply the URLs.",
-  } as Block,
+  /** The way out: the rest of Lukas's portfolio. */
+  portfolio: {
+    text: "This was one component. The rest of my work, and how to reach me, is on my portfolio.",
+    label: "See my portfolio",
+    href: "https://lukasbayer97.com/",
+  },
 };

@@ -97,7 +97,7 @@ export function AssembleChallenge({
   return (
     <div className="grid gap-10">
       <section aria-labelledby="mol-parts" className="grid gap-4">
-        <div className="grid max-w-[60ch] gap-1">
+        <div className="grid gap-1">
           <h4 id="mol-parts" className="type-h4">
             {t.partsHeading}
           </h4>

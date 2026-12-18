@@ -1,7 +1,7 @@
 import type { Chapter } from "@/content";
 import { content } from "@/content";
 import { ChapterSection } from "@/components/shell/ChapterSection";
-import { RichBlock } from "@/components/RichText";
+import { hasContent, RichBlock } from "@/components/RichText";
 
 /**
  * A chapter whose challenge isn't built yet: its story and lesson, then one outlined tile that names the
@@ -21,7 +21,7 @@ export function ChapterStub({ chapter }: { chapter: Chapter }) {
             <h3 id={`${spec.id}-spec`} className="type-h3">
               {spec.title}
             </h3>
-            <p className="type-lead max-w-[52ch]">{spec.goal}</p>
+            <p className="type-lead">{spec.goal}</p>
           </header>
           <details className="group">
             <summary className="ui-control cursor-pointer list-none [&::-webkit-details-marker]:hidden">
@@ -40,15 +40,17 @@ export function ChapterStub({ chapter }: { chapter: Chapter }) {
               ).map(([label, text]) => (
                 <div key={label} className="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-6">
                   <dt className="type-eyebrow">{label}</dt>
-                  <dd className="max-w-3xl text-pretty">{text}</dd>
+                  <dd className="text-pretty">{text}</dd>
                 </div>
               ))}
-              <div className="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-6">
-                <dt className="type-eyebrow">{ui.challenge.inPractice}</dt>
-                <dd className="max-w-3xl">
-                  <RichBlock block={spec.inPractice} />
-                </dd>
-              </div>
+              {hasContent(spec.inPractice) && (
+                <div className="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-6">
+                  <dt className="type-eyebrow">{ui.challenge.inPractice}</dt>
+                  <dd>
+                    <RichBlock block={spec.inPractice} />
+                  </dd>
+                </div>
+              )}
             </dl>
           </details>
         </section>

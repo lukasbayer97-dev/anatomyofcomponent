@@ -496,9 +496,14 @@
   .option:disabled {
     cursor: default;
   }
+  /* Step copy runs to the same edge as row content (column 8 of the page grid), never to a ch measure. */
   .step-intro {
-    max-width: 62ch;
     text-wrap: pretty;
+  }
+  @media (width >= 64rem) {
+    .step-intro {
+      max-width: calc(0.8 * (min(100vw, 100rem) - 2 * var(--ds-space-gutter)) - 0.2 * var(--ds-space-gutter));
+    }
   }
   .feedback-line {
     display: flex;
