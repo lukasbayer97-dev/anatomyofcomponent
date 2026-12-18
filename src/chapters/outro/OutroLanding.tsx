@@ -7,10 +7,8 @@ import { useHydrated } from "@/game/GameProvider";
 import { chapterStyle, pad2 } from "@/components/shell/accent";
 import { HealthMeter } from "@/components/shell/HealthMeter";
 import { RichBlock } from "@/components/RichText";
-import { TravellerAnchor } from "@/components/traveller/TravellerAnchor";
-import { TRAVELLER_LANDED } from "@/components/traveller/Traveller";
 
-/** Which chapter built which region of the final page. The open slot (atoms) is where the button lands. */
+/** Which chapter built which region of the final page. The open slot (atoms) is where the button takes its place. */
 const PARTS: { id: ChapterId; area: string }[] = [
   { id: "tokens", area: "header" },
   { id: "foundations", area: "side" },
@@ -25,8 +23,8 @@ const PARTS: { id: ChapterId; area: string }[] = [
 /**
  * The one big celebration. The final product page waits as a blueprint: every chapter's part drawn as a
  * dashed outline, named by that chapter's spec card and the decision
- * the visitor made there (or the system default). When the travelling button lands in the last open slot
- * (or, without the traveller, when the page is in view), the parts fill with their chapter colours one after
+ * the visitor made there (or the system default). When the last open slot, the button's, scrolls well into
+ * view, the parts fill with their chapter colours one after
  * another and the page is shipped. Each part says in words whose call it was, so colour never carries the
  * meaning alone. Reduced motion: the page simply appears assembled.
  */
@@ -59,21 +57,17 @@ export function OutroLanding() {
   useEffect(() => {
     if (landed) return;
     const land = () => setLanded(true);
-    window.addEventListener(TRAVELLER_LANDED, land);
-    // Without the traveller (reduced motion, no JS motion), land once the open slot is well in view.
-    // The slot, not the whole page: on a phone the page is taller than the screen.
+    // Land once the open slot is well in view. The slot, not the whole page: on a phone the page is taller
+    // than the screen.
     const observer = new IntersectionObserver(
       ([entry]) => {
-        // With the traveller flying, its own landing event is the cue, so colour never fills mid-flight.
-        if (!entry.isIntersecting || document.documentElement.dataset.traveller === "on") return;
-        land();
+        if (entry.isIntersecting) land();
       },
       { threshold: 0.6 },
     );
     const slot = pageRef.current?.querySelector(".landing-part--action");
     if (slot) observer.observe(slot);
     return () => {
-      window.removeEventListener(TRAVELLER_LANDED, land);
       observer.disconnect();
     };
   }, [landed]);
@@ -127,7 +121,9 @@ export function OutroLanding() {
                 <span className="landing-part__choice text-label">{choiceOf(p.id)}</span>
               </span>
               {p.area === "action" && (
-                <TravellerAnchor id="outro" className="traveller-anchor--slot justify-self-center" />
+                <span aria-hidden className="ds-button landing-part__button justify-self-center">
+                  {t.shipped}
+                </span>
               )}
             </li>
           );

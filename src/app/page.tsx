@@ -4,7 +4,6 @@ import { StoryShell } from "@/components/shell/StoryShell";
 import { Splash } from "@/components/splash/Splash";
 import { SectionBackdrop } from "@/components/shell/SectionBackdrop";
 import { OverviewSection } from "@/components/shell/OverviewSection";
-import { Traveller } from "@/components/traveller/Traveller";
 import { Announcer } from "@/game/Announcer";
 import { GameProvider } from "@/game/GameProvider";
 import { MotionRoot } from "@/motion/MotionRoot";
@@ -29,7 +28,6 @@ export default function Home() {
           <StoryShell>
             <Chapters />
           </StoryShell>
-          <Traveller />
           <Announcer />
         </MotionRoot>
       </GameProvider>

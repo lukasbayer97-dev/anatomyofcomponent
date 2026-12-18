@@ -64,7 +64,7 @@ type Box = { x: number; y: number; w: number };
 /**
  * The glass cube that travels with the reader. One fixed canvas behind the page draws it; every place it can
  * stand has a CubeAnchor (the home page beside the title, each chapter opener where the cut-out shape used to
- * be). Like the travelling button, while the next anchor rises from the bottom of the screen to a quarter of
+ * be). While the next anchor rises from the bottom of the screen to a quarter of
  * the way down, the cube flies from the previous anchor to it, and on the way turns into the next formation:
  * more cubes as the system grows, each one tumbling over once as it moves. In between, the halves of every
  * cube keep turning. Decorative and aria-hidden.

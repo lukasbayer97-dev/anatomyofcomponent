@@ -2,13 +2,13 @@ import { content } from "@/content";
 import { ChapterSection } from "@/components/shell/ChapterSection";
 import { OutroLanding } from "./OutroLanding";
 
-/** Chapter 9: the opener, then the final page the travelling button lands in. */
+/** Chapter 9: the opener, then the final page the button completes. */
 export function OutroChapter() {
   const chapter = content.chapterById.outro;
   const { ui } = content;
   const showFlags = process.env.NODE_ENV === "development" && chapter.flags && chapter.flags.length > 0;
   return (
-    <ChapterSection chapter={chapter} travellerInOpener={false}>
+    <ChapterSection chapter={chapter}>
       <OutroLanding />
       {showFlags && (
         <aside aria-label={ui.stub.flags} className="tile grid gap-2 border-2 border-dashed border-current">

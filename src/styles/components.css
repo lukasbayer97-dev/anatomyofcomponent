@@ -491,7 +491,6 @@
  * their own tokens.
  */
 .chapter-section,
-.traveller-stage,
 .chapter-section .ds-scope:not([data-own-brand]) {
   --ds-button-bg-default: var(--fg);
   --ds-button-bg-hover: var(--muted);
@@ -560,45 +559,6 @@
 }
 
 /*
- * The travelling button. An anchor is a box of the stage canvas (320 × 220) scaled by --traveller-k; its
- * still copy is scaled to match. While the Traveller runs (html[data-traveller="on"]) the still copies hide.
- */
-.traveller-anchor {
-  --traveller-k: 0.62;
-  width: calc(80 * var(--ds-space-1) * var(--traveller-k));
-  aspect-ratio: 320 / 220;
-  pointer-events: none;
-}
-@media (min-width: 64rem) {
-  .traveller-anchor {
-    --traveller-k: 1.1;
-  }
-}
-.traveller-anchor__still {
-  transform: scale(var(--traveller-k));
-  transform-origin: top left;
-}
-html[data-traveller="on"] .traveller-anchor__still {
-  visibility: hidden;
-}
-.traveller {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 30;
-  pointer-events: none;
-  will-change: transform;
-}
-.traveller-anchor--slot {
-  --traveller-k: 0.75;
-}
-@media (min-width: 64rem) {
-  .traveller-anchor--slot {
-    --traveller-k: 0.95;
-  }
-}
-
-/*
  * The outro's final page. Before the button lands it is a blueprint: every part a dashed outline in the
  * outro's foreground. On landing ([data-landed]) the parts fill with their own chapter colours one after
  * another, starting at the slot the button landed in. The one big celebration; instant under reduced motion.
@@ -642,6 +602,10 @@ html[data-traveller="on"] .traveller-anchor__still {
 }
 .landing-part--action {
   align-content: start;
+}
+/* The finished button in the open slot: the specimen at its last stage, drawn still. */
+.landing-part__button {
+  pointer-events: none;
 }
 .landing-page[data-landed] .landing-part {
   border-style: solid;

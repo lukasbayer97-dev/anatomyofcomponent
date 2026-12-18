@@ -7,9 +7,11 @@ export const outroCopy = {
   label: "The final page",
   heading: "Your system, assembled",
   intro:
-    "Every chapter left one part of this page behind. One slot is still open: the primary action. Keep scrolling and the button lands in it.",
+    "Every chapter left one part of this page behind. One slot is still open: the primary action. Keep scrolling and the button takes its place.",
   pageLabel: "The final product page, built from the parts of every chapter",
   slot: "Primary action",
+  /** The label on the finished button in the open slot (decorative). */
+  shipped: "Shipped",
   waiting: "One slot left open.",
   landed: "Shipped. One button, a whole system.",
   status: {

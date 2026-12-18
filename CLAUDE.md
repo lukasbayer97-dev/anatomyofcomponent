@@ -43,10 +43,9 @@ Rules:
   fg foreground, field accent, plus tones of them. chapterStyle() sets it and remaps the semantic surface/text/border
   colours inside the section, so components just use semantic utilities. Panels inside a section are outlined
   (`.tile--line`), not differently coloured. Never a raw hue.
-- One travelling button (src/components/traveller): a fixed, aria-hidden copy flies between `TravellerAnchor`s in the
-  chapter openers and grows stage by stage. Anchors draw still copies, so reduced motion and no-JS still work.
-  Its last anchor is the open slot on the outro's final page (`OutroLanding`): `TRAVELLER_LANDED` fills the blueprint
-  with chapter colours. That landing is the outro's one celebration; with no traveller it lands when the slot is in view.
+- No travelling button (dropped, Lukas Dec 2026): the glass cube is the one travelling object. The outro's final page
+  (`OutroLanding`) is a blueprint with one open slot holding the finished button; when the slot is in view the
+  blueprint fills with chapter colours. That is the outro's one celebration.
 - Light bases are the saturated chapter colour (`swatch` is that colour in every mode: nav rail, contents tiles).
   One fixed `SectionBackdrop` paints the page behind every `[data-palette]` section and grows the next section's
   colour as a circle when the active section changes; sections are transparent while it runs.
