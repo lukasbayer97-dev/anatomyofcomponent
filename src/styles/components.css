@@ -161,15 +161,29 @@
     line-height: var(--ds-line-height-snug);
   }
 
-  /* The reading column: every chapter's parts in one column, in the left two thirds, under the title. */
-  .read-column {
+  /* The reading order: rows, top to bottom, each opened by a rule. A row's label sits in the left third and its
+     content in the right two thirds, so the eye reads label, content, next row. Small screens stack them. */
+  .read-rows {
     display: grid;
     gap: var(--ds-space-12);
     padding-block: var(--ds-space-12);
   }
+  .read-row {
+    display: grid;
+    gap: var(--ds-space-4);
+    padding-top: var(--ds-space-6);
+    border-top: var(--ds-border-width-thick) solid currentColor;
+  }
+  .read-row__body {
+    display: grid;
+    align-content: start;
+    gap: var(--ds-space-4);
+    min-width: 0;
+  }
   @media (width >= 64rem) {
-    .read-column {
-      width: calc(200% / 3 - var(--ds-space-gutter) / 3);
+    .read-row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      column-gap: var(--ds-space-gutter);
     }
   }
 

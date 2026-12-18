@@ -7,6 +7,7 @@ import { useHydrated } from "@/game/GameProvider";
 import { chapterStyle, pad2 } from "@/components/shell/accent";
 import { HealthMeter } from "@/components/shell/HealthMeter";
 import { RichBlock } from "@/components/RichText";
+import { ReadRow } from "@/components/shell/ReadRow";
 
 /** Which chapter built which region of the final page. The open slot (atoms) is where the button takes its place. */
 const PARTS: { id: ChapterId; area: string }[] = [
@@ -79,21 +80,17 @@ export function OutroLanding() {
   }, [landed]);
 
   return (
-    <section aria-labelledby="outro-landing-title" className="grid gap-(--ds-space-gutter)">
-      <header className="read-column pt-0">
-        <div className="grid gap-4">
-          <p className="type-eyebrow">{t.label}</p>
-          <h3 id="outro-landing-title" className="type-h3">
-            {t.heading}
-          </h3>
-          <p className="type-lead max-w-[52ch]">{t.intro}</p>
-        </div>
-        <div className="grid gap-3">
-          <p className="type-eyebrow">{t.healthLabel}</p>
-          <HealthMeter size="large" />
-          <p>{t.summary(own, PARTS.length)}</p>
-        </div>
-      </header>
+    <section aria-labelledby="outro-landing-title" className="grid gap-12">
+      <ReadRow label={t.label}>
+        <h3 id="outro-landing-title" className="type-h3">
+          {t.heading}
+        </h3>
+        <p className="type-lead max-w-[52ch]">{t.intro}</p>
+      </ReadRow>
+      <ReadRow label={t.healthLabel}>
+        <HealthMeter size="large" />
+        <p>{t.summary(own, PARTS.length)}</p>
+      </ReadRow>
 
       <ul ref={pageRef} aria-label={t.pageLabel} data-landed={landed || undefined} className="landing-page">
         {/* The colour starts in the slot the button lands in, then runs through the rest of the page. */}
@@ -130,17 +127,15 @@ export function OutroLanding() {
         })}
       </ul>
 
-      <div className="read-column">
+      <ReadRow>
         <p aria-hidden className="type-h3">
           {landed ? t.landed : t.waiting}
         </p>
-        <div className="grid justify-items-start gap-4">
-          <RichBlock block={t.contact} />
-          <a href="#top" className="pill-primary">
-            {t.backToTop}
-          </a>
-        </div>
-      </div>
+        <RichBlock block={t.contact} />
+        <a href="#top" className="pill-primary justify-self-start">
+          {t.backToTop}
+        </a>
+      </ReadRow>
     </section>
   );
 }

@@ -4,6 +4,8 @@ export const introCopy = {
   takeApart: "Take it apart",
   putTogether: "Put it back together",
   anatomyHeading: "The anatomy",
+  tallyLabel: "The count",
+  healthLabel: "Your progress",
   srAssembled: "The specimen: a primary button labelled Continue, with an arrow icon.",
   srExploded:
     "The button taken apart into four layers: focus ring, container, icon and label. Each layer has an annotation listing its specs.",

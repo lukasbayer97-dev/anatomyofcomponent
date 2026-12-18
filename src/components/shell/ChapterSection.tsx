@@ -24,8 +24,7 @@ export function ChapterSection({
       className="chapter-section"
     >
       <div className="mx-auto grid max-w-[100rem] gap-(--ds-space-gutter) px-(--ds-space-gutter) pt-(--ds-space-gutter) pb-28">
-        <ChapterTiles chapter={chapter} headingId={headingId} />
-        {lead}
+        <ChapterTiles chapter={chapter} headingId={headingId} rows={lead} />
         {children}
       </div>
     </section>

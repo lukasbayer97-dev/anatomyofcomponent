@@ -117,9 +117,9 @@ export function ChallengeFrame({
     <section aria-labelledby={`${spec.id}-title`} className="challenge-band">
       <div className="challenge-band__inner relative grid gap-6">
         <Pulse trigger={pulse} />
-        <header className="grid gap-4">
-          <div className="grid max-w-[62ch] gap-2">
-            <p className="type-eyebrow flex items-center gap-2">
+        <header className="read-row">
+          <div className="read-row__label">
+            <p className="type-eyebrow flex flex-wrap items-center gap-2">
               {ui.challenge.eyebrow}
               {statusLabel && (
                 <span className="font-normal inline-flex items-center gap-1 rounded-pill border-2 border-current px-2.5 py-0.5">
@@ -128,40 +128,42 @@ export function ChallengeFrame({
                 </span>
               )}
             </p>
+          </div>
+          <div className="read-row__body">
             <h3 id={`${spec.id}-title`} className="type-h3">
               {spec.title}
             </h3>
-            <p className="text-pretty">{spec.goal}</p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {!isOpen && (
-              <button type="button" className="ui-control" onClick={() => setExpanded(true)}>
-                {ui.challenge.playAnyway}
-              </button>
-            )}
-            {!finished && !solutionRevealed && (
-              <button
-                type="button"
-                className="ui-control"
-                onClick={() => {
-                  setExpanded(true);
-                  setSolutionRevealed(true);
-                }}
-              >
-                {ui.challenge.showSolution}
-              </button>
-            )}
-            {isOpen && !finished && !solutionRevealed && (
-              <button type="button" className="ui-control ui-control--quiet" onClick={onSkip}>
-                {ui.challenge.skip}
-              </button>
-            )}
-            {finished && (
-              <button type="button" className="ui-control ui-control--quiet" onClick={replay}>
-                <Icon name="reset" size={16} />
-                {ui.challenge.replay}
-              </button>
-            )}
+            <p className="max-w-[62ch] text-pretty">{spec.goal}</p>
+            <div className="flex flex-wrap gap-2">
+              {!isOpen && (
+                <button type="button" className="ui-control" onClick={() => setExpanded(true)}>
+                  {ui.challenge.playAnyway}
+                </button>
+              )}
+              {!finished && !solutionRevealed && (
+                <button
+                  type="button"
+                  className="ui-control"
+                  onClick={() => {
+                    setExpanded(true);
+                    setSolutionRevealed(true);
+                  }}
+                >
+                  {ui.challenge.showSolution}
+                </button>
+              )}
+              {isOpen && !finished && !solutionRevealed && (
+                <button type="button" className="ui-control ui-control--quiet" onClick={onSkip}>
+                  {ui.challenge.skip}
+                </button>
+              )}
+              {finished && (
+                <button type="button" className="ui-control ui-control--quiet" onClick={replay}>
+                  <Icon name="reset" size={16} />
+                  {ui.challenge.replay}
+                </button>
+              )}
+            </div>
           </div>
         </header>
 

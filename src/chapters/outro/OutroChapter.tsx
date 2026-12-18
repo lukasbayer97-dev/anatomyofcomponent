@@ -8,8 +8,7 @@ export function OutroChapter() {
   const { ui } = content;
   const showFlags = process.env.NODE_ENV === "development" && chapter.flags && chapter.flags.length > 0;
   return (
-    <ChapterSection chapter={chapter}>
-      <OutroLanding />
+    <ChapterSection chapter={chapter} lead={<OutroLanding />}>
       {showFlags && (
         <aside aria-label={ui.stub.flags} className="tile grid gap-2 border-2 border-dashed border-current">
           <p className="type-eyebrow">{ui.stub.flags}</p>

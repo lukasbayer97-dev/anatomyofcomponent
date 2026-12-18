@@ -4,14 +4,24 @@ import { content } from "@/content";
 import { RichBlock, RichBlocks } from "../RichText";
 import { pad2 } from "./accent";
 import { CubeAnchor } from "../cube/CubeStage";
+import { ReadRow } from "./ReadRow";
 
 /**
- * A chapter reads in one column, top to bottom, the same in every chapter:
- * the opener (a poster that fills the first screen: outlined number and glass cube as decoration, then the
- * title and promise), then "why it matters" in a black box, then the story, then the lesson. Skimmers read
- * the opener and the black box and move on. Everything sits in the left two thirds, under the title.
+ * A chapter reads the same in every chapter, top to bottom: the opener (a poster that fills the first screen:
+ * outlined number and glass cube as decoration, then the title and promise), then rows, each with its label on
+ * the left and its content on the right: why it matters (a black box), the story, the lesson, then any extra
+ * rows the chapter brings. Skimmers read the opener and the black box and move on.
  */
-export function ChapterTiles({ chapter, headingId }: { chapter: Chapter; headingId: string }) {
+export function ChapterTiles({
+  chapter,
+  headingId,
+  rows,
+}: {
+  chapter: Chapter;
+  headingId: string;
+  /** Extra rows after the lesson (chapter 00's anatomy, count and reading choice). */
+  rows?: ReactNode;
+}) {
   const { ui } = content;
   return (
     <>
@@ -29,36 +39,21 @@ export function ChapterTiles({ chapter, headingId }: { chapter: Chapter; heading
         </div>
       </header>
 
-      <div className="read-column">
-        <Part label={ui.sections.why} className="tile bg-surface-inverse text-text-inverse">
-          <RichBlock block={chapter.why} className="type-lead" />
-        </Part>
-        <Part label={ui.sections.story}>
+      <div className="read-rows">
+        <ReadRow label={ui.sections.why}>
+          <div className="tile bg-surface-inverse text-text-inverse">
+            <RichBlock block={chapter.why} className="type-lead" />
+          </div>
+        </ReadRow>
+        <ReadRow label={ui.sections.story}>
           <RichBlocks blocks={chapter.beat} className="max-w-[62ch] text-pretty" />
-        </Part>
-        <Part label={ui.sections.lesson}>
+        </ReadRow>
+        <ReadRow label={ui.sections.lesson}>
           <h3 className="type-h3">{chapter.lesson.title}</h3>
           <RichBlocks blocks={chapter.lesson.body} className="max-w-[62ch] text-pretty" />
-        </Part>
+        </ReadRow>
+        {rows}
       </div>
     </>
-  );
-}
-
-/** One step of the reading column: its label, then its content. */
-function Part({
-  label,
-  className = "",
-  children,
-}: {
-  label: string;
-  className?: string;
-  children: ReactNode;
-}) {
-  return (
-    <section aria-label={label} className={`grid gap-3 ${className}`}>
-      <p className="type-eyebrow">{label}</p>
-      {children}
-    </section>
   );
 }

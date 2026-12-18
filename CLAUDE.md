@@ -30,19 +30,19 @@ Rules:
   its label, set unlayered in components.css. Challenges sit on a full-width white band (`.challenge-band`, in
   ChallengeFrame); on it the button is filled with the chapter colour with an ink label. Only specimens whose brand is the lesson (`DsScope data-own-brand`,
   the token chapter) keep their own tokens.
-- Reading order: one column, top to bottom (`.read-column`, left two thirds): opener, black "why" box, story, lesson,
-  challenge. No side-by-side panels outside specimens.
+- Reading order: after the opener, rows (`ReadRow`): rule, label left third, content right two thirds; why (black box),
+  story, lesson, extras, challenge header. Steps of a challenge run full width. No other side-by-side panels.
 - Type: one class per role (components.css "Type scale", table in README): type-h1/h2/h3 (Pliant), type-lead
   (subtitles), type-eyebrow and type-h4 (section labels and challenge steps, one look: heading size, semibold), body, text-label (meta). No other sizes in chrome;
   each heading level has exactly one look. No caption size.
 - Read .claude/skills/frontend-design before restyling: no all-caps mono labels, middle-dot meta strings or identical rounded cards.
 - Every section is a scroll stop (mandatory snap on html, `.chapter-section` snaps to start; chapters under the
   72px nav, home and contents at the top). Tall sections scroll freely inside; don't add snap points within them.
-- The cube is clear glass (no frost, faint inner light, prism-coloured edges); never milky.
+- The cube is clear glass (no frost, faint inner light, clean white edges); never milky, no coloured fringes.
 - No entry animation: the page opens on the home page, a plain full-screen title on the black stage,
   a palette section ("stage") like the chapters. The page never scrolls sideways (overflow-x: clip on html/body).
 - Every chapter (and the contents) fills at least the viewport; its opener is a full-screen poster (outlined number,
-  glass-cube anchor, title, ink "why" tile). The nav is the wordmark, one outlined pill of chapter numbers, and plain pills.
+  glass-cube anchor, title, promise; the black "why" box is the first row below). The nav is the wordmark, one outlined pill of chapter numbers, and plain pills.
   All eight challenges are built (chapters 1–8); a chapter without one falls back to ChapterStub: one outlined tile with the plan folded in <details>; open questions render in dev only.
 - Every chapter (and the overview) is one full-bleed section with one palette (color-chapter-<id>-*): base background,
   fg foreground, field accent, plus tones of them. chapterStyle() sets it and remaps the semantic surface/text/border

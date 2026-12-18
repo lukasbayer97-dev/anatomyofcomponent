@@ -237,15 +237,14 @@ float edgeness(vec3 own) {
   return 1.0 - max(abs(own.x), max(abs(own.y), abs(own.z)));
 }
 
-// the rounded edges catch light split into colours, like a prism: across a bevel (edgeness 0 on a flat face,
-// growing towards the corner of the bevel) red comes first, then green, then blue
+// the rounded edges catch the light as one clean white line across the bevel (edgeness 0 on a flat face,
+// growing towards the corner of the bevel)
 float band(float e, float at) {
   float x = (e - at) / 0.07;
   return exp(-x * x);
 }
 vec3 fringe(float e) {
-  float on = smoothstep(0.0005, 0.01, e);
-  return on * vec3(band(e, 0.06) + 0.35 * band(e, 0.22), band(e, 0.13), band(e, 0.2) + 0.3 * band(e, 0.06));
+  return vec3(smoothstep(0.0005, 0.01, e) * band(e, 0.12));
 }
 
 // one small cube of glass, in the cluster's frame: light given off (premultiplied) and how much it covers
