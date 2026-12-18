@@ -98,7 +98,7 @@
      Seven roles, and every heading level has exactly one look, so a reader can tell the level by eye:
      h1 the home title (display face, sized to fit), h2 a chapter or the contents (display, biggest),
      h3 a section inside a chapter (display, title size), lead a subtitle or promise (sans, large),
-     h4 a step inside a challenge (body size, semibold), eyebrow a short tile label (label size, semibold),
+     h4 a step inside a challenge and eyebrow a section label (both heading size, semibold),
      body for reading, label for meta, hints and spec values. Figures (big tabular numbers) borrow h3. */
   /* Astryx's theme gives every <p> its own 14px body size and text colour. Outside a specimen a paragraph
      takes the page's body type instead, so body text is one size everywhere; inside an AstryxScope (a nested
@@ -152,17 +152,25 @@
       line-height: var(--ds-line-height-snug);
     }
   }
-  .type-h4 {
-    font-size: var(--ds-text-style-body);
-    font-weight: var(--ds-font-weight-semibold);
-  }
+  /* A section label ("Why it matters", "The lesson", "Challenge", "Who it's for") and a step inside a
+     challenge: one look, clearly bigger and bolder than body text. */
   .type-eyebrow,
-  .type-label {
-    font-size: var(--ds-text-style-label);
-    line-height: var(--ds-line-height-normal);
-  }
-  .type-eyebrow {
+  .type-h4 {
+    font-size: var(--ds-text-style-heading);
     font-weight: var(--ds-font-weight-semibold);
+    line-height: var(--ds-line-height-snug);
+  }
+
+  /* The reading column: every chapter's parts in one column, in the left two thirds, under the title. */
+  .read-column {
+    display: grid;
+    gap: var(--ds-space-12);
+    padding-block: var(--ds-space-12);
+  }
+  @media (width >= 64rem) {
+    .read-column {
+      width: calc(200% / 3 - var(--ds-space-gutter) / 3);
+    }
   }
 
   .tile {

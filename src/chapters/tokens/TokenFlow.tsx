@@ -169,7 +169,7 @@ export function TokenFlow() {
         </TierColumn>
         <Arrow />
         <li className="grid content-start gap-3 rounded-card border border-border-default p-4">
-          <p className="type-eyebrow">{t.result}</p>
+          <p className="text-label font-semibold">{t.result}</p>
           <DsScope
             data-own-brand
             theme={activeTheme}
@@ -302,7 +302,7 @@ function Segmented({
 }) {
   return (
     <fieldset className="flex items-center gap-3">
-      <legend className="type-eyebrow float-left mr-3">{legend}</legend>
+      <legend className="float-left mr-3 text-label font-semibold">{legend}</legend>
       <div className="inline-flex rounded-control border border-border-default p-0.5">
         {options.map(([v, label]) => (
           <label

@@ -258,7 +258,7 @@ function Slot({
       } ${isOver ? "ring-4 ring-text-default" : ""}`}
     >
       <span className="grid gap-0.5">
-        <span className="type-eyebrow">{name}</span>
+        <span className="text-label font-semibold">{name}</span>
         {filled && (
           <span className="flex items-center gap-1.5">
             <Icon name="check" size={14} />

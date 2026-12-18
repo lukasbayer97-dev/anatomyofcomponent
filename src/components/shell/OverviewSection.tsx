@@ -19,8 +19,8 @@ export function OverviewSection() {
       className="chapter-section"
     >
       <div className="mx-auto flex min-h-svh max-w-[100rem] flex-col gap-(--ds-space-gutter) px-(--ds-space-gutter) pt-(--ds-space-gutter) pb-20 sm:pb-28 lg:pb-(--ds-space-gutter) xl:h-svh">
-        <header className="group relative isolate grid grid-cols-[minmax(0,1fr)] gap-(--ds-space-gutter) pt-[10svh] lg:grid-cols-3 lg:items-end lg:pt-[2svh]">
-          <div className="grid gap-5 lg:col-span-2">
+        <header className="group relative isolate grid grid-cols-[minmax(0,1fr)] gap-(--ds-space-gutter) pt-[10svh] lg:grid-cols-[3fr_2fr] lg:items-start lg:pt-[2svh]">
+          <div className="grid gap-5">
             <p className="type-eyebrow">{copy.contentsLabel}</p>
             <h2 id="contents-title" className="type-h2 max-w-[14ch]">
               {copy.contents}
@@ -29,7 +29,7 @@ export function OverviewSection() {
           </div>
           <section
             aria-label={copy.scopeLabel}
-            className="tile tile--line grid content-start gap-4 lg:gap-2 lg:p-5"
+            className="tile grid content-start gap-5 bg-surface-inverse text-text-inverse lg:gap-4 lg:p-6"
           >
             {copy.scope.map((item) => (
               <div key={item.title} className="grid gap-1">

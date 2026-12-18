@@ -151,14 +151,14 @@ export function StateChallenge({
                 <span className="sr-only">{t.matrixLabel}</span>
               </span>
               {STATES.map((s) => (
-                <span key={s} role="columnheader" className="type-eyebrow px-1">
+                <span key={s} role="columnheader" className="px-1 text-label font-semibold">
                   {t.states[s]}
                 </span>
               ))}
             </div>
             {THEMES.map((theme, row) => (
               <div key={theme} role="row" className="contents">
-                <span role="rowheader" className="type-eyebrow self-center pr-2">
+                <span role="rowheader" className="self-center pr-2 text-label font-semibold">
                   {t.themes[theme]}
                 </span>
                 {STATES.map((state, col) => {
@@ -209,7 +209,7 @@ export function StateChallenge({
           <div className="grid gap-6 sm:grid-cols-2">
             {(["before", "after"] as const).map((which) => (
               <figure key={which} className="grid gap-2">
-                <figcaption className="type-eyebrow">
+                <figcaption className="text-label font-semibold">
                   {which === "before" ? t.beforeLabel : t.afterLabel}
                 </figcaption>
                 <DsScope
@@ -224,9 +224,9 @@ export function StateChallenge({
             ))}
           </div>
           <dl className="grid gap-3 sm:grid-cols-[auto_1fr] sm:gap-x-6">
-            <dt className="type-eyebrow">{t.ruleLabel}</dt>
+            <dt className="text-label font-semibold">{t.ruleLabel}</dt>
             <dd className="text-pretty">{round.rule}</dd>
-            <dt className="type-eyebrow">{t.fixLabel}</dt>
+            <dt className="text-label font-semibold">{t.fixLabel}</dt>
             <dd className="text-pretty">{round.fix}</dd>
           </dl>
           <p className="text-label text-text-muted">{t.nextRound}</p>

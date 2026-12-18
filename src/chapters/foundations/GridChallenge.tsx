@@ -223,7 +223,7 @@ export function GridChallenge({ onComplete, onFeedback, solutionRevealed, onSolu
                 >
                   <span
                     aria-hidden
-                    className="type-eyebrow grid size-10 shrink-0 place-items-center rounded-control border border-border-default bg-surface-default"
+                    className="grid size-10 shrink-0 place-items-center rounded-control border border-border-default bg-surface-default text-label font-semibold"
                     style={{ color: cssVar(name) }}
                   >
                     Aa

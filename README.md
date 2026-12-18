@@ -89,18 +89,19 @@ tokens/*.json (DTCG) ──Style Dictionary──▶ src/styles/generated/tokens
 
 **Scroll stops.** Every section is a stop (`scroll-snap-type: y mandatory` on the page; `.chapter-section` snaps to its start): the home page, the contents and each chapter. A chapter taller than the screen scrolls freely inside; at its end the page holds, and the next scroll lands on the next chapter, its top right under the nav. Home and contents stop with their top at the top of the screen (Lukas, Dec 2026).
 
+**Reading order.** Everything reads top to bottom in one column, the left two thirds of the page (`.read-column`), the same in every chapter: the opener (title and promise; the outlined number and the cube are decoration), "Why it matters" in a black box, the story, the lesson, then the challenge (label, title, goal, its buttons, then its steps). Chapter 00 adds the button's anatomy, the decision count and the reading choice in the same column; the outro adds the final page. No side-by-side panels outside the specimens. The contents is the one two-sided screen: the title on the left, the black "what, who, how" box on the right, then the ten chapter tiles (Lukas, Dec 2026).
+
 **Type scale.** One class per role (`components.css`, "Type scale"), so a reader can tell the level of any text by its look alone:
 
-| Role                                                     | Class           | Element | Look                                                    |
-| -------------------------------------------------------- | --------------- | ------- | ------------------------------------------------------- |
-| Home title                                               | `.type-h1`      | h1      | Pliant 800, sized to fill the screen                    |
-| Chapter and contents title                               | `.type-h2`      | h2      | Pliant 800, title → display → poster (2.25, 4, 5.5 rem) |
-| Section title (lesson, challenge, outro, tally)          | `.type-h3`      | h3      | Pliant 800, title (2.25 rem); big figures borrow it     |
-| Subtitle (byline, promise, why, intro)                   | `.type-lead`    | p       | Host Grotesk, heading → lead (1.375, 1.75 rem)          |
-| Step inside a challenge                                  | `.type-h4`      | h4      | body size, semibold                                     |
-| Tile label ("Why it matters", "The lesson", "Challenge") | `.type-eyebrow` | p       | label size, semibold                                    |
-| Reading text                                             | (default)       | p, li   | body (1 rem)                                            |
-| Meta, hints, spec values                                 | `text-label`    | any     | label (0.875 rem)                                       |
+| Role                                                                                         | Class                       | Element | Look                                                    |
+| -------------------------------------------------------------------------------------------- | --------------------------- | ------- | ------------------------------------------------------- |
+| Home title                                                                                   | `.type-h1`                  | h1      | Pliant 800, sized to fill the screen                    |
+| Chapter and contents title                                                                   | `.type-h2`                  | h2      | Pliant 800, title → display → poster (2.25, 4, 5.5 rem) |
+| Section title (lesson, challenge, outro, tally)                                              | `.type-h3`                  | h3      | Pliant 800, title (2.25 rem); big figures borrow it     |
+| Subtitle (byline, promise, why, intro)                                                       | `.type-lead`                | p       | Host Grotesk, heading → lead (1.375, 1.75 rem)          |
+| Section label ("Why it matters", "The lesson", "Who it's for") and a step inside a challenge | `.type-eyebrow`, `.type-h4` | p, h4   | heading size (1.375 rem), semibold                      |
+| Reading text                                                                                 | (default)                   | p, li   | body (1 rem)                                            |
+| Meta, hints, spec values, labels inside a specimen                                           | `text-label`                | any     | label (0.875 rem)                                       |
 
 The caption size (0.75 rem) is gone; everything small is the label size. Astryx's theme gives every `<p>` its own 14 px body size; outside the specimens paragraphs take the page's body size, so body text is one size everywhere. Specimens (anything inside an `AstryxScope`, and the mock screens of the challenges) keep the type of the product they show.
 

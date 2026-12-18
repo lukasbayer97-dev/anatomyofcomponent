@@ -117,8 +117,8 @@ export function ChallengeFrame({
     <section aria-labelledby={`${spec.id}-title`} className="challenge-band">
       <div className="challenge-band__inner relative grid gap-6">
         <Pulse trigger={pulse} />
-        <header className="flex flex-wrap items-start justify-between gap-4">
-          <div className="grid max-w-2xl gap-2">
+        <header className="grid gap-4">
+          <div className="grid max-w-[62ch] gap-2">
             <p className="type-eyebrow flex items-center gap-2">
               {ui.challenge.eyebrow}
               {statusLabel && (
@@ -131,7 +131,7 @@ export function ChallengeFrame({
             <h3 id={`${spec.id}-title`} className="type-h3">
               {spec.title}
             </h3>
-            <p className="text-pretty text-text-muted">{spec.goal}</p>
+            <p className="text-pretty">{spec.goal}</p>
           </div>
           <div className="flex flex-wrap gap-2">
             {!isOpen && (

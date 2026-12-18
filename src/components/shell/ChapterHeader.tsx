@@ -6,15 +6,16 @@ import { pad2 } from "./accent";
 import { CubeAnchor } from "../cube/CubeStage";
 
 /**
- * The chapter opener, a poster that fills the first screen: a giant outlined chapter number and the travelling
- * glass cube behind (its anchor; the cube itself is drawn by CubeStage), the title and promise at the bottom (where am I), and the ink tile beside them (why
- * it matters). Skimmers read this screen and move on. Below the fold: the story and the lesson.
+ * A chapter reads in one column, top to bottom, the same in every chapter:
+ * the opener (a poster that fills the first screen: outlined number and glass cube as decoration, then the
+ * title and promise), then "why it matters" in a black box, then the story, then the lesson. Skimmers read
+ * the opener and the black box and move on. Everything sits in the left two thirds, under the title.
  */
 export function ChapterTiles({ chapter, headingId }: { chapter: Chapter; headingId: string }) {
   const { ui } = content;
   return (
     <>
-      <header className="chapter-opener group relative isolate grid grid-cols-[minmax(0,1fr)] content-end gap-(--ds-space-gutter) lg:grid-cols-3 lg:items-end">
+      <header className="chapter-opener group relative isolate grid grid-cols-[minmax(0,1fr)] content-end lg:grid-cols-3">
         <p aria-hidden className="outline-number display-type absolute top-0 left-0 -z-10 tabular-nums">
           {pad2(chapter.number)}
         </p>
@@ -26,29 +27,38 @@ export function ChapterTiles({ chapter, headingId }: { chapter: Chapter; heading
           </h2>
           <p className="type-lead max-w-[40ch]">{chapter.promise}</p>
         </div>
-        <Tile label={ui.sections.why} className="content-end bg-surface-inverse text-text-inverse">
-          <RichBlock block={chapter.why} className="type-lead" />
-        </Tile>
       </header>
 
-      <div className="grid gap-(--ds-space-gutter) lg:grid-cols-3">
-        <Tile label={ui.sections.story} className="tile--line content-start">
-          <RichBlocks blocks={chapter.beat} className="text-pretty" />
-        </Tile>
-        <Tile label={ui.sections.lesson} className="tile--line content-start lg:col-span-2">
+      <div className="read-column">
+        <Part label={ui.sections.why} className="tile bg-surface-inverse text-text-inverse">
+          <RichBlock block={chapter.why} className="type-lead" />
+        </Part>
+        <Part label={ui.sections.story}>
+          <RichBlocks blocks={chapter.beat} className="max-w-[62ch] text-pretty" />
+        </Part>
+        <Part label={ui.sections.lesson}>
           <h3 className="type-h3">{chapter.lesson.title}</h3>
           <RichBlocks blocks={chapter.lesson.body} className="max-w-[62ch] text-pretty" />
-        </Tile>
+        </Part>
       </div>
     </>
   );
 }
 
-function Tile({ label, className, children }: { label: string; className: string; children: ReactNode }) {
+/** One step of the reading column: its label, then its content. */
+function Part({
+  label,
+  className = "",
+  children,
+}: {
+  label: string;
+  className?: string;
+  children: ReactNode;
+}) {
   return (
-    <section aria-label={label} className={`tile grid gap-4 ${className}`}>
+    <section aria-label={label} className={`grid gap-3 ${className}`}>
       <p className="type-eyebrow">{label}</p>
-      <div className="grid gap-3">{children}</div>
+      {children}
     </section>
   );
 }

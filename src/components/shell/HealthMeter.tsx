@@ -58,7 +58,7 @@ export function HealthMeter({ size = "compact" }: { size?: "compact" | "large" }
         aria-valuetext={`${value}%`}
         aria-label={content.ui.health.label}
         title={content.ui.health.description}
-        className="type-eyebrow relative hidden h-10 shrink-0 items-center gap-2 rounded-pill border-2 border-current px-4 sm:inline-flex"
+        className="relative hidden h-10 shrink-0 items-center gap-2 rounded-pill border-2 border-current px-4 text-label font-semibold sm:inline-flex"
       >
         <span className="hidden lg:inline">{content.ui.health.label}</span>
         <span className="font-mono tabular-nums">{shown}%</span>

@@ -31,7 +31,7 @@ export function MiniOrderScreen({
         style={{ borderBottomColor: paint.appBarAccent, transition: "border-color 300ms" }}
       >
         <span className="rounded-sm size-5" style={c("logoBg")} />
-        <span className="type-eyebrow">Orders</span>
+        <span className="text-label font-semibold">Orders</span>
         <span className="ml-auto size-6 rounded-pill bg-surface-sunken" />
       </div>
       <div className="flex gap-4 border-b border-border-subtle px-4 text-label">
@@ -113,7 +113,7 @@ export function MiniOrderScreen({
             View invoice
           </span>
           <span
-            className="type-eyebrow rounded-control px-4 py-2"
+            className="rounded-control px-4 py-2 text-label font-semibold"
             style={{ ...c("primaryBg"), color: "var(--ds-button-fg-default)" }}
           >
             Approve order

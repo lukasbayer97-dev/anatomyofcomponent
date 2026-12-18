@@ -143,7 +143,7 @@ export function StressChallenge({
               {region(
                 "label",
                 <span
-                  className={`type-eyebrow block ${isBroken("label") ? "w-32 truncate" : "break-words hyphens-auto"}`}
+                  className={`block text-label font-semibold ${isBroken("label") ? "w-32 truncate" : "break-words hyphens-auto"}`}
                 >
                   {text("label")}
                 </span>,

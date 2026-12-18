@@ -84,7 +84,7 @@ export function CoverageChallenge({
                     onClick={() => choose(r.id, o.id)}
                     className="grid gap-1 border-2 border-border-subtle p-3 text-left aria-checked:border-text-default aria-checked:bg-(--field) aria-checked:text-(--on-field)"
                   >
-                    <span className="type-eyebrow">{o.system ? t.systemTag : t.oneOffTag}</span>
+                    <span className="text-label font-semibold">{o.system ? t.systemTag : t.oneOffTag}</span>
                     <span>{o.label}</span>
                   </button>
                 ))}

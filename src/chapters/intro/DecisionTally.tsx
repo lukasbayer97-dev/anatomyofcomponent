@@ -6,10 +6,10 @@ export function DecisionTally() {
   const total = t.tally.reduce((n, row) => n + row.count, 0);
   const withModes = total * 4;
   return (
-    <div className="tile tile--line grid content-start gap-4">
+    <div className="grid content-start gap-4">
       <div className="grid gap-2">
         <h3 className="type-h3">{t.tallyHeading}</h3>
-        <p className="text-text-muted">{t.tallyIntro}</p>
+        <p>{t.tallyIntro}</p>
       </div>
       <table className="w-full max-w-3xl border-collapse text-left text-label">
         <tbody>

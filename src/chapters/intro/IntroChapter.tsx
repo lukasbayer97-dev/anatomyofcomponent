@@ -10,13 +10,12 @@ export function IntroChapter() {
     <ChapterSection
       chapter={chapter}
       lead={
-        <div className="grid gap-(--ds-space-gutter) lg:grid-cols-[3fr_2fr]">
+        <div className="read-column pt-0">
           <Anatomy />
           <DecisionTally />
+          <HealthIntro />
         </div>
       }
-    >
-      <HealthIntro />
-    </ChapterSection>
+    ></ChapterSection>
   );
 }

@@ -30,8 +30,10 @@ Rules:
   its label, set unlayered in components.css. Challenges sit on a full-width white band (`.challenge-band`, in
   ChallengeFrame); on it the button is filled with the chapter colour with an ink label. Only specimens whose brand is the lesson (`DsScope data-own-brand`,
   the token chapter) keep their own tokens.
+- Reading order: one column, top to bottom (`.read-column`, left two thirds): opener, black "why" box, story, lesson,
+  challenge. No side-by-side panels outside specimens.
 - Type: one class per role (components.css "Type scale", table in README): type-h1/h2/h3 (Pliant), type-lead
-  (subtitles), type-h4 (challenge steps), type-eyebrow (tile labels), body, text-label (meta). No other sizes in chrome;
+  (subtitles), type-eyebrow and type-h4 (section labels and challenge steps, one look: heading size, semibold), body, text-label (meta). No other sizes in chrome;
   each heading level has exactly one look. No caption size.
 - Read .claude/skills/frontend-design before restyling: no all-caps mono labels, middle-dot meta strings or identical rounded cards.
 - Every section is a scroll stop (mandatory snap on html, `.chapter-section` snaps to start; chapters under the

@@ -80,18 +80,18 @@ export function OutroLanding() {
 
   return (
     <section aria-labelledby="outro-landing-title" className="grid gap-(--ds-space-gutter)">
-      <header className="grid gap-(--ds-space-gutter) lg:grid-cols-3 lg:items-end">
-        <div className="grid gap-4 lg:col-span-2">
+      <header className="read-column pt-0">
+        <div className="grid gap-4">
           <p className="type-eyebrow">{t.label}</p>
           <h3 id="outro-landing-title" className="type-h3">
             {t.heading}
           </h3>
           <p className="type-lead max-w-[52ch]">{t.intro}</p>
         </div>
-        <div className="tile tile--line grid gap-4">
+        <div className="grid gap-3">
           <p className="type-eyebrow">{t.healthLabel}</p>
           <HealthMeter size="large" />
-          <p className="type-lead">{t.summary(own, PARTS.length)}</p>
+          <p>{t.summary(own, PARTS.length)}</p>
         </div>
       </header>
 
@@ -130,8 +130,8 @@ export function OutroLanding() {
         })}
       </ul>
 
-      <div className="grid gap-(--ds-space-gutter) lg:grid-cols-3 lg:items-center">
-        <p aria-hidden className="type-h3 lg:col-span-2">
+      <div className="read-column">
+        <p aria-hidden className="type-h3">
           {landed ? t.landed : t.waiting}
         </p>
         <div className="grid justify-items-start gap-4">

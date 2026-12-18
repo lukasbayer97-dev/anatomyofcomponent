@@ -15,15 +15,15 @@ export function HealthIntro() {
   const setPace = useGame((s) => s.setPace);
 
   return (
-    <div className="tile tile--line grid gap-10 lg:grid-cols-2">
+    <div className="grid gap-10">
       <div className="grid content-start gap-4">
         <h3 className="type-h3">{t.healthHeading}</h3>
         <HealthMeter size="large" />
-        <p className="text-pretty text-text-muted">{t.healthBody}</p>
-        <p className="text-pretty text-text-muted">{t.cardsBody}</p>
+        <p className="text-pretty">{t.healthBody}</p>
+        <p className="text-pretty">{t.cardsBody}</p>
       </div>
       <fieldset className="grid content-start gap-3">
-        <legend className="mb-3 font-semibold">{ui.pace.label}</legend>
+        <legend className="type-eyebrow mb-3">{ui.pace.label}</legend>
         {(
           [
             ["play", ui.pace.play, ui.pace.playHint],
