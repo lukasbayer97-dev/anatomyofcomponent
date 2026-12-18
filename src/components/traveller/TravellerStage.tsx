@@ -41,7 +41,7 @@ const Frame = ({ className = "", children }: { className?: string; children?: Re
 
 const Field = () => (
   <div className="grid gap-1 text-left">
-    <span className="text-caption font-semibold">{t.fieldLabel}</span>
+    <span className="type-eyebrow">{t.fieldLabel}</span>
     <span className="block rounded-control border-2 border-current px-3 py-1.5 text-label">
       {t.fieldValue}
     </span>
@@ -54,7 +54,7 @@ const Dialog = ({ className = "" }: { className?: string }) => (
     <Field />
     <span className="flex gap-1.5">
       {t.chips.map((c) => (
-        <span key={c} className="rounded-pill border-2 border-current px-2 text-caption">
+        <span key={c} className="rounded-pill border-2 border-current px-2 text-label">
           {c}
         </span>
       ))}
@@ -115,7 +115,7 @@ const STAGES: Record<ChapterId, () => ReactNode> = {
   ),
   tokens: () => (
     <span className="grid justify-items-center gap-0">
-      <span className="rounded-pill border-2 border-current bg-surface-canvas px-3 py-1 font-mono text-caption">
+      <span className="rounded-pill border-2 border-current bg-surface-canvas px-3 py-1 font-mono text-label">
         {t.token}
       </span>
       <span className="h-8 w-0.5 bg-current" />
@@ -143,7 +143,7 @@ const STAGES: Record<ChapterId, () => ReactNode> = {
       <Frame className="absolute h-52 w-76 translate-x-3 -translate-y-3" />
       <Frame className="absolute h-52 w-76 translate-x-1.5 -translate-y-1.5" />
       <Page className="relative scale-[0.96]" />
-      <span className="absolute -top-4 -right-3 rounded-pill bg-surface-inverse px-2.5 py-0.5 font-mono text-caption text-text-inverse">
+      <span className="absolute -top-4 -right-3 rounded-pill bg-surface-inverse px-2.5 py-0.5 font-mono text-label text-text-inverse">
         {t.version}
       </span>
     </span>

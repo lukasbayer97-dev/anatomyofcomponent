@@ -98,7 +98,7 @@ export function AssembleChallenge({
     <div className="grid gap-10">
       <section aria-labelledby="mol-parts" className="grid gap-4">
         <div className="grid max-w-[60ch] gap-1">
-          <h4 id="mol-parts" className="font-semibold">
+          <h4 id="mol-parts" className="type-h4">
             {t.partsHeading}
           </h4>
           <p className="text-label text-pretty text-text-muted">{t.partsIntro}</p>
@@ -142,7 +142,7 @@ export function AssembleChallenge({
       {assembled && (
         <section aria-labelledby="mol-wiring" className="grid gap-6 lg:grid-cols-2 lg:items-start">
           <div className="grid gap-3">
-            <h4 id="mol-wiring" className="font-semibold">
+            <h4 id="mol-wiring" className="type-h4">
               {t.wiringHeading}
             </h4>
             <div aria-label={t.fieldLabel} role="group" className="border-2 border-text-default p-6">
@@ -258,7 +258,7 @@ function Slot({
       } ${isOver ? "ring-4 ring-text-default" : ""}`}
     >
       <span className="grid gap-0.5">
-        <span className="text-label font-semibold">{name}</span>
+        <span className="type-eyebrow">{name}</span>
         {filled && (
           <span className="flex items-center gap-1.5">
             <Icon name="check" size={14} />

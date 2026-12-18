@@ -20,7 +20,7 @@ export function TokenChain({
     <ol className="flex flex-col gap-1">
       {chain.map((t, i) => (
         <li key={t.name} className="flex items-center gap-2">
-          <span aria-hidden className="w-3 text-center font-mono text-caption text-text-muted">
+          <span aria-hidden className="w-3 text-center font-mono text-label text-text-muted">
             {i === 0 ? "" : "↳"}
           </span>
           <TierTag tier={t.tier} />
@@ -28,7 +28,7 @@ export function TokenChain({
         </li>
       ))}
       <li className="flex items-center gap-2">
-        <span aria-hidden className="w-3 text-center font-mono text-caption text-text-muted">
+        <span aria-hidden className="w-3 text-center font-mono text-label text-text-muted">
           =
         </span>
         {isColor && (

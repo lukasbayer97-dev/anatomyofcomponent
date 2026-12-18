@@ -17,7 +17,7 @@ export function HealthIntro() {
   return (
     <div className="tile tile--line grid gap-10 lg:grid-cols-2">
       <div className="grid content-start gap-4">
-        <h3 className="display-type text-title">{t.healthHeading}</h3>
+        <h3 className="type-h3">{t.healthHeading}</h3>
         <HealthMeter size="large" />
         <p className="text-pretty text-text-muted">{t.healthBody}</p>
         <p className="text-pretty text-text-muted">{t.cardsBody}</p>

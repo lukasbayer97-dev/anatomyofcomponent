@@ -26,8 +26,8 @@ export function SpecCard({
       }`}
     >
       <header className="flex items-baseline justify-between gap-3">
-        <h3 className="font-semibold">{card.title}</h3>
-        <span className="text-caption tabular-nums">
+        <h3 className="type-h4">{card.title}</h3>
+        <span className="text-label tabular-nums">
           {pad2(chapter.number)} {chapter.title}
         </span>
       </header>

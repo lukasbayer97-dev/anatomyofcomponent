@@ -123,17 +123,21 @@
     }
   },
   "text-style": {
-    "$description": "Font sizes by role, not by size.",
+    "$description": "Font sizes by role, not by size. Six sizes: poster, display and title for the display face (h1-h3), heading for leads, body, and label for everything small.",
     "$type": "dimension",
     "poster": {
       "$value": "{font-size.1000}",
-      "$description": "The splash title only."
+      "$description": "Chapter titles (h2) on wide screens."
     },
     "display": {
       "$value": "{font-size.900}"
     },
     "title": {
       "$value": "{font-size.700}"
+    },
+    "lead": {
+      "$value": "{font-size.600}",
+      "$description": "Subtitles, promises and the why text (type-lead) from 40rem up."
     },
     "heading": {
       "$value": "{font-size.500}"
@@ -143,9 +147,6 @@
     },
     "label": {
       "$value": "{font-size.200}"
-    },
-    "caption": {
-      "$value": "{font-size.100}"
     }
   }
 }

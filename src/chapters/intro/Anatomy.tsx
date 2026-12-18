@@ -70,7 +70,7 @@ export function Anatomy() {
                     <Inspectable label={t.layers[layer.id].name} tokens={layer.tokens} mode={mode}>
                       <span className="grid gap-1 text-left">
                         <span className="annotation-label w-fit">{t.layers[layer.id].name}</span>
-                        <span className="font-mono text-caption text-text-muted">
+                        <span className="font-mono text-label text-text-muted">
                           {t.layers[layer.id].spec}
                         </span>
                       </span>

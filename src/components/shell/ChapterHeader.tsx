@@ -36,19 +36,14 @@ export function ChapterTiles({
           />
         )}
         <div className="grid gap-5 pt-[30svh] lg:col-span-2">
-          <h2
-            id={headingId}
-            className="display-type max-w-[14ch] text-title text-balance min-[420px]:text-display lg:text-poster"
-          >
+          <h2 id={headingId} className="type-h2 max-w-[14ch]">
             <span className="sr-only">{ui.nav.chapter(chapter.number)}: </span>
             {chapter.title}
           </h2>
-          <p className="max-w-[40ch] text-heading text-pretty sm:text-title sm:leading-snug">
-            {chapter.promise}
-          </p>
+          <p className="type-lead max-w-[40ch]">{chapter.promise}</p>
         </div>
         <Tile label={ui.sections.why} className="content-end bg-surface-inverse text-text-inverse">
-          <RichBlock block={chapter.why} className="text-heading text-pretty" />
+          <RichBlock block={chapter.why} className="type-lead" />
         </Tile>
       </header>
 
@@ -57,7 +52,7 @@ export function ChapterTiles({
           <RichBlocks blocks={chapter.beat} className="text-pretty" />
         </Tile>
         <Tile label={ui.sections.lesson} className="tile--line content-start lg:col-span-2">
-          <p className="display-type text-heading sm:text-title">{chapter.lesson.title}</p>
+          <h3 className="type-h3">{chapter.lesson.title}</h3>
           <RichBlocks blocks={chapter.lesson.body} className="max-w-[62ch] text-pretty" />
         </Tile>
       </div>
@@ -68,7 +63,7 @@ export function ChapterTiles({
 function Tile({ label, className, children }: { label: string; className: string; children: ReactNode }) {
   return (
     <section aria-label={label} className={`tile grid gap-4 ${className}`}>
-      <h3 className="text-label font-semibold">{label}</h3>
+      <p className="type-eyebrow">{label}</p>
       <div className="grid gap-3">{children}</div>
     </section>
   );

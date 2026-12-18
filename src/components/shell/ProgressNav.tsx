@@ -56,7 +56,7 @@ export function ProgressNav({ active }: { active: ChapterId }) {
                     href={`#${c.id}`}
                     title={c.title}
                     aria-current={isCurrent ? "location" : undefined}
-                    className={`relative isolate grid h-8 w-7 place-items-center rounded-pill font-mono text-caption tabular-nums transition-colors duration-300 min-[360px]:w-8 ${
+                    className={`relative isolate grid h-8 w-7 place-items-center rounded-pill font-mono text-label tabular-nums transition-colors duration-300 min-[360px]:w-8 ${
                       isCurrent ? "text-text-inverse" : ""
                     }`}
                   >

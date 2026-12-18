@@ -30,9 +30,11 @@ Rules:
   its label, set unlayered in components.css. Challenges sit on a full-width white band (`.challenge-band`, in
   ChallengeFrame); on it the button is filled with the chapter colour with an ink label. Only specimens whose brand is the lesson (`DsScope data-own-brand`,
   the token chapter) keep their own tokens.
+- Type: one class per role (components.css "Type scale", table in README): type-h1/h2/h3 (Pliant), type-lead
+  (subtitles), type-h4 (challenge steps), type-eyebrow (tile labels), body, text-label (meta). No other sizes in chrome;
+  each heading level has exactly one look. No caption size.
 - Read .claude/skills/frontend-design before restyling: no all-caps mono labels, middle-dot meta strings or identical rounded cards.
-- The page opens with a one-shot entry animation (EntrySplash: the wave-type field, wipes up, skippable, off under
-  reduced motion and on chapter links); the home page behind it is a plain full-screen title on the black stage,
+- No entry animation: the page opens on the home page, a plain full-screen title on the black stage,
   a palette section ("stage") like the chapters. The page never scrolls sideways (overflow-x: clip on html/body).
 - Every chapter (and the contents) fills at least the viewport; its opener is a full-screen poster (outlined number,
   glass-cube anchor, title, ink "why" tile). The nav is the wordmark, one outlined pill of chapter numbers, and plain pills.

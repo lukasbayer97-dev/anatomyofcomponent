@@ -37,7 +37,7 @@ export const SpecDrawer = forwardRef<SpecDrawerHandle>(function SpecDrawer(_, re
       <div className="grid gap-6 p-6">
         <header className="flex items-start justify-between gap-4">
           <div className="grid gap-1">
-            <h2 id="spec-drawer-title" className="text-heading font-semibold">
+            <h2 id="spec-drawer-title" className="type-h3">
               {ui.cards.title}
             </h2>
             <p className="text-label text-text-muted">{ui.cards.intro}</p>

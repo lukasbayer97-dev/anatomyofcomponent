@@ -23,7 +23,7 @@ export const cardVisuals: Partial<Record<string, ComponentType<{ record?: Challe
           {variants.map((v) => (
             <span
               key={v}
-              className={`ds-button ${variantClass(v)} !min-h-0 !px-3 !py-1.5 text-caption capitalize`}
+              className={`ds-button ${variantClass(v)} !min-h-0 !px-3 !py-1.5 text-label capitalize`}
             >
               {v}
             </span>
@@ -40,11 +40,11 @@ export const cardVisuals: Partial<Record<string, ComponentType<{ record?: Challe
           {SCALE.map((s) => (
             <span key={s.px} className="grid justify-items-center gap-1">
               <span className="rounded-sm block w-3 bg-(--accent)" style={{ height: s.px }} />
-              <span className="font-mono text-caption text-text-muted">{s.px}</span>
+              <span className="font-mono text-label text-text-muted">{s.px}</span>
             </span>
           ))}
         </div>
-        <p className="font-mono text-caption text-text-muted">
+        <p className="font-mono text-label text-text-muted">
           4 pt scale, secondary text {record?.stats?.ratio ? `${record.stats.ratio.toFixed(2)}:1` : "≥ 4.5:1"}
         </p>
         <p className="sr-only">Spacing scale: {SCALE.map((s) => s.px).join(", ")} pixels.</p>
@@ -56,7 +56,7 @@ export const cardVisuals: Partial<Record<string, ComponentType<{ record?: Challe
       <div className="grid gap-3">
         <TokenChain name="button-bg-default" mode="light-cobalt" />
         {record?.stats && (
-          <p className="font-mono text-caption text-text-muted">
+          <p className="font-mono text-label text-text-muted">
             Rebrand: {record.stats.hardValues} values in {record.stats.hardFiles} files →{" "}
             {record.stats.tokenEdits} alias
           </p>

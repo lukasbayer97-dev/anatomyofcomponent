@@ -119,7 +119,7 @@ export function ChallengeFrame({
         <Pulse trigger={pulse} />
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div className="grid max-w-2xl gap-2">
-            <p className="flex items-center gap-2 text-label font-semibold">
+            <p className="type-eyebrow flex items-center gap-2">
               {ui.challenge.eyebrow}
               {statusLabel && (
                 <span className="font-normal inline-flex items-center gap-1 rounded-pill border-2 border-current px-2.5 py-0.5">
@@ -128,7 +128,7 @@ export function ChallengeFrame({
                 </span>
               )}
             </p>
-            <h3 id={`${spec.id}-title`} className="display-type text-title">
+            <h3 id={`${spec.id}-title`} className="type-h3">
               {spec.title}
             </h3>
             <p className="text-pretty text-text-muted">{spec.goal}</p>
@@ -223,7 +223,7 @@ export function ChallengeFrame({
             )}
             <p className="text-pretty">{spec.explanation}</p>
             <div className="grid gap-1">
-              <p className="text-label font-semibold">{ui.challenge.inPractice}</p>
+              <p className="type-eyebrow">{ui.challenge.inPractice}</p>
               <RichBlock block={spec.inPractice} />
             </div>
             <p className="flex items-center gap-2 text-label">

@@ -94,6 +94,77 @@
     word-spacing: 0.06em;
     line-height: 0.96;
   }
+  /* ---------- Type scale: one class per role ----------
+     Seven roles, and every heading level has exactly one look, so a reader can tell the level by eye:
+     h1 the home title (display face, sized to fit), h2 a chapter or the contents (display, biggest),
+     h3 a section inside a chapter (display, title size), lead a subtitle or promise (sans, large),
+     h4 a step inside a challenge (body size, semibold), eyebrow a short tile label (label size, semibold),
+     body for reading, label for meta, hints and spec values. Figures (big tabular numbers) borrow h3. */
+  /* Astryx's theme gives every <p> its own 14px body size and text colour. Outside a specimen a paragraph
+     takes the page's body type instead, so body text is one size everywhere; inside an AstryxScope (a nested
+     Theme) the Astryx rule comes back. */
+  :where(p) {
+    font: inherit;
+    color: inherit;
+  }
+  :where(body > [data-astryx-theme] [data-astryx-theme] p) {
+    font: revert-layer;
+    color: revert-layer;
+  }
+  .type-h2 {
+    font-size: var(--ds-text-style-title);
+    line-height: 0.96;
+    text-wrap: balance;
+  }
+  @media (width >= 420px) {
+    .type-h2 {
+      font-size: var(--ds-text-style-display);
+    }
+  }
+  @media (width >= 64rem) {
+    .type-h2 {
+      font-size: var(--ds-text-style-poster);
+    }
+  }
+  .type-h3 {
+    font-size: var(--ds-text-style-title);
+    line-height: 0.96;
+    text-wrap: balance;
+  }
+  .type-h1,
+  .type-h2,
+  .type-h3 {
+    font-family: var(--ds-font-family-display);
+    font-weight: var(--ds-font-weight-heavy);
+    font-stretch: var(--ds-font-width-display);
+    font-variation-settings: "wdth" 115;
+    letter-spacing: -0.02em;
+    word-spacing: 0.06em;
+  }
+  .type-lead {
+    font-size: var(--ds-text-style-heading);
+    line-height: var(--ds-line-height-snug);
+    text-wrap: pretty;
+  }
+  @media (width >= 40rem) {
+    .type-lead {
+      font-size: var(--ds-text-style-lead);
+      line-height: var(--ds-line-height-snug);
+    }
+  }
+  .type-h4 {
+    font-size: var(--ds-text-style-body);
+    font-weight: var(--ds-font-weight-semibold);
+  }
+  .type-eyebrow,
+  .type-label {
+    font-size: var(--ds-text-style-label);
+    line-height: var(--ds-line-height-normal);
+  }
+  .type-eyebrow {
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
   .tile {
     border-radius: var(--ds-radius-tile);
     padding: var(--ds-space-tile);
@@ -204,7 +275,7 @@
     background: var(--ds-color-wayfinding-annotation-subtle);
     color: var(--ds-color-wayfinding-annotation-strong);
     font-family: var(--ds-font-family-mono);
-    font-size: var(--ds-text-style-caption);
+    font-size: var(--ds-text-style-label);
     line-height: 1.3;
     white-space: nowrap;
   }
@@ -311,44 +382,6 @@
   /* With the shared backdrop running (SectionBackdrop), sections let it show through. */
   [data-backdrop="on"] .chapter-section {
     background: transparent;
-  }
-  /*
-   * The entry animation (EntrySplash): a full-screen type field in front of the home page. It wipes up and
-   * away on its own after a short run; a click, key or scroll starts the wipe at once. The page doesn't
-   * scroll underneath while it plays.
-   */
-  .entry-splash {
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    cursor: pointer;
-    background: var(--ds-color-stage-bg);
-    animation: entry-out var(--ds-motion-duration-emphasis) var(--ds-motion-easing-standard) 4.6s forwards;
-  }
-  .entry-splash--skip {
-    animation-name: entry-out-now;
-    animation-delay: 0s;
-  }
-  .entry-splash__skip {
-    --field: var(--ds-color-stage-text);
-    --on-field: var(--ds-color-stage-bg);
-    position: absolute;
-    right: var(--ds-space-gutter);
-    bottom: var(--ds-space-gutter);
-    border-color: var(--ds-color-stage-text);
-    background: var(--ds-color-stage-bg);
-    color: var(--ds-color-stage-text);
-  }
-  html[data-entry="off"] .entry-splash {
-    display: none;
-  }
-  html[data-entry="on"] {
-    overflow: hidden;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .entry-splash {
-      display: none;
-    }
   }
   /*
    * A challenge is a clean white band across the full width of its chapter: the chapter colour stays for the
@@ -646,17 +679,4 @@ html[data-traveller="on"] .traveller-anchor__still {
     "filters list"
     "filters pagination";
   grid-template-rows: auto auto minmax(var(--ds-space-32), 1fr) auto;
-}
-
-@keyframes entry-out {
-  to {
-    clip-path: inset(0 0 100% 0);
-    visibility: hidden;
-  }
-}
-@keyframes entry-out-now {
-  to {
-    clip-path: inset(0 0 100% 0);
-    visibility: hidden;
-  }
 }

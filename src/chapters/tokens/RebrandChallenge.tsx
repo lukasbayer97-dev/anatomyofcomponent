@@ -139,7 +139,7 @@ export function RebrandChallenge({
   return (
     <div className="grid gap-8">
       <p className="max-w-2xl rounded-card border border-border-default bg-surface-sunken p-4 text-pretty">
-        <span className="text-label font-semibold">{t.briefLabel}</span>
+        <span className="type-eyebrow">{t.briefLabel}</span>
         <br />
         {t.brief}{" "}
         <span className="inline-flex items-center gap-1 font-mono text-label">
@@ -152,7 +152,7 @@ export function RebrandChallenge({
         {/* ---------------- Hard-coded ---------------- */}
         <section aria-labelledby="rebrand-hard" className="grid content-start gap-4">
           <header className="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 id="rebrand-hard" className="font-semibold">
+            <h4 id="rebrand-hard" className="type-h4">
               {t.hardTitle}
             </h4>
             <Counter value={changed.size} total={TOTAL} files={filesTouched} label={t.valuesLabel} />
@@ -162,7 +162,7 @@ export function RebrandChallenge({
           </DsScope>
 
           <div className="grid gap-3 rounded-card border border-border-default bg-surface-canvas p-3">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-caption">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-label">
               <Icon name="search" size={16} className="text-text-muted" />
               <span className="rounded-sm border border-border-default bg-surface-default px-1.5 py-1">
                 {FIND}
@@ -186,16 +186,16 @@ export function RebrandChallenge({
             >
               {byFile.map(([file, lines]) => (
                 <li key={file} className="grid gap-1">
-                  <span className="font-mono text-caption text-text-muted">{file}</span>
+                  <span className="font-mono text-label text-text-muted">{file}</span>
                   <ul className="grid gap-1">
                     {lines.map((l) => {
                       const isChanged = changed.has(l.id);
                       return (
                         <li key={l.id} className="flex items-center gap-2">
-                          <span className="w-6 shrink-0 text-right font-mono text-caption text-text-muted">
+                          <span className="w-6 shrink-0 text-right font-mono text-label text-text-muted">
                             {l.line}
                           </span>
-                          <code className="min-w-0 flex-1 truncate text-caption" title={l.code}>
+                          <code className="min-w-0 flex-1 truncate text-label" title={l.code}>
                             {isChanged ? (
                               <>
                                 <span className="sr-only">{t.changedTo}</span>
@@ -206,14 +206,14 @@ export function RebrandChallenge({
                             )}
                           </code>
                           {isChanged ? (
-                            <span className="inline-flex shrink-0 items-center gap-1 text-caption text-feedback-success-fg">
+                            <span className="inline-flex shrink-0 items-center gap-1 text-label text-feedback-success-fg">
                               <Icon name="check" size={14} />
                               {t.updated}
                             </span>
                           ) : (
                             <button
                               type="button"
-                              className="ui-control !min-h-0 shrink-0 !px-2 !py-1 text-caption"
+                              className="ui-control !min-h-0 shrink-0 !px-2 !py-1 text-label"
                               onClick={() => fixLine(l.id)}
                               disabled={solutionRevealed}
                               aria-label={t.fixLabel(l.file, l.line)}
@@ -246,7 +246,7 @@ export function RebrandChallenge({
         {/* ---------------- Tokens ---------------- */}
         <section aria-labelledby="rebrand-tokens" className="grid content-start gap-4">
           <header className="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 id="rebrand-tokens" className="font-semibold">
+            <h4 id="rebrand-tokens" className="type-h4">
               {t.tokenTitle}
             </h4>
             <Counter value={tokensDone ? 1 : 0} total={1} files={tokensDone ? 1 : 0} label={t.aliasLabel} />
@@ -256,8 +256,8 @@ export function RebrandChallenge({
           </DsScope>
           <fieldset className="grid gap-3 rounded-card border border-border-default bg-surface-canvas p-3">
             <legend className="sr-only">{t.aliasLegend}</legend>
-            <p className="font-mono text-caption text-text-muted">tokens/brand.json</p>
-            <pre className="overflow-x-auto font-mono text-caption leading-relaxed">
+            <p className="font-mono text-label text-text-muted">tokens/brand.json</p>
+            <pre className="overflow-x-auto font-mono text-label leading-relaxed">
               <span className="text-wayfinding-primitive-strong">&quot;color.brand.*&quot;</span>
               {": "}
               <span>&quot;{`{color.${brand === "cobalt" ? "blue" : "ember"}.*}`}&quot;</span>
@@ -297,7 +297,7 @@ export function RebrandChallenge({
             transition={springs.settle}
             className="grid gap-3"
           >
-            <h4 className="font-semibold">{t.compareTitle}</h4>
+            <h4 className="type-h4">{t.compareTitle}</h4>
             <CompareBar label={t.hardTitle} value={TOTAL} max={TOTAL} detail={t.compareHard(TOTAL, FILES)} />
             <CompareBar label={t.tokenTitle} value={1} max={TOTAL} detail={t.compareTokens} />
           </motion.div>
@@ -319,7 +319,7 @@ function Counter({
   label: string;
 }) {
   return (
-    <p className="font-mono text-caption text-text-muted" aria-live="off">
+    <p className="font-mono text-label text-text-muted" aria-live="off">
       <motion.span
         key={value}
         initial={{ opacity: 0.4 }}
@@ -354,7 +354,7 @@ function CompareBar({
           animate={{ width: `${Math.max(2, (value / max) * 100)}%` }}
           transition={springs.gentle}
         />
-        <span className="shrink-0 font-mono text-caption">{detail}</span>
+        <span className="shrink-0 font-mono text-label">{detail}</span>
       </span>
     </div>
   );

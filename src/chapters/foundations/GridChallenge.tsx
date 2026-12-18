@@ -169,7 +169,7 @@ export function GridChallenge({ onComplete, onFeedback, solutionRevealed, onSolu
                       {t.gaps[g.id].label}{" "}
                       <span className="font-normal text-text-muted">({t.gaps[g.id].hint})</span>
                     </span>
-                    <span className="flex items-center gap-1.5 font-mono text-caption">
+                    <span className="flex items-center gap-1.5 font-mono text-label">
                       <span className="tabular-nums">{px}px</span>
                       {token ? (
                         <span className={ok ? "text-feedback-success-fg" : "text-text-muted"}>
@@ -223,14 +223,14 @@ export function GridChallenge({ onComplete, onFeedback, solutionRevealed, onSolu
                 >
                   <span
                     aria-hidden
-                    className="grid size-10 shrink-0 place-items-center rounded-control border border-border-default bg-surface-default text-label font-semibold"
+                    className="type-eyebrow grid size-10 shrink-0 place-items-center rounded-control border border-border-default bg-surface-default"
                     style={{ color: cssVar(name) }}
                   >
                     Aa
                   </span>
                   <span className="grid gap-0.5">
                     <code className="token-name">{short(name)}</code>
-                    <span className="flex items-center gap-1 font-mono text-caption">
+                    <span className="flex items-center gap-1 font-mono text-label">
                       <span className="tabular-nums">{formatRatio(ratio)}</span>
                       <span className={ok ? "text-feedback-success-fg" : "text-feedback-danger-fg"}>
                         <Icon name={ok ? "check" : "cross"} size={12} className="mr-0.5 inline" />

@@ -12,7 +12,7 @@ export function OutroChapter() {
       <OutroLanding />
       {showFlags && (
         <aside aria-label={ui.stub.flags} className="tile grid gap-2 border-2 border-dashed border-current">
-          <p className="text-label font-semibold">{ui.stub.flags}</p>
+          <p className="type-eyebrow">{ui.stub.flags}</p>
           <ul className="grid max-w-3xl list-disc gap-1 pl-5 text-label">
             {chapter.flags!.map((f) => (
               <li key={f}>{f}</li>

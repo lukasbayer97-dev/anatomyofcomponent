@@ -29,40 +29,13 @@ const slot = (
   corner,
 });
 
-/** The finished system: eight cubes as one 4×4×4 block, turning as one. Used in the outro. */
-const block = (spin: number): Slot[] => {
-  // reach of one cluster vs. the block: cells 0.96 apart, so neighbouring clusters sit 1.92 apart
-  const r = 0.46;
-  const step = (1.92 / 1.62) * r;
-  const out: Slot[] = [];
-  // the block stands on its corner and turns about the vertical; each cluster is placed by the same rotation
-  const a = Math.acos(1 / Math.sqrt(3));
-  const k = [-Math.SQRT1_2, 0, Math.SQRT1_2];
-  for (let i = 0; i < 8; i++) {
-    const v = [(i >> 2) - 0.5, ((i >> 1) & 1) - 0.5, (i & 1) - 0.5].map((c) => c * step);
-    // Rodrigues: stand on the corner
-    const c = Math.cos(a);
-    const s = Math.sin(a);
-    const dot = k[0] * v[0] + k[1] * v[1] + k[2] * v[2];
-    const cross = [k[1] * v[2] - k[2] * v[1], k[2] * v[0] - k[0] * v[2], k[0] * v[1] - k[1] * v[0]];
-    const w = v.map((x, j) => x * c + cross[j] * s + k[j] * dot * (1 - c));
-    // then the turn about the vertical
-    const x = w[0] * Math.cos(spin) + w[2] * Math.sin(spin);
-    const z = -w[0] * Math.sin(spin) + w[2] * Math.cos(spin);
-    out.push(slot(x, w[1], r, [0, spin, 0], z));
-  }
-  return out;
-};
-
 /**
  * The cube's formation in each place, at time t (seconds) with the shared spin. One cube at first; then the
  * audit's mess, one again once there are foundations, and more and more of them as atoms join into
- * molecules, organisms, templates and a living system; the outro closes them into the block again.
+ * molecules, organisms, templates and a living system; the outro is one cube again, the whole system.
  */
 export function formation(place: CubePlace, t: number, spin: number): Slot[] {
   switch (place) {
-    case "outro":
-      return block(spin);
     case "audit":
       // five unrelated cubes, different sizes, each tipped its own way
       return [

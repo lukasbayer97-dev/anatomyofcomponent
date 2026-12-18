@@ -66,7 +66,7 @@ export function TokenFlow() {
   return (
     <div className="tile tile--line grid gap-6">
       <div className="grid gap-2">
-        <h3 className="display-type text-title">{t.heading}</h3>
+        <h3 className="type-h3">{t.heading}</h3>
         <p className="max-w-2xl text-pretty text-text-muted">{t.intro}</p>
       </div>
 
@@ -97,7 +97,7 @@ export function TokenFlow() {
             <TokenRow key={p.name} token={p} mode={mode} override={overrides[leaf.name]} />
           ))}
           <div className="mt-2 grid gap-2 border-t border-border-subtle pt-3">
-            <p className="text-caption text-text-muted">{t.editing(leaf.name)}</p>
+            <p className="text-label text-text-muted">{t.editing(leaf.name)}</p>
             <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={t.presets}>
               {presets.map((p) => {
                 const value = valueOf(p, mode);
@@ -127,7 +127,7 @@ export function TokenFlow() {
               })}
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <label className="flex items-center gap-2 text-caption whitespace-nowrap text-text-muted">
+              <label className="flex items-center gap-2 text-label whitespace-nowrap text-text-muted">
                 <input
                   type="color"
                   value={leafValue}
@@ -139,7 +139,7 @@ export function TokenFlow() {
               {overrides[leaf.name] && (
                 <button
                   type="button"
-                  className="ui-control ui-control--quiet ml-auto !min-h-0 !py-1 text-caption"
+                  className="ui-control ui-control--quiet ml-auto !min-h-0 !py-1 text-label"
                   onClick={() =>
                     setOverrides((o) => {
                       const next = { ...o };
@@ -169,7 +169,7 @@ export function TokenFlow() {
         </TierColumn>
         <Arrow />
         <li className="grid content-start gap-3 rounded-card border border-border-default p-4">
-          <p className="text-label font-semibold">{t.result}</p>
+          <p className="type-eyebrow">{t.result}</p>
           <DsScope
             data-own-brand
             theme={activeTheme}
@@ -191,7 +191,7 @@ export function TokenFlow() {
               {t.link}
             </span>
           </DsScope>
-          <p className="text-caption text-text-muted">{t.inspectHint}</p>
+          <p className="text-label text-text-muted">{t.inspectHint}</p>
         </li>
       </ol>
 
@@ -242,7 +242,7 @@ function TierColumn({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <TierTag tier={tier} />
-        <span className="text-caption text-text-muted">{question}</span>
+        <span className="text-label text-text-muted">{question}</span>
       </div>
       <span className="sr-only">{label}</span>
       {children}
@@ -264,7 +264,7 @@ function TokenRow({
   return (
     <div className="grid gap-1">
       <code className="token-name font-medium">{token.name}</code>
-      <span className="flex items-center gap-2 font-mono text-caption text-text-muted">
+      <span className="flex items-center gap-2 font-mono text-label text-text-muted">
         <motion.span
           key={value}
           initial={{ scale: 0.6, opacity: 0.4 }}
@@ -302,7 +302,7 @@ function Segmented({
 }) {
   return (
     <fieldset className="flex items-center gap-3">
-      <legend className="float-left mr-3 text-label font-semibold">{legend}</legend>
+      <legend className="type-eyebrow float-left mr-3">{legend}</legend>
       <div className="inline-flex rounded-control border border-border-default p-0.5">
         {options.map(([v, label]) => (
           <label

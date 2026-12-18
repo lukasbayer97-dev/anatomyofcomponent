@@ -39,6 +39,10 @@ export interface Look {
   glow: number;
   /** 0 frosted, 1 clear. */
   clarity: number;
+  /** The page colour behind the cube, which frosted glass shows softened instead of letting it through. */
+  back?: Vec3;
+  /** How much of the light through the glass is frosted (0 clear, 1 fully frosted). */
+  frost?: number;
 }
 
 /* ------------------------------------------------------------------------------------------------------------------ */
@@ -72,6 +76,8 @@ uniform float uGlowSize;
 uniform vec3 uGlass;
 uniform float uMilk;
 uniform vec3 uLight;
+uniform vec3 uBack;
+uniform float uFrost;
 uniform int uPass;
 uniform sampler2D uDrawn;
 
@@ -217,7 +223,7 @@ vec3 roomInside(vec3 s, vec3 sun) {
   float toSun = boxExit(s, sun);
   vec3 fill = 0.5 * pow(uGlass, vec3(depth * 1.5)) * exp(-1.1 * depth);
   vec3 lit = 0.9 * pow(uGlass, vec3(toSun * 1.5)) * exp(-1.1 * toSun);
-  return (fill + lit) * 0.34;
+  return (fill + lit) * 0.14;
 }
 
 vec3 cubeGlow(vec3 l, vec3 color) {
@@ -273,6 +279,9 @@ vec4 glassCube(vec3 o, vec3 d, float t) {
   float k = sky(r);
   vec3 light = (1.0 - f) * seen + f * (vec3(0.95 * k) + lamps(r));
   vec3 left = (1.0 - f) * trans + f * (1.0 - min(k, 1.0));
+  // frosted: part of what would show through is the page colour, softened and a touch lighter
+  light += left * uFrost * mix(uBack, vec3(1.0), 0.12);
+  left *= 1.0 - uFrost;
   float cover = clamp(1.0 - dot(left, vec3(1.0 / 3.0)), 0.0, 1.0);
   light = light / (1.0 + 0.14 * max(light - 1.0, 0.0));
   return vec4(min(light, vec3(1.0)), cover);
@@ -468,6 +477,8 @@ export function createGlassRenderer(canvas: HTMLCanvasElement, maxPixels = 3_200
     gl!.uniform3fv(at("uGlowColors"), glowData);
     gl!.uniform3fv(at("uGlass"), look.glass);
     gl!.uniform1f(at("uMilk"), 0.5 * 10 ** (1 - Math.min(1, Math.max(0, look.clarity))));
+    gl!.uniform3fv(at("uBack"), look.back ?? [0, 0, 0]);
+    gl!.uniform1f(at("uFrost"), look.back ? (look.frost ?? 0) : 0);
   }
 
   const pos = new Float32Array(4 * MAX_CLUSTERS);

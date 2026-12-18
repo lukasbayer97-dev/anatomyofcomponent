@@ -143,7 +143,7 @@ export function StressChallenge({
               {region(
                 "label",
                 <span
-                  className={`block text-label font-semibold ${isBroken("label") ? "w-32 truncate" : "break-words hyphens-auto"}`}
+                  className={`type-eyebrow block ${isBroken("label") ? "w-32 truncate" : "break-words hyphens-auto"}`}
                 >
                   {text("label")}
                 </span>,
@@ -194,7 +194,7 @@ export function StressChallenge({
 
         <section aria-labelledby="org-found" className="grid gap-3">
           <p className="text-label text-pretty text-text-muted">{t.intro}</p>
-          <h4 id="org-found" className="font-semibold">
+          <h4 id="org-found" className="type-h4">
             {t.foundList} ({fixed.length}/{BROKEN.length})
           </h4>
           {fixed.length === 0 ? (
@@ -217,7 +217,7 @@ export function StressChallenge({
 
       <section aria-labelledby="org-address" className="grid gap-5">
         <div className="grid max-w-[60ch] gap-1">
-          <h4 id="org-address" className="font-semibold">
+          <h4 id="org-address" className="type-h4">
             {t.addressHeading}
           </h4>
           <p className="text-label text-pretty text-text-muted">

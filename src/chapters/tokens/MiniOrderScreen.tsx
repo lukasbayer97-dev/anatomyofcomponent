@@ -31,7 +31,7 @@ export function MiniOrderScreen({
         style={{ borderBottomColor: paint.appBarAccent, transition: "border-color 300ms" }}
       >
         <span className="rounded-sm size-5" style={c("logoBg")} />
-        <span className="text-label font-semibold">Orders</span>
+        <span className="type-eyebrow">Orders</span>
         <span className="ml-auto size-6 rounded-pill bg-surface-sunken" />
       </div>
       <div className="flex gap-4 border-b border-border-subtle px-4 text-label">
@@ -48,7 +48,7 @@ export function MiniOrderScreen({
         <div className="flex items-center justify-between gap-2">
           <span className="font-semibold">Order 4711</span>
           <span
-            className="rounded-pill border px-2 py-0.5 text-caption font-medium"
+            className="rounded-pill border px-2 py-0.5 text-label font-medium"
             style={{ ...c("chipBg"), color: paint.chipFg, borderColor: paint.chipBorder }}
           >
             In review
@@ -56,7 +56,7 @@ export function MiniOrderScreen({
         </div>
         <div className="flex items-end justify-between gap-4">
           <div className="grid gap-1">
-            <span className="text-caption text-text-muted">Total</span>
+            <span className="text-label text-text-muted">Total</span>
             <span className="text-heading font-semibold tabular-nums" style={c("totalFg")}>
               € 12.480,00
             </span>
@@ -77,7 +77,7 @@ export function MiniOrderScreen({
           </div>
         </div>
         <div className="grid gap-1">
-          <span className="text-caption text-text-muted">Approval 2 of 3</span>
+          <span className="text-label text-text-muted">Approval 2 of 3</span>
           <span className="block h-1.5 overflow-hidden rounded-pill bg-surface-sunken">
             <span className="block h-full w-2/3 rounded-pill" style={c("progressFill")} />
           </span>
@@ -113,7 +113,7 @@ export function MiniOrderScreen({
             View invoice
           </span>
           <span
-            className="rounded-control px-4 py-2 text-label font-semibold"
+            className="type-eyebrow rounded-control px-4 py-2"
             style={{ ...c("primaryBg"), color: "var(--ds-button-fg-default)" }}
           >
             Approve order
@@ -121,7 +121,7 @@ export function MiniOrderScreen({
         </div>
       </div>
       {showEmailNote && (
-        <div className="flex items-center gap-2 border-t border-dashed border-border-default bg-surface-sunken px-4 py-2 text-caption text-text-muted">
+        <div className="flex items-center gap-2 border-t border-dashed border-border-default bg-surface-sunken px-4 py-2 text-label text-text-muted">
           <span className="size-2.5 rounded-pill" style={c("emailLink")} />
           Approval email link (not on this screen)
         </div>

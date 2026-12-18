@@ -31,12 +31,11 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { colorScheme: "light dark" };
 
-// Sets the theme before first paint, and turns the entry animation off for chapter links and reduced
-// motion. Sets the theme before first paint: saved choice first, then the OS preference. Wrapped in try/catch
+// Sets the theme before first paint: saved choice first, then the OS preference. Wrapped in try/catch
 // because storage can be unavailable.
 const themeScript = `(function(){try{var t=localStorage.getItem(${JSON.stringify(
   THEME_STORAGE_KEY,
-)});if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}try{if((location.hash&&location.hash!=="#top")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.entry="off"}catch(e){}})()`;
+)});if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -49,9 +48,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <noscript>
-          <style>{".entry-splash{display:none}"}</style>
-        </noscript>
       </head>
       <body className="min-h-dvh text-body text-text-default">{children}</body>
     </html>

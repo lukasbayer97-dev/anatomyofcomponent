@@ -2,7 +2,6 @@ import { content } from "@/content";
 import { Chapters } from "@/chapters";
 import { StoryShell } from "@/components/shell/StoryShell";
 import { Splash } from "@/components/splash/Splash";
-import { EntrySplash } from "@/components/splash/EntrySplash";
 import { SectionBackdrop } from "@/components/shell/SectionBackdrop";
 import { OverviewSection } from "@/components/shell/OverviewSection";
 import { Traveller } from "@/components/traveller/Traveller";
@@ -31,7 +30,6 @@ export default function Home() {
             <Chapters />
           </StoryShell>
           <Traveller />
-          <EntrySplash />
           <Announcer />
         </MotionRoot>
       </GameProvider>

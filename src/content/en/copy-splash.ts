@@ -14,8 +14,6 @@ export const splashCopy = {
   ],
   byline: "An interactive Design System story by Lukas Bayer.",
   start: "Start the story",
-  /** The entry animation's skip button. */
-  skipIntro: "Skip intro",
   /** The contents, treated as a section of its own, built like a chapter opener. */
   contents: "Ten chapters, one button",
   contentsLabel: "Contents",
@@ -36,22 +34,5 @@ export const splashCopy = {
       title: "How to read it",
       text: "Ten chapters, each with its own colour. Play the small challenges, or just scroll and read: both paths reach the end.",
     },
-  ],
-  /**
-   * Phrases for the type field, one per scene. Each scene is set in one chapter's color, in story order, so
-   * the splash previews the whole palette.
-   */
-  phrases: [
-    "ANATOMY",
-    "COMPONENT",
-    "GRID",
-    "OF",
-    "TOKEN",
-    "ANATOMY OF A COMPONENT",
-    "MOLECULE",
-    "ANATOMY OF",
-    "A COMPONENT",
-    "ANATOMY OF",
-    "ANATOMY OF A COMPONENT",
   ],
 } as const;

@@ -258,7 +258,7 @@ function Item({
       >
         <Specimen button={button} />
         {!compact && (
-          <span className="grid gap-0.5 font-mono text-caption leading-tight">
+          <span className="grid gap-0.5 font-mono text-label leading-tight">
             <span className="text-wayfinding-annotation-strong">{button.spec}</span>
             <span className="text-text-muted">{content.copy.audit.foundOn(button.foundOn)}</span>
           </span>
@@ -296,18 +296,18 @@ function Zone({
     >
       <header className="flex items-start justify-between gap-2">
         <div className="grid gap-0.5">
-          <h4 id={`zone-${id}`} className="font-semibold">
+          <h4 id={`zone-${id}`} className="type-h4">
             {g.name}{" "}
-            <span className="font-normal font-mono text-caption text-text-muted tabular-nums">
+            <span className="font-normal font-mono text-label text-text-muted tabular-nums">
               {items.length}
             </span>
           </h4>
-          <p className="text-caption text-text-muted">{g.rule}</p>
+          <p className="text-label text-text-muted">{g.rule}</p>
         </div>
         {selectedLabel && !merged && (
           <button
             type="button"
-            className="ui-control !min-h-0 shrink-0 !px-2 !py-1 text-caption"
+            className="ui-control !min-h-0 shrink-0 !px-2 !py-1 text-label"
             onClick={onMoveHere}
             aria-label={t.moveLabel(selectedLabel, g.name)}
           >
@@ -327,7 +327,7 @@ function Zone({
             <span aria-hidden className={`ds-button ${variantClass(VARIANT[id])}`}>
               {g.name}
             </span>
-            <p className="font-mono text-caption text-text-muted">
+            <p className="font-mono text-label text-text-muted">
               {items.length} → 1 ·{" "}
               <span className="text-(--accent)">button-{id === "primary" ? "bg-default" : `${id}-*`}</span>
             </p>
@@ -335,7 +335,7 @@ function Zone({
         ) : items.length === 0 ? (
           <p
             key="empty"
-            className="rounded-control border border-dashed border-border-default p-3 text-center text-caption text-text-muted"
+            className="rounded-control border border-dashed border-border-default p-3 text-center text-label text-text-muted"
           >
             {t.empty}
           </p>

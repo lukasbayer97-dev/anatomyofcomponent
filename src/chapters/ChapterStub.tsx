@@ -17,11 +17,11 @@ export function ChapterStub({ chapter }: { chapter: Chapter }) {
       {spec && (
         <section aria-labelledby={`${spec.id}-spec`} className="tile tile--line grid gap-6">
           <header className="grid gap-3">
-            <p className="text-label font-semibold">{ui.stub.status}</p>
-            <h3 id={`${spec.id}-spec`} className="display-type text-title sm:text-display">
+            <p className="type-eyebrow">{ui.stub.status}</p>
+            <h3 id={`${spec.id}-spec`} className="type-h3">
               {spec.title}
             </h3>
-            <p className="max-w-[52ch] text-heading text-pretty">{spec.goal}</p>
+            <p className="type-lead max-w-[52ch]">{spec.goal}</p>
           </header>
           <details className="group">
             <summary className="ui-control cursor-pointer list-none [&::-webkit-details-marker]:hidden">
@@ -39,12 +39,12 @@ export function ChapterStub({ chapter }: { chapter: Chapter }) {
                 ] as const
               ).map(([label, text]) => (
                 <div key={label} className="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-6">
-                  <dt className="text-label font-semibold">{label}</dt>
+                  <dt className="type-eyebrow">{label}</dt>
                   <dd className="max-w-3xl text-pretty">{text}</dd>
                 </div>
               ))}
               <div className="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-6">
-                <dt className="text-label font-semibold">{ui.challenge.inPractice}</dt>
+                <dt className="type-eyebrow">{ui.challenge.inPractice}</dt>
                 <dd className="max-w-3xl">
                   <RichBlock block={spec.inPractice} />
                 </dd>
@@ -55,7 +55,7 @@ export function ChapterStub({ chapter }: { chapter: Chapter }) {
       )}
       {showFlags && (
         <aside aria-label={ui.stub.flags} className="tile grid gap-2 border-2 border-dashed border-current">
-          <p className="text-label font-semibold">{ui.stub.flags}</p>
+          <p className="type-eyebrow">{ui.stub.flags}</p>
           <ul className="grid max-w-3xl list-disc gap-1 pl-5 text-label">
             {chapter.flags!.map((f) => (
               <li key={f}>{f}</li>

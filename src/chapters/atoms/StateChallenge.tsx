@@ -101,7 +101,7 @@ export function StateChallenge({
     <div className="grid gap-10">
       <section className="grid gap-4" aria-labelledby="atoms-live">
         <div className="grid max-w-[60ch] gap-1">
-          <h4 id="atoms-live" className="font-semibold">
+          <h4 id="atoms-live" className="type-h4">
             {t.liveHeading}
           </h4>
           <p className="text-label text-pretty text-text-muted">{t.liveIntro}</p>
@@ -135,7 +135,7 @@ export function StateChallenge({
 
       <section className="grid gap-4" aria-labelledby="atoms-matrix">
         <div className="grid max-w-[60ch] gap-1">
-          <h4 id="atoms-matrix" className="font-semibold">
+          <h4 id="atoms-matrix" className="type-h4">
             {t.matrixHeading}
           </h4>
           <p className="text-label text-pretty text-text-muted">{t.matrixIntro}</p>
@@ -151,14 +151,14 @@ export function StateChallenge({
                 <span className="sr-only">{t.matrixLabel}</span>
               </span>
               {STATES.map((s) => (
-                <span key={s} role="columnheader" className="px-1 text-label font-semibold">
+                <span key={s} role="columnheader" className="type-eyebrow px-1">
                   {t.states[s]}
                 </span>
               ))}
             </div>
             {THEMES.map((theme, row) => (
               <div key={theme} role="row" className="contents">
-                <span role="rowheader" className="self-center pr-2 text-label font-semibold">
+                <span role="rowheader" className="type-eyebrow self-center pr-2">
                   {t.themes[theme]}
                 </span>
                 {STATES.map((state, col) => {
@@ -209,7 +209,7 @@ export function StateChallenge({
           <div className="grid gap-6 sm:grid-cols-2">
             {(["before", "after"] as const).map((which) => (
               <figure key={which} className="grid gap-2">
-                <figcaption className="text-label font-semibold">
+                <figcaption className="type-eyebrow">
                   {which === "before" ? t.beforeLabel : t.afterLabel}
                 </figcaption>
                 <DsScope
@@ -224,9 +224,9 @@ export function StateChallenge({
             ))}
           </div>
           <dl className="grid gap-3 sm:grid-cols-[auto_1fr] sm:gap-x-6">
-            <dt className="text-label font-semibold">{t.ruleLabel}</dt>
+            <dt className="type-eyebrow">{t.ruleLabel}</dt>
             <dd className="text-pretty">{round.rule}</dd>
-            <dt className="text-label font-semibold">{t.fixLabel}</dt>
+            <dt className="type-eyebrow">{t.fixLabel}</dt>
             <dd className="text-pretty">{round.fix}</dd>
           </dl>
           <p className="text-label text-text-muted">{t.nextRound}</p>

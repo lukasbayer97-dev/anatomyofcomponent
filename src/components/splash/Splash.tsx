@@ -8,7 +8,7 @@ import { springs } from "@/motion/springs";
 import { Icon } from "@/components/Icon";
 import { CubeAnchor } from "@/components/cube/CubeStage";
 
-const SETTLE_MS = 1400;
+const SETTLE_MS = 1800;
 
 /**
  * The title fills the screen in every layout: as wide as its longest line allows (Pliant at 115% width sets
@@ -25,7 +25,7 @@ const fit = (lines: readonly (readonly string[])[]) => {
  * The home page: one full screen on the black stage, nothing but the title, the byline and the way in. The
  * title starts on two lines and, once, re-sets itself on one (same words, different layout: what a component
  * has to survive); the glass cube beside it moves to the middle as it does. It is a palette section like every chapter ("stage"), so scrolling on grows the contents' colour
- * over it. The type-field animation plays once in front of it (EntrySplash).
+ * over it.
  */
 export function Splash() {
   const copy = content.copy.splash;
@@ -36,22 +36,9 @@ export function Splash() {
     if (reduced) return;
     // On a narrow screen the one-line layout would be too small to read: it keeps two lines.
     if (window.matchMedia("(max-width: 40rem)").matches) return;
-    // Once, a moment after the entry animation has gone: two lines become one, and the cube moves to the middle.
-    const root = document.documentElement;
-    let timer = 0;
-    const arm = () => {
-      if (root.dataset.entry === "on" || timer) return;
-      timer = window.setTimeout(() => setLayout(copy.layouts.length - 1), SETTLE_MS);
-    };
-    const mo = new MutationObserver(arm);
-    mo.observe(root, { attributes: true, attributeFilter: ["data-entry"] });
-    // The entry animation marks itself on <html> in its own effect, after this one: look a frame later.
-    const first = requestAnimationFrame(arm);
-    return () => {
-      mo.disconnect();
-      cancelAnimationFrame(first);
-      window.clearTimeout(timer);
-    };
+    // Once, a moment after the page opens: two lines become one, and the cube moves to the middle.
+    const timer = window.setTimeout(() => setLayout(copy.layouts.length - 1), SETTLE_MS);
+    return () => window.clearTimeout(timer);
   }, [reduced, copy.layouts.length]);
 
   const palette = {
@@ -69,7 +56,7 @@ export function Splash() {
     >
       <CubeAnchor id="stage" className={layout > 0 ? "hero-cube hero-cube--centre" : "hero-cube"} />
       <div className="mx-auto flex w-full max-w-[100rem] flex-col justify-end gap-10 p-(--ds-space-gutter) pb-[8svh]">
-        <h1 id="splash-title" className="display-type">
+        <h1 id="splash-title" className="type-h1">
           <span className="sr-only">{copy.title}</span>
           <span aria-hidden className="block leading-[0.95]" style={{ fontSize: fit(copy.layouts[layout]) }}>
             {copy.layouts[layout].map((line, i) => (
@@ -90,12 +77,8 @@ export function Splash() {
             ))}
           </span>
         </h1>
-        <motion.div
-          layout="position"
-          transition={springs.gentle}
-          className="flex max-w-2xl flex-wrap items-center gap-x-8 gap-y-4"
-        >
-          <p className="max-w-md flex-1 basis-64 text-pretty text-stage-muted">{copy.byline}</p>
+        <motion.div layout="position" transition={springs.gentle} className="grid justify-items-start gap-8">
+          <p className="type-lead max-w-[40ch] text-stage-muted">{copy.byline}</p>
           <a href="#contents" className="pill-primary pill-primary--stage">
             {copy.start}
             <Icon name="arrowDown" />

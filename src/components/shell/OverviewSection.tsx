@@ -18,16 +18,14 @@ export function OverviewSection() {
       style={chapterStyle("overview")}
       className="chapter-section"
     >
-      <div className="mx-auto flex min-h-svh max-w-[100rem] flex-col gap-(--ds-space-gutter) px-(--ds-space-gutter) pt-(--ds-space-gutter) pb-20 sm:pb-28 lg:h-svh lg:pb-(--ds-space-gutter)">
+      <div className="mx-auto flex min-h-svh max-w-[100rem] flex-col gap-(--ds-space-gutter) px-(--ds-space-gutter) pt-(--ds-space-gutter) pb-20 sm:pb-28 lg:pb-(--ds-space-gutter) xl:h-svh">
         <header className="group relative isolate grid grid-cols-[minmax(0,1fr)] gap-(--ds-space-gutter) pt-[10svh] lg:grid-cols-3 lg:items-end lg:pt-[2svh]">
           <div className="grid gap-5 lg:col-span-2">
-            <p className="text-heading font-semibold">{copy.contentsLabel}</p>
-            <h2 id="contents-title" className="display-type max-w-[14ch] text-display text-balance">
+            <p className="type-eyebrow">{copy.contentsLabel}</p>
+            <h2 id="contents-title" className="type-h2 max-w-[14ch]">
               {copy.contents}
             </h2>
-            <p className="max-w-[40ch] text-heading text-pretty sm:text-title sm:leading-snug lg:text-heading">
-              {copy.contentsPromise}
-            </p>
+            <p className="type-lead max-w-[40ch]">{copy.contentsPromise}</p>
           </div>
           <section
             aria-label={copy.scopeLabel}
@@ -35,8 +33,8 @@ export function OverviewSection() {
           >
             {copy.scope.map((item) => (
               <div key={item.title} className="grid gap-1">
-                <h3 className="text-label font-semibold">{item.title}</h3>
-                <p className="text-pretty lg:text-label">{item.text}</p>
+                <h3 className="type-eyebrow">{item.title}</h3>
+                <p className="text-pretty">{item.text}</p>
               </div>
             ))}
           </section>
@@ -45,10 +43,10 @@ export function OverviewSection() {
         <nav aria-labelledby="contents-title" className="flex flex-1 flex-col">
           <ol className="grid flex-1 auto-rows-fr grid-cols-2 gap-(--ds-space-gutter) md:grid-cols-3 lg:grid-cols-5">
             {chapters.map((c) => (
-              <li key={c.id} style={chapterStyle(c.id)} className="grid lg:min-h-0">
-                <a href={`#${c.id}`} className="nav-tile group lg:min-h-0 lg:gap-2 lg:p-4">
+              <li key={c.id} style={chapterStyle(c.id)} className="grid xl:min-h-0">
+                <a href={`#${c.id}`} className="nav-tile group lg:gap-2 lg:p-4 xl:min-h-0">
                   <ChapterShape id={c.id} className="absolute -top-[24%] -right-[10%] w-[46%]" />
-                  <span className="display-type relative text-title tabular-nums">{pad2(c.number)}</span>
+                  <span className="type-h3 relative tabular-nums">{pad2(c.number)}</span>
                   <span className="relative max-w-[64%] font-semibold text-pretty">
                     <span className="sr-only">{ui.nav.chapter(c.number)}: </span>
                     {c.title}
