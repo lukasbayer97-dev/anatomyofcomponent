@@ -24,7 +24,8 @@ const PARTS: { id: ChapterId; area: string }[] = [
 
 /**
  * The one big celebration. The final product page waits as a blueprint: every chapter's part drawn as a
- * dashed outline, named by that chapter's spec card. When the travelling button lands in the last open slot
+ * dashed outline, named by that chapter's spec card and the decision
+ * the visitor made there (or the system default). When the travelling button lands in the last open slot
  * (or, without the traveller, when the page is in view), the parts fill with their chapter colours one after
  * another and the page is shipped. Each part says in words whose call it was, so colour never carries the
  * meaning alone. Reduced motion: the page simply appears assembled.
@@ -37,11 +38,21 @@ export function OutroLanding() {
   const announce = useGame((s) => s.announce);
   const health = useHealth();
   const [landed, setLanded] = useState(false);
-  const pageRef = useRef<HTMLDivElement>(null);
+  const pageRef = useRef<HTMLUListElement>(null);
 
+  const recordOf = (id: ChapterId) => (hydrated ? records[chapterById[id].challenge!.id] : undefined);
   const statusOf = (id: ChapterId) => {
-    const record = hydrated ? records[chapterById[id].challenge!.id] : undefined;
+    const record = recordOf(id);
     return record?.status === "completed" ? "completed" : record?.status === "solution" ? "solution" : "none";
+  };
+  /** The decision in words: what the visitor chose (or the solution showed), else the system default. */
+  const choiceOf = (id: ChapterId) => {
+    const challenge = chapterById[id].challenge!;
+    const record = recordOf(id);
+    const format = t.choice[challenge.id];
+    const own =
+      record && record.status !== "skipped" && record.stats && format ? format(record.stats) : undefined;
+    return own ?? challenge.card.summary;
   };
   const own = PARTS.filter((p) => statusOf(p.id) === "completed").length;
 
@@ -90,19 +101,13 @@ export function OutroLanding() {
         </div>
       </header>
 
-      <div
-        ref={pageRef}
-        role="img"
-        aria-label={t.pageLabel}
-        data-landed={landed || undefined}
-        className="landing-page"
-      >
+      <ul ref={pageRef} aria-label={t.pageLabel} data-landed={landed || undefined} className="landing-page">
         {/* The colour starts in the slot the button lands in, then runs through the rest of the page. */}
         {PARTS.map((p, i) => {
           const chapter = chapterById[p.id];
           const status = statusOf(p.id);
           return (
-            <div
+            <li
               key={p.id}
               style={{
                 ...chapterStyle(p.id),
@@ -116,15 +121,18 @@ export function OutroLanding() {
                 <span className="font-semibold">
                   {p.area === "action" ? t.slot : chapter.challenge!.card.title}
                 </span>
-                <span className="text-label">{t.status[status]}</span>
+                <span className={`text-label ${status === "completed" ? "font-semibold" : ""}`}>
+                  {t.status[status]}
+                </span>
+                <span className="landing-part__choice text-label">{choiceOf(p.id)}</span>
               </span>
               {p.area === "action" && (
                 <TravellerAnchor id="outro" className="traveller-anchor--slot justify-self-center" />
               )}
-            </div>
+            </li>
           );
         })}
-      </div>
+      </ul>
 
       <div className="grid gap-(--ds-space-gutter) lg:grid-cols-3 lg:items-center">
         <p aria-hidden className="display-type text-title text-balance sm:text-display lg:col-span-2">

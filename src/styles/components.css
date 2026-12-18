@@ -438,6 +438,10 @@ html[data-traveller="on"] .traveller-anchor__still {
     color var(--ds-motion-duration-emphasis) var(--ds-motion-easing-standard);
   transition-delay: calc(var(--i) * 110ms);
 }
+.landing-part__choice {
+  max-width: 44ch;
+  text-wrap: pretty;
+}
 .landing-part--action {
   align-content: start;
 }

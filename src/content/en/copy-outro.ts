@@ -1,5 +1,7 @@
 import type { Block } from "../types";
 
+type Stats = Record<string, number>;
+
 /** The outro's landing: the final product page every chapter contributed a part to. */
 export const outroCopy = {
   label: "The final page",
@@ -15,6 +17,30 @@ export const outroCopy = {
     solution: "Seen in the solution",
     none: "System default",
   },
+  /**
+   * The decision each part carries, in words, from the stats its challenge saved (played or solution).
+   * Parts without a record, or whose chapter is not playable yet, show their spec card's default instead.
+   */
+  choice: {
+    "merge-the-mess": (s: Stats) =>
+      s.variantsAfter === undefined
+        ? undefined
+        : `${s.variantsBefore ?? 14} found, ${s.variantsAfter} kept: ${
+            s.variantsAfter === 4
+              ? "primary, secondary, tertiary, destructive"
+              : "primary, secondary, destructive"
+          }.`,
+    "on-the-grid": (s: Stats) =>
+      s.ratio === undefined
+        ? undefined
+        : `4 pt spacing scale, secondary text at ${s.ratio.toFixed(2)}:1${
+            s.failedPicks ? `, after ${s.failedPicks} failing ${s.failedPicks === 1 ? "pick" : "picks"}` : ""
+          }.`,
+    "survive-the-rebrand": (s: Stats) =>
+      s.hardValues === undefined
+        ? undefined
+        : `${s.hardValues} hard-coded values in ${s.hardFiles} files, replaced by ${s.tokenEdits} alias edit.`,
+  } as Partial<Record<string, (stats: Stats) => string | undefined>>,
   summary: (own: number, total: number) => `${own} of ${total} parts are your own calls.`,
   announce: (own: number, total: number, health: number) =>
     `The button landed. Your system is assembled: ${own} of ${total} parts are your own calls, and System Health is ${health}%.`,
