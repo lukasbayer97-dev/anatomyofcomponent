@@ -23,7 +23,7 @@ const fit = (lines: readonly (readonly string[])[]) => {
 
 /**
  * The home page: one full screen on the black stage, nothing but the title, the byline and the way in. The
- * title re-sets itself through three line breaks (same words, different layout: what a component has to
+ * title re-sets itself between two lines and one (same words, different layout: what a component has to
  * survive). It is a palette section like every chapter ("stage"), so scrolling on grows the contents' colour
  * over it. The type-field animation plays once in front of it (EntrySplash).
  */

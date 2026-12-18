@@ -29,7 +29,7 @@ const slot = (
   corner,
 });
 
-/** The finished system: eight cubes as one 4×4×4 block, turning as one. Used on the home page and the outro. */
+/** The finished system: eight cubes as one 4×4×4 block, turning as one. Used in the outro. */
 const block = (spin: number): Slot[] => {
   // reach of one cluster vs. the block: cells 0.96 apart, so neighbouring clusters sit 1.92 apart
   const r = 0.46;
@@ -61,7 +61,6 @@ const block = (spin: number): Slot[] => {
  */
 export function formation(place: CubePlace, t: number, spin: number): Slot[] {
   switch (place) {
-    case "stage":
     case "outro":
       return block(spin);
     case "audit":

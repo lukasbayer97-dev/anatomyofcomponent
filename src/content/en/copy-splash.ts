@@ -6,15 +6,13 @@ export const splashCopy = {
    * component survives every screen it lands on.
    */
   layouts: [
-    [["Anatomy"], ["of"], ["a"], ["Component"]],
     [
       ["Anatomy", "of"],
       ["a", "Component"],
     ],
     [["Anatomy", "of", "a", "Component"]],
   ],
-  byline:
-    "An interactive story by Lukas Bayer. One button grows from a single atom into a full product page.",
+  byline: "An interactive Design System story by Lukas Bayer.",
   start: "Start the story",
   /** The entry animation's skip button. */
   skipIntro: "Skip intro",
