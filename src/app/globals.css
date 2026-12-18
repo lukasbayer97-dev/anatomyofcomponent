@@ -16,6 +16,11 @@
     color-scheme: light;
     /* Leave room for the sticky progress bar when jumping to a chapter. */
     scroll-padding-top: calc(var(--ds-space-24) + var(--ds-space-4));
+    /* Decorative shapes and full-bleed bands may reach past the edge; the page never scrolls sideways. */
+    overflow-x: clip;
+  }
+  body {
+    overflow-x: clip;
   }
   html[data-theme="dark"] {
     color-scheme: dark;

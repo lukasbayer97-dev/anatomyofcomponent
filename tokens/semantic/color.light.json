@@ -273,7 +273,7 @@
       },
       "audit": {
         "base": {
-          "$value": "{color.tile.red}"
+          "$value": "{color.tile.blue}"
         },
         "fg": {
           "$value": "{color.ink}"
@@ -282,10 +282,10 @@
           "$value": "{color.ink}"
         },
         "tint": {
-          "$value": "{color.red.200}"
+          "$value": "{color.blue.200}"
         },
         "line": {
-          "$value": "{color.red.900}"
+          "$value": "{color.blue.900}"
         },
         "line-strong": {
           "$value": "{color.ink}"
@@ -300,7 +300,7 @@
           "$value": "{color.ink}"
         },
         "swatch": {
-          "$value": "{color.tile.red}"
+          "$value": "{color.tile.blue}"
         },
         "on-swatch": {
           "$value": "{color.ink}"
@@ -483,7 +483,7 @@
       },
       "templates": {
         "base": {
-          "$value": "{color.tile.blue}"
+          "$value": "{color.tile.red}"
         },
         "fg": {
           "$value": "{color.ink}"
@@ -492,10 +492,10 @@
           "$value": "{color.ink}"
         },
         "tint": {
-          "$value": "{color.blue.200}"
+          "$value": "{color.red.200}"
         },
         "line": {
-          "$value": "{color.blue.900}"
+          "$value": "{color.red.900}"
         },
         "line-strong": {
           "$value": "{color.ink}"
@@ -510,7 +510,7 @@
           "$value": "{color.ink}"
         },
         "swatch": {
-          "$value": "{color.tile.blue}"
+          "$value": "{color.tile.red}"
         },
         "on-swatch": {
           "$value": "{color.ink}"

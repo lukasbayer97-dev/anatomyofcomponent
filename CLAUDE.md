@@ -27,9 +27,13 @@ Rules:
   stage for the splash (`color-stage-*`), and one abstract cut-out shape per chapter (`ChapterShape`: square diamonds; one is a component, groups are patterns, framed groups are pages; tones by opacity), drawn by us,
   never traced from theirs. Shapes are decorative (aria-hidden) and only "boil" on hover, never under reduced motion.
 - The specimen button (`.ds-button`) follows each chapter (Lukas, Dec 2026): an ink pill with the chapter colour as
-  its label, set unlayered in components.css. Only specimens whose brand is the lesson (`DsScope data-own-brand`,
+  its label, set unlayered in components.css. Challenges sit on a full-width white band (`.challenge-band`, in
+  ChallengeFrame); on it the button is filled with the chapter colour with an ink label. Only specimens whose brand is the lesson (`DsScope data-own-brand`,
   the token chapter) keep their own tokens.
 - Read .claude/skills/frontend-design before restyling: no all-caps mono labels, middle-dot meta strings or identical rounded cards.
+- The page opens with a one-shot entry animation (EntrySplash: the wave-type field, wipes up, skippable, off under
+  reduced motion and on chapter links); the home page behind it is a plain full-screen title on the black stage,
+  a palette section ("stage") like the chapters. The page never scrolls sideways (overflow-x: clip on html/body).
 - Every chapter (and the contents) fills at least the viewport; its opener is a full-screen poster (outlined number,
   shape, title, ink "why" tile). The nav is the wordmark, one outlined pill of chapter numbers, and plain pills.
   All eight challenges are built (chapters 1–8); a chapter without one falls back to ChapterStub: one outlined tile with the plan folded in <details>; open questions render in dev only.

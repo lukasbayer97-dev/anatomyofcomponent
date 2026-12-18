@@ -16,6 +16,8 @@ export const splashCopy = {
   byline:
     "An interactive story by Lukas Bayer. One button grows from a single atom into a full product page.",
   start: "Start the story",
+  /** The entry animation's skip button. */
+  skipIntro: "Skip intro",
   /** The contents, treated as a section of its own, built like a chapter opener. */
   contents: "Ten chapters, one button",
   contentsLabel: "Contents",

@@ -1,136 +1,92 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useState, type CSSProperties } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { content, type ChapterId } from "@/content";
-import { valueOf, type TokenName } from "@/tokens";
+import { content } from "@/content";
+import { cssVar } from "@/tokens";
 import { springs } from "@/motion/springs";
 import { Icon } from "@/components/Icon";
-import { WaveType, type WaveTypePalette, type WaveTypeScene } from "@/components/ui/wave-type";
 
-const SCENES: WaveTypeScene[] = [
-  "wave",
-  "swell",
-  "lattice",
-  "confetti",
-  "hourglass",
-  "split",
-  "grid",
-  "ripple",
-  "vase",
-  "sway",
-  "flow",
-];
-
-// The splash is a poster, so it always uses the light values: the canvas can't read CSS variables.
-const MODE = "light-cobalt";
-const chapterColor = (id: ChapterId, part: "swatch" | "on-swatch") =>
-  valueOf(`color-chapter-${id}-${part}` as TokenName, MODE);
-const field = (id: ChapterId): WaveTypePalette => ({
-  background: chapterColor(id, "swatch"),
-  ink: chapterColor(id, "on-swatch"),
-});
-
-const ids = content.chapters.map((c) => c.id);
-// One scene per chapter tile colour, in story order. The confetti scene sets every tile colour on the ground.
-const PALETTES: WaveTypePalette[] = [
-  field("intro"),
-  field("audit"),
-  field("foundations"),
-  {
-    background: valueOf("color-surface-canvas" as TokenName, MODE),
-    ink: ids.filter((id) => id !== "outro").map((id) => chapterColor(id, "swatch")),
-  },
-  field("tokens"),
-  field("atoms"),
-  field("molecules"),
-  field("organisms"),
-  field("templates"),
-  field("living"),
-  field("outro"),
-];
-
-const FONT = "sans-serif";
 const CYCLE_MS = 2800;
 
 /**
- * The cover: a black stage, like a poster wall. A live type field runs through every chapter's colour, and
- * the title re-sets itself through three line breaks (same words, different layout: what a component has to
- * survive). The contents follow as their own section (OverviewSection).
+ * The title fills the screen in every layout: as wide as its longest line allows (Pliant at 115% width sets
+ * about 0.75 em per character) and as tall as its number of lines allows, whichever is smaller.
+ */
+const fit = (lines: readonly (readonly string[])[]) => {
+  const longest = Math.max(...lines.map((l) => l.join(" ").length));
+  const byWidth = (90 / (longest * 0.75)).toFixed(2);
+  const byHeight = (62 / (lines.length * 0.95)).toFixed(2);
+  return `min(${byWidth}vw, ${byHeight}svh, 16rem)`;
+};
+
+/**
+ * The home page: one full screen on the black stage, nothing but the title, the byline and the way in. The
+ * title re-sets itself through three line breaks (same words, different layout: what a component has to
+ * survive). It is a palette section like every chapter ("stage"), so scrolling on grows the contents' colour
+ * over it. The type-field animation plays once in front of it (EntrySplash).
  */
 export function Splash() {
   const copy = content.copy.splash;
   const reduced = useReducedMotion();
   const [layout, setLayout] = useState(0);
-  const [font, setFont] = useState(FONT);
-
-  useEffect(() => {
-    // Canvas text needs a real family name, not a CSS variable.
-    const family = getComputedStyle(document.documentElement).getPropertyValue("--font-pliant").trim();
-    if (family) queueMicrotask(() => setFont(`${family}, sans-serif`));
-  }, []);
 
   useEffect(() => {
     if (reduced) return;
-    const t = window.setInterval(() => setLayout((l) => (l + 1) % copy.layouts.length), CYCLE_MS);
+    // On a narrow screen the one-line layout would be too small to read; it cycles through the others.
+    const count = window.matchMedia("(max-width: 40rem)").matches
+      ? copy.layouts.length - 1
+      : copy.layouts.length;
+    const t = window.setInterval(() => setLayout((l) => (l + 1) % count), CYCLE_MS);
     return () => window.clearInterval(t);
   }, [reduced, copy.layouts.length]);
 
-  return (
-    <section id="top" aria-labelledby="splash-title" className="bg-stage-bg text-stage-text">
-      <div className="mx-auto grid max-w-[100rem] gap-(--ds-space-gutter) p-(--ds-space-gutter)">
-        <div className="relative isolate h-[calc(100svh-2*var(--ds-space-gutter))] min-h-[32rem]">
-          <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden rounded-(--ds-radius-tile)">
-            <WaveType
-              className="h-full w-full"
-              phrases={[...copy.phrases]}
-              scenes={SCENES}
-              palettes={PALETTES}
-              font={font}
-              weight={700}
-            />
-          </div>
+  const palette = {
+    "--base": cssVar("color-stage-bg"),
+    "--fg": cssVar("color-stage-text"),
+  } as CSSProperties;
 
-          {/* A ground-coloured plate cut into the tile's corner, so the title sits on the page, not on the art. */}
-          <motion.div
-            layout
-            transition={springs.gentle}
-            className="absolute bottom-0 left-0 grid max-w-[calc(100%-var(--ds-radius-tile))] gap-6 rounded-tr-(--ds-radius-tile) bg-stage-bg pt-(--ds-space-tile) pr-(--ds-space-tile)"
-          >
-            <h1 id="splash-title" className="display-type">
-              <span className="sr-only">{copy.title}</span>
-              <span aria-hidden className="block text-[clamp(1.75rem,6vw,5.5rem)]">
-                {copy.layouts[layout].map((line, i) => (
-                  <span key={i} className="block whitespace-nowrap">
-                    {line.map((word, j) => (
-                      <Fragment key={word}>
-                        {j > 0 && " "}
-                        <motion.span
-                          layoutId={`splash-${word}`}
-                          transition={springs.gentle}
-                          className="inline-block"
-                        >
-                          {word}
-                        </motion.span>
-                      </Fragment>
-                    ))}
-                  </span>
+  return (
+    <section
+      id="top"
+      aria-labelledby="splash-title"
+      data-palette="stage"
+      style={palette}
+      className="chapter-section grid text-stage-text"
+    >
+      <div className="mx-auto flex w-full max-w-[100rem] flex-col justify-end gap-10 p-(--ds-space-gutter) pb-[8svh]">
+        <h1 id="splash-title" className="display-type">
+          <span className="sr-only">{copy.title}</span>
+          <span aria-hidden className="block leading-[0.95]" style={{ fontSize: fit(copy.layouts[layout]) }}>
+            {copy.layouts[layout].map((line, i) => (
+              <span key={i} className="block whitespace-nowrap">
+                {line.map((word, j) => (
+                  <Fragment key={word}>
+                    {j > 0 && " "}
+                    <motion.span
+                      layoutId={`splash-${word}`}
+                      transition={springs.gentle}
+                      className="inline-block"
+                    >
+                      {word}
+                    </motion.span>
+                  </Fragment>
                 ))}
               </span>
-            </h1>
-            <motion.div
-              layout="position"
-              transition={springs.gentle}
-              className="flex max-w-xl flex-wrap items-center gap-x-6 gap-y-4"
-            >
-              <p className="max-w-md flex-1 basis-64 text-pretty text-stage-muted">{copy.byline}</p>
-              <a href="#intro" className="pill-primary pill-primary--stage">
-                {copy.start}
-                <Icon name="arrowDown" />
-              </a>
-            </motion.div>
-          </motion.div>
-        </div>
+            ))}
+          </span>
+        </h1>
+        <motion.div
+          layout="position"
+          transition={springs.gentle}
+          className="flex max-w-2xl flex-wrap items-center gap-x-8 gap-y-4"
+        >
+          <p className="max-w-md flex-1 basis-64 text-pretty text-stage-muted">{copy.byline}</p>
+          <a href="#intro" className="pill-primary pill-primary--stage">
+            {copy.start}
+            <Icon name="arrowDown" />
+          </a>
+        </motion.div>
       </div>
     </section>
   );

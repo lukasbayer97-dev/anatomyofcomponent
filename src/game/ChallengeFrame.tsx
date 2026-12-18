@@ -114,123 +114,125 @@ export function ChallengeFrame({
           : null;
 
   return (
-    <section aria-labelledby={`${spec.id}-title`} className="tile tile--line relative grid gap-6">
-      <Pulse trigger={pulse} />
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div className="grid max-w-2xl gap-2">
-          <p className="flex items-center gap-2 text-label font-semibold">
-            {ui.challenge.eyebrow}
-            {statusLabel && (
-              <span className="font-normal inline-flex items-center gap-1 rounded-pill border-2 border-current px-2.5 py-0.5">
-                {record?.status !== "skipped" && <Icon name="check" size={14} />}
-                {statusLabel}
-              </span>
-            )}
-          </p>
-          <h3 id={`${spec.id}-title`} className="display-type text-title">
-            {spec.title}
-          </h3>
-          <p className="text-pretty text-text-muted">{spec.goal}</p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {!isOpen && (
-            <button type="button" className="ui-control" onClick={() => setExpanded(true)}>
-              {ui.challenge.playAnyway}
-            </button>
-          )}
-          {!finished && !solutionRevealed && (
-            <button
-              type="button"
-              className="ui-control"
-              onClick={() => {
-                setExpanded(true);
-                setSolutionRevealed(true);
-              }}
-            >
-              {ui.challenge.showSolution}
-            </button>
-          )}
-          {isOpen && !finished && !solutionRevealed && (
-            <button type="button" className="ui-control ui-control--quiet" onClick={onSkip}>
-              {ui.challenge.skip}
-            </button>
-          )}
-          {finished && (
-            <button type="button" className="ui-control ui-control--quiet" onClick={replay}>
-              <Icon name="reset" size={16} />
-              {ui.challenge.replay}
-            </button>
-          )}
-        </div>
-      </header>
-
-      {record?.status === "skipped" && !isOpen && (
-        <p className="text-label text-text-muted">{ui.challenge.skippedNote}</p>
-      )}
-
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            key="play"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={springs.settle}
-            className="overflow-hidden"
-          >
-            <Component
-              key={attempt}
-              id={spec.id}
-              attempt={attempt}
-              onComplete={onComplete}
-              onSkip={onSkip}
-              onFeedback={onFeedback}
-              solutionRevealed={solutionRevealed}
-              onSolutionShown={onSolutionShown}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence mode="wait" initial={false}>
-        {live && !result && (
-          <motion.p
-            key={live.message}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={fade}
-            className={`flex items-start gap-2 rounded-card border p-3 text-label ${toneClass(live.tone)}`}
-          >
-            <ToneIcon tone={live.tone} />
-            <span>{live.message}</span>
-          </motion.p>
-        )}
-      </AnimatePresence>
-
-      {(result || (finished && isOpen)) && (
-        <div
-          ref={resultRef}
-          tabIndex={-1}
-          className="grid gap-4 rounded-(--ds-radius-tile) bg-(--field) p-(--ds-space-tile) text-(--on-field) outline-none"
-        >
-          {result && (
-            <p className="flex items-start gap-2 font-medium">
-              <ToneIcon tone={result.feedback.tone} />
-              <span>{result.feedback.message}</span>
+    <section aria-labelledby={`${spec.id}-title`} className="challenge-band">
+      <div className="challenge-band__inner relative grid gap-6">
+        <Pulse trigger={pulse} />
+        <header className="flex flex-wrap items-start justify-between gap-4">
+          <div className="grid max-w-2xl gap-2">
+            <p className="flex items-center gap-2 text-label font-semibold">
+              {ui.challenge.eyebrow}
+              {statusLabel && (
+                <span className="font-normal inline-flex items-center gap-1 rounded-pill border-2 border-current px-2.5 py-0.5">
+                  {record?.status !== "skipped" && <Icon name="check" size={14} />}
+                  {statusLabel}
+                </span>
+              )}
             </p>
-          )}
-          <p className="text-pretty">{spec.explanation}</p>
-          <div className="grid gap-1">
-            <p className="text-label font-semibold">{ui.challenge.inPractice}</p>
-            <RichBlock block={spec.inPractice} />
+            <h3 id={`${spec.id}-title`} className="display-type text-title">
+              {spec.title}
+            </h3>
+            <p className="text-pretty text-text-muted">{spec.goal}</p>
           </div>
-          <p className="flex items-center gap-2 text-label">
-            <Icon name="cards" size={16} />
-            {ui.challenge.cardEarned(spec.card.title)}
-          </p>
-        </div>
-      )}
+          <div className="flex flex-wrap gap-2">
+            {!isOpen && (
+              <button type="button" className="ui-control" onClick={() => setExpanded(true)}>
+                {ui.challenge.playAnyway}
+              </button>
+            )}
+            {!finished && !solutionRevealed && (
+              <button
+                type="button"
+                className="ui-control"
+                onClick={() => {
+                  setExpanded(true);
+                  setSolutionRevealed(true);
+                }}
+              >
+                {ui.challenge.showSolution}
+              </button>
+            )}
+            {isOpen && !finished && !solutionRevealed && (
+              <button type="button" className="ui-control ui-control--quiet" onClick={onSkip}>
+                {ui.challenge.skip}
+              </button>
+            )}
+            {finished && (
+              <button type="button" className="ui-control ui-control--quiet" onClick={replay}>
+                <Icon name="reset" size={16} />
+                {ui.challenge.replay}
+              </button>
+            )}
+          </div>
+        </header>
+
+        {record?.status === "skipped" && !isOpen && (
+          <p className="text-label text-text-muted">{ui.challenge.skippedNote}</p>
+        )}
+
+        <AnimatePresence initial={false}>
+          {isOpen && (
+            <motion.div
+              key="play"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={springs.settle}
+              className="overflow-hidden"
+            >
+              <Component
+                key={attempt}
+                id={spec.id}
+                attempt={attempt}
+                onComplete={onComplete}
+                onSkip={onSkip}
+                onFeedback={onFeedback}
+                solutionRevealed={solutionRevealed}
+                onSolutionShown={onSolutionShown}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <AnimatePresence mode="wait" initial={false}>
+          {live && !result && (
+            <motion.p
+              key={live.message}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={fade}
+              className={`flex items-start gap-2 rounded-card border p-3 text-label ${toneClass(live.tone)}`}
+            >
+              <ToneIcon tone={live.tone} />
+              <span>{live.message}</span>
+            </motion.p>
+          )}
+        </AnimatePresence>
+
+        {(result || (finished && isOpen)) && (
+          <div
+            ref={resultRef}
+            tabIndex={-1}
+            className="grid gap-4 rounded-(--ds-radius-tile) bg-(--field) p-(--ds-space-tile) text-(--on-field) outline-none"
+          >
+            {result && (
+              <p className="flex items-start gap-2 font-medium">
+                <ToneIcon tone={result.feedback.tone} />
+                <span>{result.feedback.message}</span>
+              </p>
+            )}
+            <p className="text-pretty">{spec.explanation}</p>
+            <div className="grid gap-1">
+              <p className="text-label font-semibold">{ui.challenge.inPractice}</p>
+              <RichBlock block={spec.inPractice} />
+            </div>
+            <p className="flex items-center gap-2 text-label">
+              <Icon name="cards" size={16} />
+              {ui.challenge.cardEarned(spec.card.title)}
+            </p>
+          </div>
+        )}
+      </div>
     </section>
   );
 }

@@ -312,6 +312,91 @@
   [data-backdrop="on"] .chapter-section {
     background: transparent;
   }
+  /*
+   * The entry animation (EntrySplash): a full-screen type field in front of the home page. It wipes up and
+   * away on its own after a short run; a click, key or scroll starts the wipe at once. The page doesn't
+   * scroll underneath while it plays.
+   */
+  .entry-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    cursor: pointer;
+    background: var(--ds-color-stage-bg);
+    animation: entry-out var(--ds-motion-duration-emphasis) var(--ds-motion-easing-standard) 4.6s forwards;
+  }
+  .entry-splash--skip {
+    animation-name: entry-out-now;
+    animation-delay: 0s;
+  }
+  .entry-splash__skip {
+    --field: var(--ds-color-stage-text);
+    --on-field: var(--ds-color-stage-bg);
+    position: absolute;
+    right: var(--ds-space-gutter);
+    bottom: var(--ds-space-gutter);
+    border-color: var(--ds-color-stage-text);
+    background: var(--ds-color-stage-bg);
+    color: var(--ds-color-stage-text);
+  }
+  html[data-entry="off"] .entry-splash {
+    display: none;
+  }
+  html[data-entry="on"] {
+    overflow: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .entry-splash {
+      display: none;
+    }
+  }
+  /*
+   * A challenge is a clean white band across the full width of its chapter: the chapter colour stays for the
+   * story, the work happens on white. It remaps the section palette to ink on white and keeps the chapter's
+   * identity colour (--swatch) for the components and the result panel. Dark mode: ink band, white text.
+   */
+  .challenge-band {
+    --base: var(--ds-color-white);
+    --fg: var(--ds-color-ink);
+    --muted: var(--ds-color-neutral-700);
+    --accent: var(--ds-color-ink);
+    --accent-subtle: var(--ds-color-neutral-100);
+    --field: var(--swatch);
+    --on-field: var(--on-swatch);
+    --ds-color-surface-canvas: var(--base);
+    --ds-color-surface-default: var(--base);
+    --ds-color-surface-sunken: var(--accent-subtle);
+    --ds-color-surface-inverse: var(--fg);
+    --ds-color-text-default: var(--fg);
+    --ds-color-text-muted: var(--muted);
+    --ds-color-text-inverse: var(--base);
+    --ds-color-border-subtle: var(--ds-color-neutral-300);
+    --ds-color-border-default: var(--ds-color-neutral-500);
+    --ds-color-border-strong: var(--fg);
+    --ds-color-focus-ring: var(--fg);
+    --ds-color-wayfinding-annotation-strong: var(--fg);
+    --ds-color-wayfinding-annotation-line: var(--fg);
+    --ds-color-wayfinding-annotation-subtle: var(--base);
+    position: relative;
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    background: var(--base);
+    color: var(--fg);
+  }
+  [data-theme="dark"] .challenge-band {
+    --base: var(--ds-color-neutral-950);
+    --fg: var(--ds-color-white);
+    --muted: var(--ds-color-neutral-300);
+    --accent: var(--ds-color-white);
+    --accent-subtle: var(--ds-color-neutral-900);
+    --ds-color-border-subtle: var(--ds-color-neutral-700);
+    --ds-color-border-default: var(--ds-color-neutral-500);
+  }
+  .challenge-band__inner {
+    max-width: 100rem;
+    margin-inline: auto;
+    padding: calc(2 * var(--ds-space-gutter)) var(--ds-space-gutter);
+  }
   .section-backdrop {
     position: fixed;
     inset: 0;
@@ -359,6 +444,45 @@
   --ds-button-secondary-fg: var(--ds-color-ink);
   --ds-button-tertiary-fg: var(--ds-color-ink);
   --ds-button-tertiary-bg-hover: transparent;
+}
+
+/*
+ * On a challenge's white band the component takes the chapter's colour: a pill in the chapter swatch with
+ * an ink label (the swatch/on-swatch pair is AA-checked), a lighter tint of the swatch on hover.
+ */
+.challenge-band,
+.challenge-band .ds-scope:not([data-own-brand]),
+.challenge-band .ds-scope[data-theme]:not([data-own-brand]) {
+  --ds-button-bg-default: var(--swatch);
+  --ds-button-bg-hover: color-mix(in srgb, var(--swatch) 75%, var(--ds-color-white));
+  --ds-button-bg-active: var(--swatch);
+  --ds-button-fg-default: var(--on-swatch);
+  --ds-button-radius: var(--ds-radius-pill);
+  --ds-button-elevation: none;
+  --ds-button-focus-ring-color: var(--ds-color-ink);
+  --ds-button-secondary-bg-default: transparent;
+  --ds-button-secondary-bg-hover: var(--ds-color-neutral-100);
+  --ds-button-secondary-border: var(--ds-color-ink);
+  --ds-button-secondary-fg: var(--ds-color-ink);
+  --ds-button-tertiary-fg: var(--ds-color-ink);
+  --ds-button-tertiary-bg-hover: var(--ds-color-neutral-100);
+}
+[data-theme="dark"] .challenge-band,
+.challenge-band .ds-scope[data-theme="dark"]:not([data-own-brand]) {
+  --ds-button-focus-ring-color: var(--ds-color-white);
+  --ds-button-secondary-bg-hover: var(--ds-color-neutral-900);
+  --ds-button-secondary-border: var(--ds-color-white);
+  --ds-button-secondary-fg: var(--ds-color-white);
+  --ds-button-tertiary-fg: var(--ds-color-white);
+  --ds-button-tertiary-bg-hover: var(--ds-color-neutral-900);
+}
+.challenge-band .ds-scope[data-theme="light"]:not([data-own-brand]) {
+  --ds-button-focus-ring-color: var(--ds-color-ink);
+  --ds-button-secondary-bg-hover: var(--ds-color-neutral-100);
+  --ds-button-secondary-border: var(--ds-color-ink);
+  --ds-button-secondary-fg: var(--ds-color-ink);
+  --ds-button-tertiary-fg: var(--ds-color-ink);
+  --ds-button-tertiary-bg-hover: var(--ds-color-neutral-100);
 }
 
 /*
@@ -481,4 +605,17 @@ html[data-traveller="on"] .traveller-anchor__still {
     "filters list"
     "filters pagination";
   grid-template-rows: auto auto minmax(var(--ds-space-32), 1fr) auto;
+}
+
+@keyframes entry-out {
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
+@keyframes entry-out-now {
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
 }

@@ -282,34 +282,34 @@
       },
       "audit": {
         "base": {
-          "$value": "{color.red.950}"
+          "$value": "{color.blue.950}"
         },
         "fg": {
           "$value": "{color.neutral.50}"
         },
         "muted": {
-          "$value": "{color.red.200}"
+          "$value": "{color.blue.200}"
         },
         "tint": {
-          "$value": "{color.red.900}"
+          "$value": "{color.blue.900}"
         },
         "line": {
-          "$value": "{color.red.800}"
+          "$value": "{color.blue.800}"
         },
         "line-strong": {
-          "$value": "{color.red.300}"
+          "$value": "{color.blue.300}"
         },
         "ink": {
-          "$value": "{color.red.300}"
+          "$value": "{color.blue.300}"
         },
         "field": {
-          "$value": "{color.tile.red}"
+          "$value": "{color.tile.blue}"
         },
         "on-field": {
           "$value": "{color.ink}"
         },
         "swatch": {
-          "$value": "{color.tile.red}"
+          "$value": "{color.tile.blue}"
         },
         "on-swatch": {
           "$value": "{color.ink}"
@@ -492,34 +492,34 @@
       },
       "templates": {
         "base": {
-          "$value": "{color.blue.950}"
+          "$value": "{color.red.950}"
         },
         "fg": {
           "$value": "{color.neutral.50}"
         },
         "muted": {
-          "$value": "{color.blue.200}"
+          "$value": "{color.red.200}"
         },
         "tint": {
-          "$value": "{color.blue.900}"
+          "$value": "{color.red.900}"
         },
         "line": {
-          "$value": "{color.blue.800}"
+          "$value": "{color.red.800}"
         },
         "line-strong": {
-          "$value": "{color.blue.300}"
+          "$value": "{color.red.300}"
         },
         "ink": {
-          "$value": "{color.blue.300}"
+          "$value": "{color.red.300}"
         },
         "field": {
-          "$value": "{color.tile.blue}"
+          "$value": "{color.tile.red}"
         },
         "on-field": {
           "$value": "{color.ink}"
         },
         "swatch": {
-          "$value": "{color.tile.blue}"
+          "$value": "{color.tile.red}"
         },
         "on-swatch": {
           "$value": "{color.ink}"

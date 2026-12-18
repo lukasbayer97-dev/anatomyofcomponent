@@ -147,8 +147,8 @@ export function StateChallenge({
             className="grid min-w-[44rem] grid-cols-[auto_repeat(6,minmax(0,1fr))] gap-2"
           >
             <div role="row" className="contents">
-              <span role="columnheader" className="sr-only">
-                {t.matrixLabel}
+              <span role="columnheader">
+                <span className="sr-only">{t.matrixLabel}</span>
               </span>
               {STATES.map((s) => (
                 <span key={s} role="columnheader" className="px-1 text-label font-semibold">
