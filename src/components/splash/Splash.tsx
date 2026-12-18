@@ -77,9 +77,16 @@ export function Splash() {
             ))}
           </span>
         </h1>
-        <motion.div layout="position" transition={springs.gentle} className="grid justify-items-start gap-8">
-          <p className="type-lead max-w-[40ch] text-stage-muted">{copy.byline}</p>
-          <a href="#contents" className="pill-primary pill-primary--stage">
+        <motion.div
+          layout="position"
+          transition={springs.gentle}
+          className="page-grid grid justify-items-start gap-8"
+        >
+          <p className="type-lead max-w-[40ch] text-stage-muted lg:col-span-6">{copy.byline}</p>
+          <a
+            href="#contents"
+            className="pill-primary pill-primary--stage lg:col-span-6 lg:col-start-1 lg:justify-self-start"
+          >
             {copy.start}
             <Icon name="arrowDown" />
           </a>

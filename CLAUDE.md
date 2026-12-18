@@ -30,7 +30,8 @@ Rules:
   its label, set unlayered in components.css. Challenges sit on a full-width white band (`.challenge-band`, in
   ChallengeFrame); on it the button is filled with the chapter colour with an ink label. Only specimens whose brand is the lesson (`DsScope data-own-brand`,
   the token chapter) keep their own tokens.
-- Reading order: after the opener, rows (`ReadRow`): rule, label left third, content right two thirds; why (black box),
+- Grid: ten columns from 64rem, one contents tile = two (`.page-grid`); widths are whole tiles (labels 1, content 3, last tile open; titles 3; cube and contents box 2).
+- Reading order: after the opener, rows (`ReadRow`): rule, label one tile, content three tiles; why (black box),
   story, lesson, extras, challenge header. Steps of a challenge run full width. No other side-by-side panels.
 - Type: one class per role (components.css "Type scale", table in README): type-h1/h2/h3 (Pliant), type-lead
   (subtitles), type-eyebrow and type-h4 (section labels and challenge steps, one look: heading size, semibold), body, text-label (meta). No other sizes in chrome;

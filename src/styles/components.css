@@ -180,10 +180,24 @@
     gap: var(--ds-space-4);
     min-width: 0;
   }
+  /* One page grid from 64rem: ten columns, one contents tile = two. Rows read
+     label (one tile) → content (three tiles); the last tile stays open, so the
+     column breathes instead of filling the measure. */
   @media (width >= 64rem) {
+    .page-grid,
     .read-row {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
       column-gap: var(--ds-space-gutter);
+    }
+    .read-row > :first-child {
+      grid-column: 1 / 3;
+    }
+    .read-row > .read-row__body {
+      grid-column: 3 / 9;
+    }
+    .read-row--wide > .read-row__body {
+      grid-column: 3 / -1;
     }
   }
 
@@ -247,6 +261,13 @@
     .pill-primary:hover::before {
       transform: translateX(0);
     }
+    /* On the black stage the white pill wipes back to black, label white. */
+    .pill-primary--stage:hover {
+      color: var(--ds-color-stage-text);
+    }
+  }
+  .pill-primary--stage::before {
+    background: var(--ds-color-stage-bg);
   }
   @media (prefers-reduced-motion: reduce) {
     .ui-control::before,

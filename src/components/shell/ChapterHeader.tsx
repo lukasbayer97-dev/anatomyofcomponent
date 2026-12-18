@@ -25,12 +25,15 @@ export function ChapterTiles({
   const { ui } = content;
   return (
     <>
-      <header className="chapter-opener group relative isolate grid grid-cols-[minmax(0,1fr)] content-end lg:grid-cols-3">
+      <header className="chapter-opener group relative isolate grid grid-cols-[minmax(0,1fr)] content-end lg:grid-cols-10 lg:gap-x-(--ds-space-gutter)">
         <p aria-hidden className="outline-number display-type absolute top-0 left-0 -z-10 tabular-nums">
           {pad2(chapter.number)}
         </p>
-        <CubeAnchor id={chapter.id} className="absolute top-0 right-0 w-[min(48%,32rem,52svh)]" />
-        <div className="grid gap-5 pt-[30svh] lg:col-span-2">
+        <CubeAnchor
+          id={chapter.id}
+          className="absolute top-0 right-0 w-[min(48%,52svh)] lg:w-[min(calc(40%-0.6*var(--ds-space-gutter)),52svh)]"
+        />
+        <div className="grid gap-5 pt-[30svh] lg:col-span-6">
           <h2 id={headingId} className="type-h2 max-w-[14ch]">
             <span className="sr-only">{ui.nav.chapter(chapter.number)}: </span>
             {chapter.title}

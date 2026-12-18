@@ -91,6 +91,8 @@ tokens/*.json (DTCG) ──Style Dictionary──▶ src/styles/generated/tokens
 
 **Reading order.** Two columns, one order (Lukas, Dec 2026). After the opener (title and promise; the outlined number and the cube are decoration) a chapter is a stack of rows (`ReadRow`, in `.read-rows`): each opens with a rule, its label sits in the left third and its content in the right two thirds, so the eye reads label, content, next row. The rows are always: Why it matters (a black box), The story, The lesson, then the chapter's extras (chapter 00: The anatomy, The count, Your progress; the outro: The final page, System Health, then the page itself), then the challenge (label left; title, goal and buttons right; its steps full width below). Small screens stack label over content. The contents is one screen: the title on the left, the black "what, who, how" box on the right, then the ten chapter tiles.
 
+**Page grid.** From 64rem everything sits on ten columns with gutter gaps (`.page-grid`, `.read-row`); one contents tile is two columns, so every measure is a whole number of tiles. Row labels take one tile, row content three, and the fifth tile stays open (a `wide` row, the anatomy specimen, runs to the edge). Chapter titles and the home byline span three tiles; the opener cube and the contents box span two. The open last tile and the cube breaking out of the top right keep the grid from reading as boxes.
+
 **Type scale.** One class per role (`components.css`, "Type scale"), so a reader can tell the level of any text by its look alone:
 
 | Role                                                                                         | Class                       | Element | Look                                                    |

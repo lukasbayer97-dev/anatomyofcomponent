@@ -13,7 +13,7 @@ export function IntroChapter() {
       chapter={chapter}
       lead={
         <>
-          <ReadRow label={t.anatomyHeading}>
+          <ReadRow label={t.anatomyHeading} wide>
             <Anatomy />
           </ReadRow>
           <ReadRow label={t.tallyLabel}>
