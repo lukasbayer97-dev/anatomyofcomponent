@@ -420,6 +420,34 @@
     aspect-ratio: 1;
     pointer-events: none;
   }
+  /* "Start the story" lands on the contents with its top at the top of the screen (no nav above it yet), so
+     the whole contents fills the screen and stops at its bottom; scrolling on reaches chapter 00. */
+  #contents {
+    scroll-margin-top: calc(-1 * (var(--ds-space-24) + var(--ds-space-4)));
+  }
+  /* The home page's cube: beside the title, then in the middle once the title goes to one line. */
+  .hero-cube {
+    --w: min(78vw, 44svh);
+    position: absolute;
+    top: 12svh;
+    left: calc(100% - var(--ds-space-gutter) - var(--w));
+    width: var(--w);
+    transition: left 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  @media (min-width: 40rem) {
+    .hero-cube {
+      --w: min(42vw, 58svh);
+      top: 8svh;
+    }
+  }
+  .hero-cube--centre {
+    left: calc(50% - var(--w) / 2);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-cube {
+      transition: none;
+    }
+  }
 }
 
 /* Unlayered on purpose: it has to beat the token chain that .ds-scope re-declares (also unlayered). */

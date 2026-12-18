@@ -21,9 +21,22 @@ export const splashCopy = {
   contentsLabel: "Contents",
   contentsPromise:
     "Each chapter is one step in the button's growth, from a single atom to a full product page.",
-  contentsHowLabel: "How to read it",
-  contentsHow:
-    "Every chapter has its own colour and shape, all the way through, so you always know where you are. Play the challenges or skim the story: both paths reach the end.",
+  /** The scope, in plain words: what this is, who it's for, how to read it. */
+  scopeLabel: "About this story",
+  scope: [
+    {
+      title: "What this is",
+      text: "A short, playable story about design systems: the shared set of parts, rules and decisions a product team builds its screens from. We follow one button from a single part to a whole page.",
+    },
+    {
+      title: "Who it's for",
+      text: "Designers, developers and product people who work with a design system, or are about to, and anyone who wants to see how I think about one. No prior knowledge needed.",
+    },
+    {
+      title: "How to read it",
+      text: "Ten chapters, each with its own colour. Play the small challenges, or just scroll and read: both paths reach the end.",
+    },
+  ],
   /**
    * Phrases for the type field, one per scene. Each scene is set in one chapter's color, in story order, so
    * the splash previews the whole palette.
