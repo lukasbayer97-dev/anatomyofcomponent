@@ -50,6 +50,7 @@ export const ui = {
     completed: "Done",
     solved: "Solution shown",
     skipped: "Skipped",
+    resultLabel: "Your result",
     inPractice: "How I handled it",
     skippedNote: "Skipped. You can come back to it any time; the story continues below.",
     cardEarned: (title: string) => `Spec card added: ${title}`,

@@ -471,6 +471,43 @@
     --ds-color-border-subtle: var(--ds-color-neutral-700);
     --ds-color-border-default: var(--ds-color-neutral-500);
   }
+  /* Challenge vocabulary: four pieces, nothing else. A panel holds things (square, ink outline);
+     a slot receives things (dashed); an option is a panel you pick (filled with the chapter
+     colour when chosen); a step intro is plain body copy. Feedback is a line, never a coloured box. */
+  .panel,
+  .slot,
+  .option {
+    border: var(--ds-border-width-thick) solid currentColor;
+    border-radius: var(--ds-radius-none);
+    padding: var(--ds-space-4);
+  }
+  .slot {
+    border-style: dashed;
+  }
+  .option {
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--ds-motion-duration-standard) var(--ds-motion-easing-standard);
+  }
+  .option:is([aria-checked="true"], [aria-pressed="true"]) {
+    background: var(--field, var(--ds-color-surface-inverse));
+    color: var(--on-field, var(--ds-color-text-inverse));
+  }
+  .option:disabled {
+    cursor: default;
+  }
+  .step-intro {
+    max-width: 62ch;
+    text-wrap: pretty;
+  }
+  .feedback-line {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ds-space-2);
+    padding-top: var(--ds-space-3);
+    border-top: var(--ds-border-width-thick) solid currentColor;
+    font-weight: var(--ds-font-weight-semibold);
+  }
   .challenge-band__inner {
     max-width: 100rem;
     margin-inline: auto;

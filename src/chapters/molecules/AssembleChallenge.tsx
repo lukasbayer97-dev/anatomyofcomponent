@@ -101,7 +101,7 @@ export function AssembleChallenge({
           <h4 id="mol-parts" className="type-h4">
             {t.partsHeading}
           </h4>
-          <p className="text-label text-pretty text-text-muted">{t.partsIntro}</p>
+          <p className="step-intro">{t.partsIntro}</p>
         </div>
         <DndContext sensors={sensors} onDragEnd={onDragEnd}>
           <div
@@ -170,8 +170,8 @@ export function AssembleChallenge({
           </div>
 
           <fieldset className="grid gap-3" disabled={locked}>
-            <legend className="mb-1 font-semibold">{t.messageHeading}</legend>
-            <p className="text-label text-pretty text-text-muted">{t.messageIntro}</p>
+            <legend className="type-h4 mb-1">{t.messageHeading}</legend>
+            <p className="step-intro">{t.messageIntro}</p>
             <div role="radiogroup" aria-label={t.messageHeading} className="grid gap-2">
               {t.messages.map((m) => (
                 <button
@@ -180,7 +180,7 @@ export function AssembleChallenge({
                   role="radio"
                   aria-checked={message === m.id}
                   onClick={() => choose(m.id)}
-                  className="flex items-start gap-3 border-2 border-border-subtle p-3 text-left aria-checked:border-text-default"
+                  className="option flex items-start gap-3 !p-3"
                 >
                   <span
                     aria-hidden

@@ -193,7 +193,7 @@ export function StressChallenge({
         </div>
 
         <section aria-labelledby="org-found" className="grid gap-3">
-          <p className="text-label text-pretty text-text-muted">{t.intro}</p>
+          <p className="step-intro">{t.intro}</p>
           <h4 id="org-found" className="type-h4">
             {t.foundList} ({fixed.length}/{BROKEN.length})
           </h4>
@@ -220,9 +220,7 @@ export function StressChallenge({
           <h4 id="org-address" className="type-h4">
             {t.addressHeading}
           </h4>
-          <p className="text-label text-pretty text-text-muted">
-            {layoutDone ? t.addressIntro : t.addressLocked}
-          </p>
+          <p className="step-intro">{layoutDone ? t.addressIntro : t.addressLocked}</p>
         </div>
         {layoutDone && (
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-start">
@@ -259,7 +257,7 @@ export function StressChallenge({
                     aria-checked={rule === r.id}
                     disabled={solutionRevealed || (rule !== null && rule !== r.id)}
                     onClick={() => choose(r.id)}
-                    className="grid gap-1 border-2 border-border-subtle p-3 text-left aria-checked:border-text-default aria-checked:bg-(--field) aria-checked:text-(--on-field)"
+                    className="option grid gap-1 !p-3"
                   >
                     <span className="font-semibold">{r.label}</span>
                     <span className="text-label text-pretty">{r.detail}</span>

@@ -21,11 +21,7 @@ export function MiniOrderScreen({
     ...paintStyle(role, paint[role]),
   });
   return (
-    <div
-      role="img"
-      aria-label={label}
-      className="overflow-hidden rounded-card border border-border-default bg-surface-default text-left shadow-flat select-none"
-    >
+    <div role="img" aria-label={label} className="overflow-hidden bg-surface-default text-left select-none">
       <div
         className="flex items-center gap-2 border-b-[3px] px-4 py-3"
         style={{ borderBottomColor: paint.appBarAccent, transition: "border-color 300ms" }}

@@ -115,19 +115,17 @@ export function ChallengeFrame({
 
   return (
     <section aria-labelledby={`${spec.id}-title`} className="challenge-band">
-      <div className="challenge-band__inner relative grid gap-6">
+      <div className="challenge-band__inner relative grid gap-10">
         <Pulse trigger={pulse} />
         <header className="read-row">
           <div className="read-row__label">
-            <p className="type-eyebrow flex flex-wrap items-center gap-2">
-              {ui.challenge.eyebrow}
-              {statusLabel && (
-                <span className="font-normal inline-flex items-center gap-1 rounded-pill border-2 border-current px-2.5 py-0.5">
-                  {record?.status !== "skipped" && <Icon name="check" size={14} />}
-                  {statusLabel}
-                </span>
-              )}
-            </p>
+            <p className="type-eyebrow">{ui.challenge.eyebrow}</p>
+            {statusLabel && (
+              <p className="mt-1 flex items-center gap-1">
+                {record?.status !== "skipped" && <Icon name="check" size={16} />}
+                {statusLabel}
+              </p>
+            )}
           </div>
           <div className="read-row__body">
             <h3 id={`${spec.id}-title`} className="type-h3">
@@ -167,9 +165,7 @@ export function ChallengeFrame({
           </div>
         </header>
 
-        {record?.status === "skipped" && !isOpen && (
-          <p className="text-label text-text-muted">{ui.challenge.skippedNote}</p>
-        )}
+        {record?.status === "skipped" && !isOpen && <p className="step-intro">{ui.challenge.skippedNote}</p>}
 
         <AnimatePresence initial={false}>
           {isOpen && (
@@ -203,7 +199,7 @@ export function ChallengeFrame({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={fade}
-              className={`flex items-start gap-2 rounded-card border p-3 text-label ${toneClass(live.tone)}`}
+              className="feedback-line"
             >
               <ToneIcon tone={live.tone} />
               <span>{live.message}</span>
@@ -212,26 +208,27 @@ export function ChallengeFrame({
         </AnimatePresence>
 
         {(result || (finished && isOpen)) && (
-          <div
-            ref={resultRef}
-            tabIndex={-1}
-            className="grid gap-4 rounded-(--ds-radius-tile) bg-(--field) p-(--ds-space-tile) text-(--on-field) outline-none"
-          >
-            {result && (
-              <p className="flex items-start gap-2 font-medium">
-                <ToneIcon tone={result.feedback.tone} />
-                <span>{result.feedback.message}</span>
-              </p>
-            )}
-            <p className="text-pretty">{spec.explanation}</p>
-            <div className="grid gap-1">
-              <p className="type-eyebrow">{ui.challenge.inPractice}</p>
-              <RichBlock block={spec.inPractice} />
+          <div ref={resultRef} tabIndex={-1} className="read-row outline-none">
+            <div className="read-row__label">
+              <p className="type-eyebrow">{ui.challenge.resultLabel}</p>
             </div>
-            <p className="flex items-center gap-2 text-label">
-              <Icon name="cards" size={16} />
-              {ui.challenge.cardEarned(spec.card.title)}
-            </p>
+            <div className="read-row__body">
+              <div className="tile grid gap-4 bg-(--field) text-(--on-field)">
+                {result && (
+                  <p className="type-lead flex items-start gap-3">
+                    <ToneIcon tone={result.feedback.tone} />
+                    <span>{result.feedback.message}</span>
+                  </p>
+                )}
+                <p className="max-w-[62ch] text-pretty">{spec.explanation}</p>
+              </div>
+              <h4 className="type-h4">{ui.challenge.inPractice}</h4>
+              <RichBlock block={spec.inPractice} className="max-w-[62ch] text-pretty" />
+              <p className="flex items-center gap-2 font-semibold">
+                <Icon name="cards" size={18} />
+                {ui.challenge.cardEarned(spec.card.title)}
+              </p>
+            </div>
           </div>
         )}
       </div>
@@ -239,20 +236,12 @@ export function ChallengeFrame({
   );
 }
 
-function toneClass(tone: Feedback["tone"]) {
-  if (tone === "positive")
-    return "border-feedback-success-border bg-feedback-success-bg text-feedback-success-fg";
-  if (tone === "negative")
-    return "border-feedback-danger-border bg-feedback-danger-bg text-feedback-danger-fg";
-  return "border-border-default bg-surface-sunken text-text-default";
-}
-
 /** Tone is always carried by an icon and words, never by color alone. */
 function ToneIcon({ tone }: { tone: Feedback["tone"] }) {
   const name = tone === "positive" ? "check" : tone === "negative" ? "cross" : "info";
   const label = tone === "positive" ? "Right:" : tone === "negative" ? "Not quite:" : "Note:";
   return (
-    <span className="mt-0.5 inline-flex shrink-0">
+    <span className="mt-[0.2em] inline-flex shrink-0">
       <Icon name={name} size={18} />
       <span className="sr-only">{label}</span>
     </span>

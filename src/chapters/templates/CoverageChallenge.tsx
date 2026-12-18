@@ -66,7 +66,7 @@ export function CoverageChallenge({
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
       <div className="grid gap-6">
-        <p className="text-label text-pretty text-text-muted">{t.intro}</p>
+        <p className="step-intro">{t.intro}</p>
         <ul aria-label={t.regionsHeading} className="grid gap-5">
           {t.regions.map((r) => (
             <li key={r.id} className="grid gap-2">
@@ -82,7 +82,7 @@ export function CoverageChallenge({
                     aria-checked={choice[r.id] === o.id}
                     disabled={locked}
                     onClick={() => choose(r.id, o.id)}
-                    className="grid gap-1 border-2 border-border-subtle p-3 text-left aria-checked:border-text-default aria-checked:bg-(--field) aria-checked:text-(--on-field)"
+                    className="option grid gap-1 !p-3"
                   >
                     <span className="text-label font-semibold">{o.system ? t.systemTag : t.oneOffTag}</span>
                     <span>{o.label}</span>

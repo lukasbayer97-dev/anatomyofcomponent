@@ -70,7 +70,7 @@ export function GovernanceChallenge({
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start">
       <div className="grid gap-5">
-        <p className="text-label text-pretty text-text-muted">{t.intro}</p>
+        <p className="step-intro">{t.intro}</p>
         <ul aria-label={t.requestsLabel} className="grid gap-4">
           {t.requests.map((r) => {
             const chosen = calls[r.id];

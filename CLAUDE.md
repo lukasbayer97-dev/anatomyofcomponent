@@ -31,6 +31,7 @@ Rules:
   ChallengeFrame); on it the button is filled with the chapter colour with an ink label. Only specimens whose brand is the lesson (`DsScope data-own-brand`,
   the token chapter) keep their own tokens.
 - Grid: ten columns from 64rem, one contents tile = two (`.page-grid`); widths are whole tiles (labels 1, content 3, last tile open; titles 3; cube and contents box 2).
+- Challenges use four pieces only: `.panel`, `.slot` (dashed), `.option` (chapter colour when chosen), `.step-intro`; feedback is a `.feedback-line`, never a tinted box; no wayfinding colours or rounded cards in challenge chrome.
 - Reading order: after the opener, rows (`ReadRow`): rule, label one tile, content three tiles; why (black box),
   story, lesson, extras, challenge header. Steps of a challenge run full width. No other side-by-side panels.
 - Type: one class per role (components.css "Type scale", table in README): type-h1/h2/h3 (Pliant), type-lead

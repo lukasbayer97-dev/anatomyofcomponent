@@ -1,5 +1,26 @@
 /** Chapter 0 interactive copy. */
 export const introCopy = {
+  /** A plain-language primer for anyone new to design systems: the first row of chapter 00. */
+  primer: {
+    label: "New to design systems?",
+    lead: "A design system is the shared kit a product team builds its screens from: the parts, the rules for using them, and the reasons behind both.",
+    parts: [
+      {
+        title: "Foundations",
+        text: "The basic choices: colour, spacing, type. Each is saved once under a name, such as 'brand colour', so every screen uses the same value.",
+      },
+      {
+        title: "Components",
+        text: "Reusable parts, from a single button to a whole filter dialog. Built and tested once, used everywhere.",
+      },
+      {
+        title: "Guidelines",
+        text: "When to use which part, and why. So a hundred people make the same call without a meeting.",
+      },
+    ],
+    why: "The payoff: the product looks and works like one thing, teams ship faster, and a fix (say, better contrast) reaches every screen at once.",
+    path: "This story builds one up from the smallest piece. Named values make a button, the button joins a text field, fields make a dialog, dialogs make a page.",
+  },
   specimenLabel: "Continue",
   takeApart: "Take it apart",
   putTogether: "Put it back together",

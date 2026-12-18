@@ -4,6 +4,7 @@ import { ReadRow } from "@/components/shell/ReadRow";
 import { Anatomy } from "./Anatomy";
 import { DecisionTally } from "./DecisionTally";
 import { HealthIntro } from "./HealthIntro";
+import { Primer } from "./Primer";
 
 export function IntroChapter() {
   const chapter = content.chapterById.intro;
@@ -11,6 +12,7 @@ export function IntroChapter() {
   return (
     <ChapterSection
       chapter={chapter}
+      primer={<Primer />}
       lead={
         <>
           <ReadRow label={t.anatomyHeading} wide>

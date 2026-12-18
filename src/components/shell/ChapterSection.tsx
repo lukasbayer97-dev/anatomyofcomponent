@@ -7,7 +7,10 @@ export function ChapterSection({
   chapter,
   children,
   lead,
+  primer,
 }: {
+  /** A first row before "why it matters" (chapter 00's primer for newcomers). */
+  primer?: ReactNode;
   chapter: Chapter;
   children?: ReactNode;
   /** Rendered after the opener tiles (the intro's specimen). */
@@ -24,7 +27,7 @@ export function ChapterSection({
       className="chapter-section"
     >
       <div className="mx-auto grid max-w-[100rem] gap-(--ds-space-gutter) px-(--ds-space-gutter) pt-(--ds-space-gutter) pb-28">
-        <ChapterTiles chapter={chapter} headingId={headingId} rows={lead} />
+        <ChapterTiles chapter={chapter} headingId={headingId} rows={lead} primer={primer} />
         {children}
       </div>
     </section>

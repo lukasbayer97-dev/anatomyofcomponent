@@ -16,7 +16,10 @@ export function ChapterTiles({
   chapter,
   headingId,
   rows,
+  primer,
 }: {
+  /** A first row before "why it matters" (chapter 00's primer for newcomers). */
+  primer?: ReactNode;
   chapter: Chapter;
   headingId: string;
   /** Extra rows after the lesson (chapter 00's anatomy, count and reading choice). */
@@ -43,6 +46,7 @@ export function ChapterTiles({
       </header>
 
       <div className="read-rows">
+        {primer}
         <ReadRow label={ui.sections.why}>
           <div className="tile bg-surface-inverse text-text-inverse">
             <RichBlock block={chapter.why} className="type-lead" />

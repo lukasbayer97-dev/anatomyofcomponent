@@ -19,13 +19,13 @@ export function OverviewSection() {
       className="chapter-section"
     >
       <div className="mx-auto flex min-h-svh max-w-[100rem] flex-col gap-(--ds-space-gutter) px-(--ds-space-gutter) pt-(--ds-space-gutter) pb-20 sm:pb-28 lg:pb-(--ds-space-gutter) xl:h-svh">
-        <header className="group relative isolate grid grid-cols-[minmax(0,1fr)] gap-(--ds-space-gutter) pt-[10svh] lg:grid-cols-5 lg:items-start lg:pt-[2svh]">
+        <header className="group relative isolate grid grid-cols-[minmax(0,1fr)] gap-(--ds-space-gutter) pt-[10svh] lg:grid-cols-5 lg:items-start lg:pt-0">
           <div className="grid gap-5 lg:col-span-3">
             <p className="type-eyebrow">{copy.contentsLabel}</p>
-            <h2 id="contents-title" className="type-h2 max-w-[14ch]">
+            <h2 id="contents-title" className="type-h2 max-w-[16ch]">
               {copy.contents}
             </h2>
-            <p className="type-lead max-w-[40ch]">{copy.contentsPromise}</p>
+            <p className="type-lead max-w-[48ch]">{copy.contentsPromise}</p>
           </div>
           <section
             aria-label={copy.scopeLabel}

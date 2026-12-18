@@ -15,10 +15,10 @@ export const splashCopy = {
   byline: "An interactive Design System story by Lukas Bayer.",
   start: "Start the story",
   /** The contents, treated as a section of its own, built like a chapter opener. */
-  contents: "Ten chapters, one button",
+  contents: "Ten chapters, one component",
   contentsLabel: "Contents",
   contentsPromise:
-    "Each chapter is one step in the button's growth, from a single atom to a full product page.",
+    "Big products are built from small, reusable parts that fit together. Each chapter is one step in the growth of a button, from a single atom to a full product page.",
   /** The scope, in plain words: what this is, who it's for, how to read it. */
   scopeLabel: "About this story",
   scope: [

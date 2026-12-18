@@ -104,7 +104,7 @@ export function StateChallenge({
           <h4 id="atoms-live" className="type-h4">
             {t.liveHeading}
           </h4>
-          <p className="text-label text-pretty text-text-muted">{t.liveIntro}</p>
+          <p className="step-intro">{t.liveIntro}</p>
         </div>
         <div className="flex flex-wrap items-center gap-6">
           <DsScope
@@ -138,7 +138,7 @@ export function StateChallenge({
           <h4 id="atoms-matrix" className="type-h4">
             {t.matrixHeading}
           </h4>
-          <p className="text-label text-pretty text-text-muted">{t.matrixIntro}</p>
+          <p className="step-intro">{t.matrixIntro}</p>
         </div>
         <div className="overflow-x-auto">
           <div

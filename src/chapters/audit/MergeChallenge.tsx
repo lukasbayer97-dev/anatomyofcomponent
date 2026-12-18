@@ -126,12 +126,10 @@ export function MergeChallenge({
       <LayoutGroup>
         <div className="grid gap-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <p className="max-w-xl text-label text-pretty text-text-muted">{t.boardHint}</p>
+            <p className="step-intro">{t.boardHint}</p>
             <p className="flex items-baseline gap-3 font-mono" aria-label={t.counter(variants)}>
-              <span className="text-label text-text-muted line-through decoration-wayfinding-annotation-line">
-                {t.counterFrom}
-              </span>
-              <Icon name="arrowRight" size={16} className="self-center text-text-muted" />
+              <span className="text-label line-through">{t.counterFrom}</span>
+              <Icon name="arrowRight" size={16} className="self-center" />
               <motion.span
                 key={variants}
                 initial={{ opacity: 0.3, y: reduce ? 0 : -6 }}
@@ -145,10 +143,7 @@ export function MergeChallenge({
           </div>
 
           {/* The audit board: unsorted buttons */}
-          <section
-            aria-label={t.boardLabel}
-            className="min-h-24 rounded-card border border-dashed border-border-strong bg-surface-canvas p-4"
-          >
+          <section aria-label={t.boardLabel} className="slot min-h-24">
             {pile.length === 0 ? (
               <p className="py-6 text-center text-label text-text-muted">{t.pileEmpty}</p>
             ) : (
@@ -217,7 +212,7 @@ export function MergeChallenge({
 /** The found button as a picture: its own (inconsistent) styles, never interactive itself. */
 function Specimen({ button, lifted = false }: { button: MessyButton; lifted?: boolean }) {
   return (
-    <span aria-hidden style={button.style} className={lifted ? "rotate-2 shadow-overlay" : ""}>
+    <span aria-hidden style={button.style} className={lifted ? "rotate-2" : ""}>
       {button.id === "b7" && <span style={{ fontSize: 16, lineHeight: 1 }}>+</span>}
       {button.label}
     </span>
@@ -250,16 +245,14 @@ function Item({
         disabled={disabled}
         aria-pressed={selected}
         aria-label={content.copy.audit.selectLabel(button.label, button.foundOn, button.spec)}
-        className={`grid cursor-grab touch-none justify-items-start gap-1.5 rounded-card border-2 p-2 text-left transition-colors active:cursor-grabbing disabled:cursor-default ${
-          selected
-            ? "border-(--accent) bg-(--accent-subtle)"
-            : "border-transparent hover:border-border-default"
+        className={`grid cursor-grab touch-none justify-items-start gap-1.5 border-2 p-2 text-left transition-colors active:cursor-grabbing disabled:cursor-default ${
+          selected ? "border-current bg-surface-sunken" : "border-transparent hover:border-current"
         }`}
       >
         <Specimen button={button} />
         {!compact && (
           <span className="grid gap-0.5 font-mono text-label leading-tight">
-            <span className="text-wayfinding-annotation-strong">{button.spec}</span>
+            <span>{button.spec}</span>
             <span className="text-text-muted">{content.copy.audit.foundOn(button.foundOn)}</span>
           </span>
         )}
@@ -290,8 +283,8 @@ function Zone({
     <section
       ref={setNodeRef}
       aria-labelledby={`zone-${id}`}
-      className={`grid min-h-40 content-start gap-3 rounded-card border-2 p-3 transition-colors ${
-        isOver ? "border-(--accent) bg-(--accent-subtle)" : "border-border-subtle bg-surface-default"
+      className={`panel grid min-h-40 content-start gap-3 transition-colors ${
+        isOver ? "bg-surface-sunken" : ""
       } ${merged && items.length === 0 ? "opacity-50" : ""}`}
     >
       <header className="flex items-start justify-between gap-2">
@@ -302,7 +295,7 @@ function Zone({
               {items.length}
             </span>
           </h4>
-          <p className="text-label text-text-muted">{g.rule}</p>
+          <p className="text-label">{g.rule}</p>
         </div>
         {selectedLabel && !merged && (
           <button
@@ -333,10 +326,7 @@ function Zone({
             </p>
           </motion.div>
         ) : items.length === 0 ? (
-          <p
-            key="empty"
-            className="rounded-control border border-dashed border-border-default p-3 text-center text-label text-text-muted"
-          >
+          <p key="empty" className="slot p-3 text-center text-label">
             {t.empty}
           </p>
         ) : (

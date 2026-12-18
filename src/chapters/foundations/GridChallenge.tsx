@@ -124,7 +124,7 @@ export function GridChallenge({ onComplete, onFeedback, solutionRevealed, onSolu
         brand="cobalt"
         role="img"
         aria-label={t.specimenLabel(GAPS.map((g) => `${t.gaps[g.id].label} ${gaps[g.id]}px`).join(", "))}
-        className="relative justify-self-center rounded-card border-2 border-text-default lg:sticky lg:top-28 lg:justify-self-stretch"
+        className="relative justify-self-center border-2 border-current lg:sticky lg:top-28 lg:justify-self-stretch"
       >
         <motion.div
           initial={false}
@@ -154,8 +154,8 @@ export function GridChallenge({ onComplete, onFeedback, solutionRevealed, onSolu
       {/* Controls */}
       <div className="grid gap-10">
         <fieldset className="grid gap-4" disabled={locked}>
-          <legend className="mb-1 font-semibold">{t.spacingHeading}</legend>
-          <p className="text-label text-pretty text-text-muted">{t.spacingIntro}</p>
+          <legend className="type-h4 mb-1">{t.spacingHeading}</legend>
+          <p className="step-intro">{t.spacingIntro}</p>
           <ul className="grid gap-4">
             {GAPS.map((g) => {
               const px = gaps[g.id];
@@ -196,8 +196,8 @@ export function GridChallenge({ onComplete, onFeedback, solutionRevealed, onSolu
         </fieldset>
 
         <fieldset className="grid gap-3" disabled={locked}>
-          <legend className="mb-1 font-semibold">{t.colorHeading}</legend>
-          <p className="text-label text-pretty text-text-muted">{t.colorIntro}</p>
+          <legend className="type-h4 mb-1">{t.colorHeading}</legend>
+          <p className="step-intro">{t.colorIntro}</p>
           <div role="radiogroup" aria-label={t.colorHeading} className="grid gap-2 sm:grid-cols-2">
             {SWATCHES.map((name) => {
               const ratio = ratioOf(name);
@@ -219,11 +219,11 @@ export function GridChallenge({ onComplete, onFeedback, solutionRevealed, onSolu
                   aria-checked={color === name}
                   aria-label={t.swatchLabel(short(name), formatRatio(ratio), verdict)}
                   onClick={() => pick(name)}
-                  className="flex items-center gap-3 rounded-card border-2 border-border-subtle bg-surface-default p-2 text-left aria-checked:border-text-default"
+                  className="option flex items-center gap-3 !p-2"
                 >
                   <span
                     aria-hidden
-                    className="grid size-10 shrink-0 place-items-center rounded-control border border-border-default bg-surface-default text-label font-semibold"
+                    className="grid size-10 shrink-0 place-items-center border-2 border-current bg-surface-default text-label font-semibold"
                     style={{ color: cssVar(name) }}
                   >
                     Aa
@@ -232,7 +232,7 @@ export function GridChallenge({ onComplete, onFeedback, solutionRevealed, onSolu
                     <code className="token-name">{short(name)}</code>
                     <span className="flex items-center gap-1 font-mono text-label">
                       <span className="tabular-nums">{formatRatio(ratio)}</span>
-                      <span className={ok ? "text-feedback-success-fg" : "text-feedback-danger-fg"}>
+                      <span className="font-semibold">
                         <Icon name={ok ? "check" : "cross"} size={12} className="mr-0.5 inline" />
                         {verdict}
                       </span>

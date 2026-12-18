@@ -93,6 +93,8 @@ tokens/*.json (DTCG) ──Style Dictionary──▶ src/styles/generated/tokens
 
 **Page grid.** From 64rem everything sits on ten columns with gutter gaps (`.page-grid`, `.read-row`); one contents tile is two columns, so every measure is a whole number of tiles. Row labels take one tile, row content three, and the fifth tile stays open (a `wide` row, the anatomy specimen, runs to the edge). Chapter titles and the home byline span three tiles; the opener cube and the contents box span two. The open last tile and the cube breaking out of the top right keep the grid from reading as boxes.
 
+**Challenge vocabulary.** Every challenge (and the token flow) uses four pieces only: `.panel` (square ink outline) holds things, `.slot` (dashed) receives them, `.option` is a panel you pick (filled with the chapter colour when chosen), `.step-intro` is plain body copy under a `type-h4` step heading. Feedback is a `.feedback-line` (icon, words, a rule above), never a coloured box; tone is carried by the icon and the words. A finished challenge adds one row, "Your result": the chapter-colour box with the verdict and the principle, then "How I handled it" and the spec card, the same shape as the black "why" row. Chapter 00 opens with a plain-language primer ("New to design systems?": foundations, components, guidelines; one tile each).
+
 **Type scale.** One class per role (`components.css`, "Type scale"), so a reader can tell the level of any text by its look alone:
 
 | Role                                                                                         | Class                       | Element | Look                                                    |

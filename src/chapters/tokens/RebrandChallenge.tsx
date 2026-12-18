@@ -138,7 +138,7 @@ export function RebrandChallenge({
 
   return (
     <div className="grid gap-8">
-      <p className="max-w-2xl rounded-card border border-border-default bg-surface-sunken p-4 text-pretty">
+      <p className="panel max-w-2xl text-pretty">
         <span className="text-label font-semibold">{t.briefLabel}</span>
         <br />
         {t.brief}{" "}
@@ -157,20 +157,16 @@ export function RebrandChallenge({
             </h4>
             <Counter value={changed.size} total={TOTAL} files={filesTouched} label={t.valuesLabel} />
           </header>
-          <DsScope data-own-brand theme="light" brand="cobalt" className="rounded-card">
+          <DsScope data-own-brand theme="light" brand="cobalt" className="border-2 border-current">
             <MiniOrderScreen paint={hardPaint} label={t.previewLabel(t.hardTitle, changed.size, TOTAL)} />
           </DsScope>
 
-          <div className="grid gap-3 rounded-card border border-border-default bg-surface-canvas p-3">
+          <div className="panel grid gap-3 !p-3">
             <div className="flex flex-wrap items-center gap-2 font-mono text-label">
               <Icon name="search" size={16} className="text-text-muted" />
-              <span className="rounded-sm border border-border-default bg-surface-default px-1.5 py-1">
-                {FIND}
-              </span>
+              <span className="border border-current px-1.5 py-1">{FIND}</span>
               <Icon name="arrowRight" size={16} className="text-text-muted" />
-              <span className="rounded-sm border border-border-default bg-surface-default px-1.5 py-1">
-                {hex(REPLACE_TOKEN)}
-              </span>
+              <span className="border border-current px-1.5 py-1">{hex(REPLACE_TOKEN)}</span>
               <button
                 type="button"
                 className="ui-control ml-auto"
@@ -206,7 +202,7 @@ export function RebrandChallenge({
                             )}
                           </code>
                           {isChanged ? (
-                            <span className="inline-flex shrink-0 items-center gap-1 text-label text-feedback-success-fg">
+                            <span className="inline-flex shrink-0 items-center gap-1 text-label font-semibold">
                               <Icon name="check" size={14} />
                               {t.updated}
                             </span>
@@ -251,14 +247,14 @@ export function RebrandChallenge({
             </h4>
             <Counter value={tokensDone ? 1 : 0} total={1} files={tokensDone ? 1 : 0} label={t.aliasLabel} />
           </header>
-          <DsScope data-own-brand theme="light" brand={brand} className="rounded-card">
+          <DsScope data-own-brand theme="light" brand={brand} className="border-2 border-current">
             <MiniOrderScreen paint={tokenPaint} label={t.previewLabel(t.tokenTitle, tokensDone ? 1 : 0, 1)} />
           </DsScope>
-          <fieldset className="grid gap-3 rounded-card border border-border-default bg-surface-canvas p-3">
+          <fieldset className="panel grid gap-3 !p-3">
             <legend className="sr-only">{t.aliasLegend}</legend>
             <p className="font-mono text-label text-text-muted">tokens/brand.json</p>
             <pre className="overflow-x-auto font-mono text-label leading-relaxed">
-              <span className="text-wayfinding-primitive-strong">&quot;color.brand.*&quot;</span>
+              <span className="font-semibold">&quot;color.brand.*&quot;</span>
               {": "}
               <span>&quot;{`{color.${brand === "cobalt" ? "blue" : "ember"}.*}`}&quot;</span>
             </pre>

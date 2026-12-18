@@ -5,7 +5,6 @@ import { useState, type ReactNode } from "react";
 import { content } from "@/content";
 import { DsScope } from "@/components/specimen/DsScope";
 import { Inspectable } from "@/components/specimen/Inspectable";
-import { TierTag, tierBorder } from "@/components/specimen/TierTag";
 import { Icon } from "@/components/Icon";
 import { useTheme } from "@/components/shell/useTheme";
 import { contrastLevel, contrastRatio, formatRatio } from "@/lib/contrast";
@@ -67,7 +66,7 @@ export function TokenFlow() {
     <div className="tile tile--line grid gap-6">
       <div className="grid gap-2">
         <h3 className="type-h3">{t.heading}</h3>
-        <p className="max-w-2xl text-pretty text-text-muted">{t.intro}</p>
+        <p className="step-intro">{t.intro}</p>
       </div>
 
       <div className="flex flex-wrap gap-x-8 gap-y-3">
@@ -96,8 +95,8 @@ export function TokenFlow() {
           {primitive.map((p) => (
             <TokenRow key={p.name} token={p} mode={mode} override={overrides[leaf.name]} />
           ))}
-          <div className="mt-2 grid gap-2 border-t border-border-subtle pt-3">
-            <p className="text-label text-text-muted">{t.editing(leaf.name)}</p>
+          <div className="mt-2 grid gap-2 border-t-(length:--ds-border-width-thick) border-current pt-3">
+            <p className="text-label font-semibold">{t.editing(leaf.name)}</p>
             <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={t.presets}>
               {presets.map((p) => {
                 const value = valueOf(p, mode);
@@ -112,13 +111,13 @@ export function TokenFlow() {
                     aria-label={`${p}, ${formatRatio(contrastRatio(fg, value))}${ok ? "" : ", fails AA"}`}
                     title={p}
                     onClick={() => setLeaf(value)}
-                    className={`relative grid size-8 place-items-center rounded-control border-2 ${
-                      checked ? "border-text-default" : "border-transparent"
+                    className={`relative grid size-8 place-items-center border-2 ${
+                      checked ? "border-current" : "border-transparent"
                     }`}
                   >
-                    <span className="rounded-sm block size-6" style={{ background: value }} />
+                    <span className="block size-6" style={{ background: value }} />
                     {!ok && (
-                      <span className="absolute -top-1 -right-1 grid size-3.5 place-items-center rounded-pill bg-feedback-danger-fg text-surface-default">
+                      <span className="absolute -top-1 -right-1 grid size-3.5 place-items-center rounded-pill bg-surface-inverse text-text-inverse">
                         <Icon name="cross" size={10} strokeWidth={3} />
                       </span>
                     )}
@@ -127,12 +126,12 @@ export function TokenFlow() {
               })}
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <label className="flex items-center gap-2 text-label whitespace-nowrap text-text-muted">
+              <label className="flex items-center gap-2 text-label whitespace-nowrap">
                 <input
                   type="color"
                   value={leafValue}
                   onChange={(e) => setLeaf(e.target.value)}
-                  className="h-8 w-10 cursor-pointer rounded-control border border-border-default bg-surface-default p-0.5"
+                  className="h-8 w-10 cursor-pointer border-2 border-current bg-surface-default p-0.5"
                 />
                 {t.pickColor}
               </label>
@@ -168,14 +167,14 @@ export function TokenFlow() {
           ))}
         </TierColumn>
         <Arrow />
-        <li className="grid content-start gap-3 rounded-card border border-border-default p-4">
-          <p className="text-label font-semibold">{t.result}</p>
+        <li className="panel grid content-start gap-3">
+          <p className="font-semibold">{t.result}</p>
           <DsScope
             data-own-brand
             theme={activeTheme}
             brand={brand}
             overrides={scopeOverrides}
-            className="grid place-items-center gap-4 rounded-control border border-border-subtle p-6"
+            className="grid place-items-center gap-4 p-6"
             aria-label={t.previewLabel}
             role="group"
           >
@@ -191,13 +190,13 @@ export function TokenFlow() {
               {t.link}
             </span>
           </DsScope>
-          <p className="text-label text-text-muted">{t.inspectHint}</p>
+          <p className="text-label">{t.inspectHint}</p>
         </li>
       </ol>
 
-      <div className="grid gap-3 lg:grid-cols-2">
-        <p className="flex items-start gap-2 text-label">
-          <Icon name="info" size={18} className="mt-0.5 shrink-0 text-text-muted" />
+      <div className="grid gap-3 lg:grid-cols-2 lg:gap-(--ds-space-gutter)">
+        <p className="feedback-line font-normal">
+          <Icon name="info" size={18} className="mt-0.5 shrink-0" />
           {t.blastRadius(blast.semantic, blast.component)}
         </p>
         <AnimatePresence mode="wait" initial={false}>
@@ -207,15 +206,11 @@ export function TokenFlow() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={fade}
-            className={`flex items-start gap-2 rounded-card border p-3 text-label ${
-              passes
-                ? "border-feedback-success-border bg-feedback-success-bg text-feedback-success-fg"
-                : "border-feedback-danger-border bg-feedback-danger-bg text-feedback-danger-fg"
-            }`}
+            className="feedback-line font-normal"
           >
             <Icon name={passes ? "check" : "cross"} size={18} className="mt-0.5 shrink-0" />
             <span>
-              <span className="font-medium">{t.contrast}: </span>
+              <span className="font-semibold">{t.contrast}: </span>
               {passes ? t.contrastPass(formatRatio(ratio)) : t.contrastFail(formatRatio(ratio))}
             </span>
           </motion.p>
@@ -237,14 +232,11 @@ function TierColumn({
   children: ReactNode;
 }) {
   return (
-    <li
-      className={`grid content-start gap-3 rounded-card border-2 bg-surface-default p-4 ${tierBorder[tier]}`}
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <TierTag tier={tier} />
-        <span className="text-label text-text-muted">{question}</span>
+    <li data-tier={tier} className="panel grid content-start gap-3">
+      <div className="grid gap-0.5">
+        <p className="font-semibold">{label}</p>
+        <p className="text-label">{question}</p>
       </div>
-      <span className="sr-only">{label}</span>
       {children}
     </li>
   );
@@ -264,14 +256,14 @@ function TokenRow({
   return (
     <div className="grid gap-1">
       <code className="token-name font-medium">{token.name}</code>
-      <span className="flex items-center gap-2 font-mono text-label text-text-muted">
+      <span className="flex items-center gap-2 font-mono text-label">
         <motion.span
           key={value}
           initial={{ scale: 0.6, opacity: 0.4 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={springs.snappy}
           aria-hidden
-          className="rounded-sm size-4 shrink-0 border border-border-default"
+          className="size-4 shrink-0 border border-current"
           style={{ background: value }}
         />
         {ref ? <span className="truncate">→ {ref}</span> : <span>{value}</span>}
@@ -282,7 +274,7 @@ function TokenRow({
 
 function Arrow() {
   return (
-    <li aria-hidden className="grid place-items-center text-wayfinding-annotation-strong">
+    <li aria-hidden className="grid place-items-center">
       <Icon name="arrowRight" className="hidden lg:block" />
       <Icon name="arrowDown" className="lg:hidden" />
     </li>
@@ -302,12 +294,12 @@ function Segmented({
 }) {
   return (
     <fieldset className="flex items-center gap-3">
-      <legend className="float-left mr-3 text-label font-semibold">{legend}</legend>
-      <div className="inline-flex rounded-control border border-border-default p-0.5">
+      <legend className="float-left mr-3 font-semibold">{legend}</legend>
+      <div className="inline-flex rounded-pill border-2 border-current p-0.5">
         {options.map(([v, label]) => (
           <label
             key={v}
-            className="rounded-sm cursor-pointer px-3 py-1.5 text-label font-medium has-checked:bg-surface-inverse has-checked:text-text-inverse has-focus-visible:outline-2 has-focus-visible:outline-focus-ring"
+            className="cursor-pointer rounded-pill px-3 py-1.5 text-label font-semibold has-checked:bg-surface-inverse has-checked:text-text-inverse has-focus-visible:outline-2 has-focus-visible:outline-focus-ring"
           >
             <input
               type="radio"
