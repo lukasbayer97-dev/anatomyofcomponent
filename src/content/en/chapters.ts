@@ -354,9 +354,7 @@ export const chapters: Chapter[] = [
       },
       card: { title: "Governance", summary: "3 requests: 1 accepted, 1 adapted, 1 kept local." },
     },
-    flags: [
-      "Decided provisionally: each request has its own ideal (purple button: keep local, date range picker: accept, editable cells: adapt), a defensible second choice earns half credit. Please confirm the three requests and their answers.",
-    ],
+    flags: [],
   },
   {
     id: "outro",
