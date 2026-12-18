@@ -94,7 +94,7 @@ const STAGES: Record<ChapterId, () => ReactNode> = {
       <Button className="ds-button--secondary absolute -translate-x-14 -translate-y-9 -rotate-6 !rounded-control">
         {t.mess[0]}
       </Button>
-      <Button className="ds-button--tertiary absolute translate-x-16 translate-y-10 rotate-3 underline">
+      <Button className="ds-button--ghost absolute translate-x-16 translate-y-10 rotate-3 underline">
         {t.mess[1]}
       </Button>
       <Button className="!px-6 !py-3 text-body">{t.mess[2]}</Button>

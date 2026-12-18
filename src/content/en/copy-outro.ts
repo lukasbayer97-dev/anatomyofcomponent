@@ -27,7 +27,7 @@ export const outroCopy = {
         ? undefined
         : `${s.variantsBefore ?? 14} found, ${s.variantsAfter} kept: ${
             s.variantsAfter === 4
-              ? "primary, secondary, tertiary, destructive"
+              ? "primary, secondary, ghost, destructive"
               : "primary, secondary, destructive"
           }.`,
     "on-the-grid": (s: Stats) =>
@@ -49,7 +49,7 @@ export const outroCopy = {
     "assemble-it": (s: Stats) =>
       s.mistakes === undefined
         ? undefined
-        : `Label, input, hint and error wired, and an error that says how to fix it${
+        : `Label, description, input and error status wired, and an error that says how to fix it${
             s.mistakes ? `, ${s.mistakes} ${s.mistakes === 1 ? "move" : "moves"} corrected` : ""
           }.`,
     "german-stress-test": (s: Stats) =>

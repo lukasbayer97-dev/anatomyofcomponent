@@ -20,11 +20,11 @@ import { springs } from "@/motion/springs";
 import { acceptedGroups, messyButtons, solutionGroup, type GroupId, type MessyButton } from "./mess-data";
 
 const t = content.copy.audit;
-const GROUPS: GroupId[] = ["primary", "secondary", "tertiary", "destructive"];
+const GROUPS: GroupId[] = ["primary", "secondary", "ghost", "destructive"];
 const VARIANT: Record<GroupId, ButtonVariant> = {
   primary: "primary",
   secondary: "secondary",
-  tertiary: "tertiary",
+  ghost: "ghost",
   destructive: "destructive",
 };
 const byId = Object.fromEntries(messyButtons.map((b) => [b.id, b])) as Record<string, MessyButton>;

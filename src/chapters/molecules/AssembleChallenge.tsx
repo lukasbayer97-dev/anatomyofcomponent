@@ -1,5 +1,8 @@
 "use client";
 
+import { TextInput } from "@astryxdesign/core/TextInput";
+import { AstryxScope } from "@/components/astryx/AstryxRoot";
+
 import {
   DndContext,
   PointerSensor,
@@ -12,7 +15,6 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { content } from "@/content";
 import type { ChallengeProps } from "@/game/contract";
-import { DsScope } from "@/components/specimen/DsScope";
 import { Icon } from "@/components/Icon";
 
 const t = content.copy.molecules;
@@ -89,6 +91,7 @@ export function AssembleChallenge({
   };
 
   const pile = PILE.filter((p) => !placed.includes(p));
+  const [value, setValue] = useState<string>(t.parts.input.sample);
   const errorText = t.messages.find((m) => m.id === (message ?? t.best))!.text;
 
   return (
@@ -142,34 +145,18 @@ export function AssembleChallenge({
             <h4 id="mol-wiring" className="font-semibold">
               {t.wiringHeading}
             </h4>
-            <DsScope
-              theme="light"
-              brand="cobalt"
-              className="grid gap-2 border-2 border-text-default p-6"
-              aria-label={t.fieldLabel}
-              role="group"
-            >
-              <label htmlFor="mol-order" className="text-label font-semibold">
-                {t.parts.label.sample}
-              </label>
-              <input
-                id="mol-order"
-                defaultValue={t.parts.input.sample}
-                aria-describedby="mol-hint mol-error"
-                aria-invalid
-                className="rounded-control border-2 border-feedback-danger-fg bg-surface-default px-3 py-2 font-mono"
-              />
-              <p id="mol-hint" className="text-label text-text-muted">
-                {t.parts.hint.sample}
-              </p>
-              <p
-                id="mol-error"
-                className="flex items-start gap-1.5 text-label font-medium text-feedback-danger-fg"
-              >
-                <Icon name="info" size={16} className="mt-0.5 shrink-0" />
-                {errorText}
-              </p>
-            </DsScope>
+            <div aria-label={t.fieldLabel} role="group" className="border-2 border-text-default p-6">
+              <AstryxScope mode="light">
+                <TextInput
+                  label={t.parts.label.sample}
+                  description={t.parts.hint.sample}
+                  value={value}
+                  onChange={(v) => setValue(v)}
+                  status={{ type: "error", message: errorText }}
+                  statusVariant="detached"
+                />
+              </AstryxScope>
+            </div>
             <ul className="grid gap-2">
               {t.wiring.map((w) => (
                 <li key={w.attr} className="grid gap-0.5 border-l-4 border-text-default pl-3">

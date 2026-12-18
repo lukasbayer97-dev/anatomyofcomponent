@@ -5,3 +5,4 @@ src/styles/generated
 src/tokens/generated
 .agents/
 skills-lock.json
+src/astryx-themes.ts

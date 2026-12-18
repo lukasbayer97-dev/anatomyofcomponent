@@ -56,11 +56,11 @@ export const chapters: Chapter[] = [
       title: "Merge the mess",
       goal: "Sort the 14 buttons from one product by what they're for. Each group then merges into a single variant.",
       interaction:
-        "Drag each button into Primary, Secondary, Tertiary or Destructive. A live counter shows '14 variants → n'. When every button is sorted, each group collapses into one system variant.",
+        "Drag each button into Primary, Secondary, Ghost or Destructive. A live counter shows '14 variants → n'. When every button is sorted, each group collapses into one system variant.",
       keyboard:
         "Select a button with Tab and Enter (or a click), then press 'Move here' on a group. Dragging is never required.",
       success:
-        "Each placement explains which differences were intentional and which were accidental. A wrong group says why and leaves the button where it was. Low-emphasis buttons may go to Secondary or Tertiary: 3 or 4 variants are both valid.",
+        "Each placement explains which differences were intentional and which were accidental. A wrong group says why and leaves the button where it was. Low-emphasis buttons may go to Secondary or Ghost: 3 or 4 variants are both valid.",
       solution:
         "Sorts every remaining button into the leanest set (Primary, Secondary, Destructive) and merges them.",
       explanation:
@@ -71,7 +71,7 @@ export const chapters: Chapter[] = [
       card: { title: "Button inventory", summary: "14 found, 3 kept: primary, secondary, destructive." },
     },
     flags: [
-      "The challenge accepts 3 or 4 variants (low-emphasis buttons can be Secondary or Tertiary), as recommended in the README. If you want 3 to be the only right answer, change acceptedGroups in chapters/audit/mess-data.ts.",
+      "The challenge accepts 3 or 4 variants (low-emphasis buttons can be Secondary or Ghost), as recommended in the README. If you want 3 to be the only right answer, change acceptedGroups in chapters/audit/mess-data.ts.",
     ],
   },
   {
@@ -220,7 +220,7 @@ export const chapters: Chapter[] = [
       title: "Assemble it",
       goal: "Put the parts of a text field together in the right structure, then choose the most helpful error message.",
       interaction:
-        "Drag label, input, helper text and error text into slots. The assembled field shows its accessibility wiring (label for, aria-describedby) as annotation lines. Then pick one of three error messages.",
+        "Drag label, description, input and error status into slots, in the order of Astryx’s Field. The assembled field shows its accessibility wiring (label for, aria-describedby) as annotation lines. Then pick one of three error messages.",
       keyboard:
         "Each part has 'Place in slot…' buttons; slots are listed in order. The error messages are a radio group.",
       success:
@@ -233,7 +233,7 @@ export const chapters: Chapter[] = [
       },
       card: {
         title: "Text field contract",
-        summary: "Label, input, hint, error: each wired, each with one job.",
+        summary: "Label, description, input, error status: each wired, each with one job.",
       },
     },
   },

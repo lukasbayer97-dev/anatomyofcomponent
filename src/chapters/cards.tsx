@@ -12,7 +12,7 @@ export const cardVisuals: Partial<Record<string, ComponentType<{ record?: Challe
     const after = record?.stats?.variantsAfter ?? 3;
     const variants: ButtonVariant[] =
       after === 4
-        ? ["primary", "secondary", "tertiary", "destructive"]
+        ? ["primary", "secondary", "ghost", "destructive"]
         : ["primary", "secondary", "destructive"];
     return (
       <div className="grid gap-3">

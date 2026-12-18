@@ -1,7 +1,7 @@
 /** Chapter 8 interactive copy: "Governance call". */
 export const livingCopy = {
   intro:
-    "Three requests arrive in the system team's inbox this week. Decide each one. The gauges show what your calls do to consistency (does the product still look and work like one thing?) and adoption (do teams still want to use the system?).",
+    "Three requests arrive in the system team's inbox this week (in Astryx, teams file them with the gap-report command). Decide each one. The gauges show what your calls do to consistency (does the product still look and work like one thing?) and adoption (do teams still want to use the system?).",
   gauges: { consistency: "Consistency", adoption: "Adoption" },
   gaugeValue: (name: string, v: number) => `${name} ${v} of 100`,
   decisions: { accept: "Accept", adapt: "Adapt", reject: "Keep local" },

@@ -85,9 +85,9 @@
         "$value": "{color.border.strong}"
       }
     },
-    "tertiary": {
+    "ghost": {
       "$type": "color",
-      "$description": "Tertiary: low-emphasis actions. No container until hovered.",
+      "$description": "Ghost: low-emphasis actions. No container until hovered.",
       "fg": {
         "$value": "{color.action.primary}"
       },

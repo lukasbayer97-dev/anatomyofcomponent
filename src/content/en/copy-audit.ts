@@ -2,7 +2,7 @@
 export const auditCopy = {
   boardLabel: "Audit board: every button found in the product",
   boardHint:
-    "Drag a button into the group it belongs to. Or select it (click, or Tab and Enter), then choose a group.",
+    "Drag a button into the group it belongs to. Or select it (click, or Tab and Enter), then choose a group. The four groups are the four variants of Astryx’s Button.",
   foundOn: (screen: string) => `found on: ${screen}`,
   counter: (n: number) => `${n} ${n === 1 ? "variant" : "variants"}`,
   counterFrom: "14 variants",
@@ -10,7 +10,7 @@ export const auditCopy = {
   groups: {
     primary: { name: "Primary", rule: "The one main action on a screen." },
     secondary: { name: "Secondary", rule: "The alternative next to a primary action." },
-    tertiary: { name: "Tertiary", rule: "Low emphasis. Optional: only if a third level is needed." },
+    ghost: { name: "Ghost", rule: "Low emphasis, no fill. Optional: only if a third level is needed." },
     destructive: { name: "Destructive", rule: "Deletes or can't be undone." },
   },
   moveHere: "Move here",
@@ -28,7 +28,7 @@ export const auditCopy = {
         : `${mistakes} ${mistakes === 1 ? "button needed" : "buttons needed"} a second look.`
     } ${
       n === 4
-        ? "You kept a tertiary level: worth it if the product really has three levels of emphasis."
+        ? "You kept a ghost variant: worth it if the product really has three levels of emphasis."
         : "Three variants, with low-emphasis actions as secondary: the leanest set that still covers every case."
     }`,
   solutionResult:

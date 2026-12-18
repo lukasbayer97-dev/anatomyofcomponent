@@ -1,7 +1,7 @@
 /** Chapter 7 interactive copy: "Build with what you have". */
 export const templatesCopy = {
   intro:
-    "A list page for purchase orders. Fill every region of the template. Each one can come from the system, or from something quicker that's already lying around.",
+    "A list page for purchase orders, laid out like Astryx’s “Table - Filtering” page template. Fill every region. Each one can come from the system, or from something quicker that's already lying around.",
   regionsHeading: "Regions",
   pageLabel: "Page preview",
   coverageLabel: "System coverage",
@@ -16,9 +16,9 @@ export const templatesCopy = {
       options: [
         {
           id: "system",
-          label: "App bar",
+          label: "LayoutHeader",
           system: true,
-          why: "The app bar knows the navigation, the user menu and both themes. Free.",
+          why: "The system’s page header knows the navigation, the user menu and both themes. Free.",
         },
         {
           id: "oneoff",
@@ -34,7 +34,7 @@ export const templatesCopy = {
       options: [
         {
           id: "system",
-          label: "Filter dialog",
+          label: "Dialog: the filter dialog",
           system: true,
           why: "The dialog you stress-tested in German, keyboard and all.",
         },
@@ -52,7 +52,7 @@ export const templatesCopy = {
       options: [
         {
           id: "system",
-          label: "Data table",
+          label: "Table",
           system: true,
           why: "Sorting, empty states, dark mode and density come with it.",
         },
@@ -70,7 +70,7 @@ export const templatesCopy = {
       options: [
         {
           id: "system",
-          label: "Button, primary",
+          label: "Button, variant primary",
           system: true,
           why: "The button from chapter 4: every state defined, every theme tested.",
         },
@@ -107,5 +107,5 @@ export const templatesCopy = {
       ? "Every region comes from the system: 100% coverage. When the system changes, this page changes with it."
       : `${pct}% coverage. Each one-off is a decision someone will have to maintain by hand, and a signal: what did the system not offer?`,
   solutionResult:
-    "App bar, filter dialog, data table, primary button and pagination: the whole page from the system, 100% coverage.",
+    "LayoutHeader, the filter Dialog, Table, a primary Button and Pagination: the whole page from the system, 100% coverage.",
 } as const;

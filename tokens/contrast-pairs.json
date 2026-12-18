@@ -82,13 +82,13 @@
       "kind": "ui"
     },
     {
-      "fg": "button-tertiary-fg",
+      "fg": "button-ghost-fg",
       "bg": "color-surface-default",
       "kind": "text"
     },
     {
-      "fg": "button-tertiary-fg",
-      "bg": "button-tertiary-bg-hover",
+      "fg": "button-ghost-fg",
+      "bg": "button-ghost-bg-hover",
       "kind": "text"
     },
     {

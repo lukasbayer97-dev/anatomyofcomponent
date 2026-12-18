@@ -41,11 +41,11 @@
     --_border: var(--ds-button-secondary-border);
     --_shadow: none;
   }
-  .ds-button--tertiary {
+  .ds-button--ghost {
     --_bg: transparent;
-    --_bg-hover: var(--ds-button-tertiary-bg-hover);
-    --_bg-active: var(--ds-button-tertiary-bg-hover);
-    --_fg: var(--ds-button-tertiary-fg);
+    --_bg-hover: var(--ds-button-ghost-bg-hover);
+    --_bg-active: var(--ds-button-ghost-bg-hover);
+    --_fg: var(--ds-button-ghost-fg);
     --_shadow: none;
   }
   .ds-button--destructive {
@@ -443,8 +443,8 @@
   --ds-button-secondary-bg-hover: var(--accent-subtle);
   --ds-button-secondary-border: var(--fg);
   --ds-button-secondary-fg: var(--fg);
-  --ds-button-tertiary-fg: var(--fg);
-  --ds-button-tertiary-bg-hover: var(--accent-subtle);
+  --ds-button-ghost-fg: var(--fg);
+  --ds-button-ghost-bg-hover: var(--accent-subtle);
 }
 .chapter-section .ds-scope[data-theme="light"]:not([data-own-brand]) {
   --ds-button-bg-default: var(--ds-color-ink);
@@ -455,8 +455,8 @@
   --ds-button-secondary-bg-hover: transparent;
   --ds-button-secondary-border: var(--ds-color-ink);
   --ds-button-secondary-fg: var(--ds-color-ink);
-  --ds-button-tertiary-fg: var(--ds-color-ink);
-  --ds-button-tertiary-bg-hover: transparent;
+  --ds-button-ghost-fg: var(--ds-color-ink);
+  --ds-button-ghost-bg-hover: transparent;
 }
 
 /*
@@ -477,8 +477,8 @@
   --ds-button-secondary-bg-hover: var(--ds-color-neutral-100);
   --ds-button-secondary-border: var(--ds-color-ink);
   --ds-button-secondary-fg: var(--ds-color-ink);
-  --ds-button-tertiary-fg: var(--ds-color-ink);
-  --ds-button-tertiary-bg-hover: var(--ds-color-neutral-100);
+  --ds-button-ghost-fg: var(--ds-color-ink);
+  --ds-button-ghost-bg-hover: var(--ds-color-neutral-100);
 }
 [data-theme="dark"] .challenge-band,
 .challenge-band .ds-scope[data-theme="dark"]:not([data-own-brand]) {
@@ -486,16 +486,16 @@
   --ds-button-secondary-bg-hover: var(--ds-color-neutral-900);
   --ds-button-secondary-border: var(--ds-color-white);
   --ds-button-secondary-fg: var(--ds-color-white);
-  --ds-button-tertiary-fg: var(--ds-color-white);
-  --ds-button-tertiary-bg-hover: var(--ds-color-neutral-900);
+  --ds-button-ghost-fg: var(--ds-color-white);
+  --ds-button-ghost-bg-hover: var(--ds-color-neutral-900);
 }
 .challenge-band .ds-scope[data-theme="light"]:not([data-own-brand]) {
   --ds-button-focus-ring-color: var(--ds-color-ink);
   --ds-button-secondary-bg-hover: var(--ds-color-neutral-100);
   --ds-button-secondary-border: var(--ds-color-ink);
   --ds-button-secondary-fg: var(--ds-color-ink);
-  --ds-button-tertiary-fg: var(--ds-color-ink);
-  --ds-button-tertiary-bg-hover: var(--ds-color-neutral-100);
+  --ds-button-ghost-fg: var(--ds-color-ink);
+  --ds-button-ghost-bg-hover: var(--ds-color-neutral-100);
 }
 
 /*

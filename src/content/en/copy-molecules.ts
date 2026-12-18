@@ -2,20 +2,20 @@
 export const moleculesCopy = {
   partsHeading: "1. Put the field together",
   partsIntro:
-    "Four atoms, four slots. Drag a part onto its slot, or select it and choose “Place here”. The order is how a screen reader and a scanning eye meet the field.",
+    "Four atoms, four slots, after Astryx’s Field: label, description, input, status. Drag a part onto its slot, or select it and choose “Place here”. The order is how a screen reader and a scanning eye meet the field.",
   partsLabel: "Parts",
   slotsLabel: "Text field slots",
   slots: [
     { id: "label", name: "1. Names the field" },
-    { id: "input", name: "2. Takes the value" },
-    { id: "hint", name: "3. Helps before you type" },
+    { id: "hint", name: "2. Helps before you type" },
+    { id: "input", name: "3. Takes the value" },
     { id: "error", name: "4. Explains what went wrong" },
   ],
   parts: {
     label: { name: "Label", sample: "Order number" },
     input: { name: "Input", sample: "4001234" },
-    hint: { name: "Hint", sample: "8 digits, printed on the invoice" },
-    error: { name: "Error message", sample: "(chosen in step 2)" },
+    hint: { name: "Description", sample: "8 digits, printed on the invoice" },
+    error: { name: "Error status", sample: "(chosen in step 2)" },
   },
   placeHere: "Place here",
   placeHereLabel: (part: string, slot: string) => `Place ${part} in slot ${slot}`,
@@ -23,8 +23,8 @@ export const moleculesCopy = {
   placed: {
     label:
       "The label goes first and stays visible: a placeholder that disappears while you type is not a label.",
-    input: "The input sits right under its label, so the two read as one thing.",
-    hint: "The hint comes before anyone gets it wrong, and is read out with the input.",
+    input: "The input follows its description, close enough to the label that the three read as one thing.",
+    hint: "The description sits between label and input, where it is read before anyone types, and is read out with the input.",
     error: "The error sits where the eye already is, under the input, and is read out with it too.",
   },
   wrongSlot: (part: string, slot: string) =>
@@ -41,7 +41,7 @@ export const moleculesCopy = {
       from: "input",
       to: "hint",
       attr: "aria-describedby",
-      why: "the hint is read when the input gets focus",
+      why: "the description is read when the input gets focus",
     },
     {
       from: "input",
@@ -72,9 +72,9 @@ export const moleculesCopy = {
   best: "helpful",
   fieldLabel: "Assembled text field preview",
   done: (mistakes: number) =>
-    `The molecule is wired: label, input, hint and error each do one job and announce themselves together.${
+    `The molecule is wired: label, description, input and error status each do one job and announce themselves together.${
       mistakes === 0 ? "" : ` ${mistakes} ${mistakes === 1 ? "move" : "moves"} corrected on the way.`
     }`,
   solutionResult:
-    "Label, input, hint, error, in that order, wired with for/id and aria-describedby, and the error says how to fix it.",
+    "Label, description, input, error status, in that order (Astryx’s Field), wired with for/id and aria-describedby, and the error says how to fix it.",
 } as const;

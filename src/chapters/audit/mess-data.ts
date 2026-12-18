@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 
 /** What a button is for. This, not how it looks, decides its group. */
 export type Intent = "primary" | "secondary" | "ghost" | "destructive";
-export type GroupId = "primary" | "secondary" | "tertiary" | "destructive";
+export type GroupId = "primary" | "secondary" | "ghost" | "destructive";
 
 export interface MessyButton {
   id: string;
@@ -224,7 +224,7 @@ export const messyButtons: MessyButton[] = [
       fontSize: 15,
     },
     reason:
-      "Low emphasis. It can be a secondary button, or a tertiary (text) variant if the product needs a third level. Both are defensible.",
+      "Low emphasis. It can be a secondary button, or a ghost (text) variant if the product needs a third level. Both are defensible.",
   },
   {
     id: "b12",
@@ -243,7 +243,7 @@ export const messyButtons: MessyButton[] = [
       textDecoration: "underline",
     },
     reason:
-      "Low emphasis, and an underline that makes it look like a link. Secondary or tertiary, but it should look like a button.",
+      "Low emphasis, and an underline that makes it look like a link. Secondary or ghost, but it should look like a button.",
   },
   {
     id: "b13",
@@ -288,7 +288,7 @@ export const messyButtons: MessyButton[] = [
 export const acceptedGroups: Record<Intent, GroupId[]> = {
   primary: ["primary"],
   secondary: ["secondary"],
-  ghost: ["secondary", "tertiary"],
+  ghost: ["secondary", "ghost"],
   destructive: ["destructive"],
 };
 

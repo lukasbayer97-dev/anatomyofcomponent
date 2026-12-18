@@ -2,7 +2,7 @@
 export const atomsCopy = {
   liveHeading: "1. Try the real button",
   liveIntro:
-    "This is the button from the matrix, live. Hover it, Tab to it, press it, switch it to disabled or loading. One of its states is broken in the system.",
+    "This is the button from the matrix, live. Hover it, Tab to it, press it, switch it to disabled or loading (Astryx’s Button calls these isDisabled and isLoading; loading stays focusable). One of its states is broken in the system.",
   liveLabel: "Save changes",
   loadingLabel: "Saving",
   disabledToggle: "Disabled",

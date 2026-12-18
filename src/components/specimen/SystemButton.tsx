@@ -3,7 +3,7 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 
 export type ForcedState = "hover" | "active" | "focus";
-export type ButtonVariant = "primary" | "secondary" | "tertiary" | "destructive";
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "destructive";
 
 interface SystemButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   icon?: ReactNode;
