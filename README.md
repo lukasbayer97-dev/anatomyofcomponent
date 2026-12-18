@@ -144,7 +144,7 @@ These change the story, scope, game balance or visual direction, so I haven't de
 
 18. **Astryx as the system in the story (Dec 2026).** The exercises now use Astryx's real names, variants and anatomy, and chapter 5 renders a real Astryx TextInput. Variant "tertiary" is renamed "ghost" everywhere (tokens included), and the molecule's correct order is now label, description, input, status (Astryx puts the description before the input). Open: the specimen button is still our own `.ds-button`, so the token chapter can rebrand it; replacing it with Astryx's Button would mean theming Astryx per chapter and rebuilding the rebrand exercise on `defineTheme`. Worth it? Also: `npx astryx doctor --built .` passes with no failures, but warns that the portfolio chrome itself is hand-built (about 1,300 places: raw elements and class names instead of Astryx components). That is by design today, since the chrome follows the 8B and Storytel visual language; rebuilding the chrome on Astryx Layout, Button and Link would make the site itself a proof of the system, at the cost of that look.
 
-19. **Scope on the contents page (Dec 2026).** The contents now says in plain words what this is, who it's for and how to read it (`scope` in `src/content/en/copy-splash.ts`). Open: the audience line ("Designers, developers and product people who work with a design system, or are about to, and anyone who wants to see how I think about one") is my wording of your audience; please confirm or rewrite it.
+19. **Scope on the contents page, confirmed (Lukas, Dec 2026).** The contents says in plain words what this is, who it's for and how to read it (`scope` in `src/content/en/copy-splash.ts`); the audience wording is confirmed.
 
 ## Credits
 
