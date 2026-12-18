@@ -84,8 +84,9 @@ export function CubeStage() {
     const places: CubePlace[] = ["stage", ...content.chapters.map((c) => c.id)];
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    // The light inside each place's cube: the chapter's own colour, from deep to white. The home page and
-    // the outro, where the cube is the whole system, carry four chapters' colours at once.
+    // The light inside each place's cube: the chapter's own colour, from deep to white. The home page's block
+    // is plain white glass with white light; the outro's, where the cube is the whole system, carries four
+    // chapters' colours at once.
     let looks = new Map<CubePlace, Look>();
     const readLooks = () => {
       const swatch = (id: string) => {
@@ -99,9 +100,21 @@ export function CubeStage() {
         glow: 1.55,
         clarity: 0.78,
       };
+      const white: Look = {
+        light: [
+          [0.86, 0.87, 0.9],
+          [0.93, 0.94, 0.96],
+          [1, 1, 1],
+          [1, 1, 1],
+        ],
+        glass: [0.98, 0.98, 0.99],
+        glow: 1.9,
+        clarity: 0.6,
+      };
       looks = new Map(
         places.map((id) => {
-          if (id === "stage" || id === "outro") return [id, system];
+          if (id === "stage") return [id, white];
+          if (id === "outro") return [id, system];
           const s = swatch(id);
           return [
             id,
