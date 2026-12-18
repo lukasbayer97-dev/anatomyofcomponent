@@ -22,7 +22,7 @@ export function OverviewSection() {
         <header className="group relative isolate grid grid-cols-[minmax(0,1fr)] gap-(--ds-space-gutter) pt-[10svh] lg:grid-cols-3 lg:items-end">
           <ChapterShape
             id="overview"
-            className="chapter-shape absolute top-0 right-0 -z-10 w-[min(26%,14rem,24svh)]"
+            className="chapter-shape absolute top-0 right-0 -z-10 w-[min(22%,12rem,17svh)]"
           />
           <div className="grid gap-5 lg:col-span-2">
             <p className="text-heading font-semibold">{copy.contentsLabel}</p>

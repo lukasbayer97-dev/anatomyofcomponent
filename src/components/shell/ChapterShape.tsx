@@ -1,44 +1,116 @@
 import type { SectionId } from "./accent";
 
 /**
- * One monolithic cut-out shape per chapter, in the spirit of a category system: the chapter's colour tile
- * carries its own shape, so a chapter can be recognised by colour and silhouette. Shapes are hand-cut
- * (slightly uneven edges on purpose) and loosely say what the chapter is about. Purely decorative.
- * Drawn in currentColor on a 200 × 200 box, so they take the tile's on-field colour.
+ * One abstract cut-out shape per chapter, read as a family: the atomic design ladder drawn in rectangles.
+ * The unit is the atom, a rounded square ring around a square nucleus; chapters combine it the way the
+ * story does (one atom, three bonded, a grid of them, a grid in a frame, the frame in versions). The
+ * earlier chapters are the raw material: a loose button, mismatched blocks, the spacing scale, the token
+ * chain. Purely decorative (aria-hidden). Drawn in currentColor on a 200 × 200 box as one even-odd path,
+ * so nested shapes alternate between filled and cut out.
  */
+
+/** A rounded rectangle as a path. */
+const rr = (x: number, y: number, w: number, h: number, r: number) => {
+  const k = Math.min(r, w / 2, h / 2);
+  if (k === 0) return `M${x} ${y}H${x + w}V${y + h}H${x}Z`;
+  const arc = (ex: number, ey: number) => `A${k} ${k} 0 0 1 ${ex} ${ey}`;
+  return `M${x + k} ${y}H${x + w - k}${arc(x + w, y + k)}V${y + h - k}${arc(x + w - k, y + h)}H${x + k}${arc(x, y + h - k)}V${y + k}${arc(x + k, y)}Z`;
+};
+
+/** A sharp rectangle turned a few degrees around its centre: something placed off-true. */
+const tilted = (cx: number, cy: number, w: number, h: number, deg: number) => {
+  const a = (deg * Math.PI) / 180;
+  const corners = [
+    [-w / 2, -h / 2],
+    [w / 2, -h / 2],
+    [w / 2, h / 2],
+    [-w / 2, h / 2],
+  ];
+  const pts = corners.map(([x, y]) => {
+    const px = cx + x * Math.cos(a) - y * Math.sin(a);
+    const py = cy + x * Math.sin(a) + y * Math.cos(a);
+    return `${px.toFixed(1)} ${py.toFixed(1)}`;
+  });
+  return `M${pts.join("L")}Z`;
+};
+
+/** The atom: a rounded square ring around a square nucleus. */
+const atom = (x: number, y: number, s: number) =>
+  rr(x, y, s, s, s * 0.26) +
+  rr(x + s * 0.18, y + s * 0.18, s * 0.64, s * 0.64, s * 0.16) +
+  rr(x + s * 0.34, y + s * 0.34, s * 0.32, s * 0.32, s * 0.08);
+
+/** A template in miniature: a frame with a header bar and a content block. */
+const page = (x: number, y: number, s: number) =>
+  rr(x, y, s, s, s * 0.16) +
+  rr(x + s * 0.1, y + s * 0.1, s * 0.8, s * 0.8, s * 0.08) +
+  rr(x + s * 0.2, y + s * 0.2, s * 0.6, s * 0.14, s * 0.05) +
+  rr(x + s * 0.2, y + s * 0.42, s * 0.6, s * 0.38, s * 0.06);
+
+const grid = (rows: number, cols: number, cell: (row: number, col: number) => string) =>
+  Array.from({ length: rows }, (_, row) =>
+    Array.from({ length: cols }, (_, col) => cell(row, col)).join(""),
+  ).join("");
+
 const SHAPES: Record<SectionId, string> = {
-  // Uneven slabs stacked like lines in a table of contents.
-  overview:
-    "M10 18l150 4-2 30-148-2zM12 64l108 2-1 30-107-1zM10 110l170-3 2 32-172 2zM14 156l84 2-2 30-82-2z",
-  // A fat slab with a notch: the button before anyone decided anything.
-  intro:
-    "M18 62c2-16 14-24 34-25l98-3c20 0 33 9 34 27l2 74c0 19-12 29-31 30l-41 1c-8 0-12-4-14-11-2-7-6-10-12-10s-10 3-12 10c-2 7-6 11-14 11l-15-1c-19-1-29-12-30-30z",
-  // Mismatched blocks stacked off-true: fourteen buttons that should be one.
+  // The ladder at a glance: one block becomes two, three, four.
+  overview: grid(4, 4, (row, col) => (col <= row ? rr(13 + col * 46, 14 + row * 46, 36, 36, 7) : "")),
+  // Before atoms: a lone button with its label slot, and one loose piece that hasn't bonded yet.
+  intro: rr(12, 78, 148, 60, 30) + rr(42, 102, 76, 12, 6) + rr(168, 46, 20, 20, 5),
+  // Six blocks that should be one: different sizes, radii and angles.
   audit:
-    "M12 30l82-6 2 46-78 5zM104 20l86 4-3 50-82-3zM22 86l64-2 1 40-63 3zM96 82l94 3-2 44-91-2zM10 138l72 3-3 46-70-4zM90 140l100-4 2 48-104 2z",
-  // A staircase on the 4 pt grid.
-  foundations: "M14 186V140h40V98h42V56h42V14h48v172z",
-  // Two masses joined by a narrow neck: a value passed down the chain.
+    rr(12, 22, 76, 34, 17) +
+    rr(104, 14, 84, 44, 3) +
+    tilted(52, 100, 70, 36, -8) +
+    rr(112, 80, 76, 38, 12) +
+    rr(14, 146, 58, 40, 20) +
+    tilted(138, 160, 88, 32, 6),
+  // The spacing scale: square bars stepping up from one baseline.
+  foundations: [16, 28, 44, 68, 100, 148].map((h, i) => rr(14 + i * 30, 186 - h, 22, h, 0)).join(""),
+  // The token chain: a value passed down three tiers, from a plain block to a finished atom.
   tokens:
-    "M60 30c30 0 50 22 50 52 0 9-2 15 4 15s7-6 9-14c5-22 21-36 44-35 18 1 29 16 29 37v40c0 24-15 41-40 41-21 0-34-13-38-32-1-6-3-9-8-9s-6 4-7 10c-5 27-24 45-49 45-27 0-44-20-44-48V82c0-31 20-52 50-52z",
-  // One dense round mass with a bite: the atom.
-  atoms:
-    "M104 16c48 2 82 38 80 86-1 20-8 36-20 50-6-9-15-14-26-13-14 2-22 13-21 27 0 6 3 12 7 16-8 2-16 3-24 2-46-3-80-40-78-86 2-48 37-84 82-82z",
-  // Three rounds fused: atoms that now work together.
+    rr(12, 16, 54, 54, 10) +
+    rr(30, 70, 12, 26, 0) +
+    rr(30, 96, 44, 12, 0) +
+    rr(74, 72, 54, 54, 10) +
+    rr(92, 90, 18, 18, 4) +
+    rr(94, 126, 12, 26, 0) +
+    rr(94, 152, 42, 12, 0) +
+    atom(136, 130, 54),
+  // One atom: the button, decided once.
+  atoms: atom(24, 24, 152),
+  // Three atoms bonded: label, input and hint working as one.
   molecules:
-    "M58 40c24 0 40 15 44 34 9-12 22-19 38-19 27 0 46 20 46 46 0 23-15 40-36 45 4 6 6 12 6 20 0 18-15 31-34 31-17 0-30-10-33-25-7 3-15 5-23 5-31 0-52-22-52-52 0-14 5-26 13-35-7-7-11-17-11-28 0-11 10-22 42-22z",
-  // A wide block with an arch cut out: the dialog that holds the rest.
-  organisms:
-    "M10 34c0-12 8-20 22-20h136c14 0 22 8 22 21v130c0 12-7 19-19 19h-26c-9 0-13-6-13-15v-14c0-22-15-38-34-38s-34 16-34 38v14c0 9-5 15-14 15H31c-14 0-21-7-21-20z",
-  // A tall block with a window: the layout everything slots into.
+    atom(65, 20, 70) +
+    atom(24, 108, 70) +
+    atom(106, 108, 70) +
+    rr(72, 90, 14, 18, 0) +
+    rr(114, 90, 14, 18, 0) +
+    rr(94, 136, 12, 14, 0),
+  // Organisms: a grid of atoms, bonded in rows.
+  organisms: grid(
+    3,
+    3,
+    (row, col) =>
+      atom(10 + col * 63, 10 + row * 63, 54) + (col < 2 ? rr(64 + col * 63, 31 + row * 63, 9, 12, 0) : ""),
+  ),
+  // Templates: atoms placed in a page layout, with a header and a sidebar.
   templates:
-    "M36 8l128 3c10 0 16 6 16 17l-3 152c0 9-6 14-15 14l-126-2c-10 0-16-6-16-16l2-150c0-12 5-18 14-18zM62 44l-1 58 78 2 2-58z",
-  // A leaning, growing form: a system that keeps changing.
-  living:
-    "M24 178c-12-28-6-62 14-88 18-24 44-40 72-60 14-10 26-18 40-20 16-2 28 10 30 26 3 22-6 44-20 64-12 17-18 30-14 48 3 14 0 26-14 30-34 10-74 12-108 0z",
-  // A flag on a pole: done, signed off.
+    rr(8, 8, 184, 184, 28) +
+    rr(22, 22, 156, 156, 16) +
+    rr(34, 39, 132, 20, 6) +
+    rr(34, 70, 30, 91, 6) +
+    grid(2, 2, (row, col) => atom(76 + col * 48, 70 + row * 51, 40)),
+  // The living system: the same page in versions, growing.
+  living: page(2, 118, 36) + page(46, 96, 58) + page(112, 68, 86),
+  // Shipped: the whole page, with the button landed in its slot.
   outro:
-    "M30 12c10 0 16 6 16 16v6c22-12 50-14 76-6 18 6 36 6 56-2 8-3 14 2 14 10v78c0 8-4 13-12 16-22 9-44 10-66 3-24-8-46-6-68 6v47c0 10-6 16-16 16s-16-6-16-16V28c0-10 6-16 16-16z",
+    rr(10, 10, 180, 180, 28) +
+    rr(28, 28, 144, 26, 8) +
+    rr(28, 64, 40, 108, 8) +
+    rr(78, 64, 94, 108, 8) +
+    rr(90, 76, 70, 34, 6) +
+    rr(90, 128, 70, 30, 15),
 };
 
 export function ChapterShape({ id, className = "" }: { id: SectionId; className?: string }) {
