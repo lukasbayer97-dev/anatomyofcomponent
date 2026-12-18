@@ -24,7 +24,7 @@ Rules:
   for spec values. Tiles use `.tile` (radius-tile, space-tile) with gutter gaps; chrome buttons are pills
   (`.ui-control`, `.pill-primary`) with a wipe-in hover. No shadows, blur or gradients; sentence case, nothing uppercase.
 - Second reference, layered on top: ILLO's Storytel visual system (Behance). Square-cornered colour blocks, a black
-  stage for the splash (`color-stage-*`), and one abstract cut-out shape per chapter (`ChapterShape`: the atomic design ladder in rectangles, built from one atom unit), drawn by us,
+  stage for the splash (`color-stage-*`), and one abstract cut-out shape per chapter (`ChapterShape`: square diamonds; one is a component, groups are patterns, framed groups are pages; tones by opacity), drawn by us,
   never traced from theirs. Shapes are decorative (aria-hidden) and only "boil" on hover, never under reduced motion.
 - The specimen button (`.ds-button`) follows each chapter (Lukas, Dec 2026): an ink pill with the chapter colour as
   its label, set unlayered in components.css. Only specimens whose brand is the lesson (`DsScope data-own-brand`,
