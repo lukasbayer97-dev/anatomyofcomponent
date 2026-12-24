@@ -29,7 +29,7 @@ const TILES: ChapterId[] = [
 type Phase = "play" | "leave" | "gone";
 
 /**
- * The entry: "component" and "anatomy" spin in alternating concentric rings over the black stage, a dot grid comes up, and the
+ * The entry: "component" and "anatomy" spin in alternating concentric rings over the black stage, and the
  * rings settle into the page grid as ten chapter tiles that spell the word. The tiles then lift away,
  * left to right, and uncover the home page. The whole timeline is CSS, so it also ends without
  * JavaScript; this component only skips it (any key, click, scroll or the pill), plays it once per
@@ -91,15 +91,6 @@ export function EntryIntro() {
   return (
     <>
       <div aria-hidden className="entry-intro" data-leaving={phase === "leave" || undefined}>
-        <svg className="entry-intro__dots" width="100%" height="100%">
-          <defs>
-            <pattern id="entry-dots" width="24" height="24" patternUnits="userSpaceOnUse">
-              <circle cx="12" cy="12" r="1.6" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#entry-dots)" />
-        </svg>
-
         {/* Each ring is its own layer, so its spin runs on the compositor even while the page loads. */}
         <div className="entry-intro__rings">
           {RINGS.map((r, i) => {
