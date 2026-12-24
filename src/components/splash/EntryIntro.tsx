@@ -7,7 +7,7 @@ import { cssVar } from "@/tokens";
 import type { TokenName } from "@/tokens";
 
 /** Matches the CSS timeline in components.css ("Entry intro"); the overlay is gone after this. */
-const TOTAL_MS = 4000;
+const TOTAL_MS = 4850;
 const LEAVE_MS = 320;
 
 /** Ring radii in the 1000-unit viewBox, inside out. */
@@ -30,8 +30,8 @@ type Phase = "play" | "leave" | "gone";
 
 /**
  * The entry: "component" and "anatomy" spin in alternating concentric rings over the black stage, and the
- * rings settle into the page grid as ten chapter tiles that spell the word. The tiles then lift away,
- * left to right, and uncover the home page. The whole timeline is CSS, so it also ends without
+ * rings settle into the page grid as ten chapter-colour tiles spelling "anatomy ◆ of". Those lift away, left
+ * to right, onto "component ◆" in the colours the other way round, which lifts away to uncover the home page. The whole timeline is CSS, so it also ends without
  * JavaScript; this component only skips it (any key, click, scroll or the pill), plays it once per
  * session, and leaves it out for deep links. Under reduced motion it never shows. Decorative:
  * the home page underneath carries the same title.
@@ -122,34 +122,41 @@ export function EntryIntro() {
           })}
         </div>
 
-        <ol className="entry-intro__grid">
-          {TILES.map((id, n) => {
-            const col = n % 5;
-            const row = Math.floor(n / 5);
-            // Tiles arrive from the centre outwards, the way the rings left them.
-            const fromCentre = Math.abs(col - 2) + row * 0.5;
-            return (
-              <li
-                key={id}
-                className="entry-intro__tile"
-                style={{
-                  background: cssVar(`color-chapter-${id}-swatch` as TokenName),
-                  color: cssVar(`color-chapter-${id}-on-swatch` as TokenName),
-                  ["--d" as string]: fromCentre,
-                  ["--x" as string]: col,
-                }}
-              >
-                {t.letters[n] ? (
-                  <span className="display-type entry-intro__letter">{t.letters[n]}</span>
-                ) : (
-                  <svg className="entry-intro__mark" viewBox="-10 -10 20 20">
-                    <rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" />
-                  </svg>
-                )}
-              </li>
-            );
-          })}
-        </ol>
+        {/* "anatomy ◆ of" first, its tiles in the chapter colours reversed; it lifts away onto "component ◆". */}
+        {t.grids.map((letters, g) => {
+          const colours = g === 0 ? [...TILES].reverse() : TILES;
+          return (
+            <ol key={g} className={`entry-intro__grid entry-intro__grid--${g === 0 ? "first" : "second"}`}>
+              {colours.map((id, n) => {
+                const col = n % 5;
+                const row = Math.floor(n / 5);
+                // Tiles arrive from the centre outwards, the way the rings left them.
+                const fromCentre = Math.abs(col - 2) + row * 0.5;
+                const letter = letters[n];
+                return (
+                  <li
+                    key={id}
+                    className="entry-intro__tile"
+                    style={{
+                      background: cssVar(`color-chapter-${id}-swatch` as TokenName),
+                      color: cssVar(`color-chapter-${id}-on-swatch` as TokenName),
+                      ["--d" as string]: fromCentre,
+                      ["--x" as string]: col,
+                    }}
+                  >
+                    {letter ? (
+                      <span className="display-type entry-intro__letter">{letter}</span>
+                    ) : (
+                      <svg className="entry-intro__mark" viewBox="-10 -10 20 20">
+                        <rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" />
+                      </svg>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          );
+        })}
       </div>
       {phase === "play" && (
         <button type="button" className="ui-control entry-intro__skip" onClick={() => setPhase("gone")}>

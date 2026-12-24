@@ -42,8 +42,8 @@ Rules:
 - Every section is a scroll stop (mandatory snap on html, `.chapter-section` snaps to start; chapters under the
   72px nav, home and contents at the top). Tall sections scroll freely inside; don't add snap points within them.
 - The cube is clear glass (no frost, faint inner light, clean white edges); never milky, no coloured fringes.
-- One entry intro (`EntryIntro`, Lukas Dec 2026, after a kinetic-type study, made our own): about four seconds on the
-  black stage, rings of "component" alternating with "anatomy" → the ten chapter tiles spelling it → tiles lift away to the home page.
+- One entry intro (`EntryIntro`, Lukas Dec 2026, after a kinetic-type study, made our own): about four and a half seconds on the
+  black stage, rings of "component" alternating with "anatomy" → ten chapter tiles spelling "anatomy ◆ of" → they lift onto "component ◆" (colours reversed) → that lifts away to the home page.
   Pure CSS timeline ("Entry intro" in components.css), once per tab visit, never for deep links or reduced motion,
   skipped by any key, click, scroll or the "Skip intro" pill; aria-hidden, pointer-events none. The glass cube starts
   after it (`INTRO_DONE`). The home page under it is a plain full-screen title on the black stage,

@@ -513,10 +513,11 @@
     border-top: var(--ds-border-width-thick) solid currentColor;
     font-weight: var(--ds-font-weight-semibold);
   }
-  /* Entry intro (EntryIntro.tsx), one CSS timeline of about 3.8s on the black stage:
+  /* Entry intro (EntryIntro.tsx), one CSS timeline of about 4.7s on the black stage:
      0–1.4s rings of "component" and "anatomy" arrive and spin; 1.1s the rings swell to fill
-     the frame; 1.8–2.5s they give way to the page grid, ten chapter tiles opening from the centre out;
-     2.85s the tiles lift away left to right; 3.6s the stage fades to the home page underneath. */
+     the frame; 1.8–2.5s they give way to the page grid, ten tiles spelling "anatomy ◆ of" opening from the
+     centre out; 2.85s those lift away left to right onto "component ◆"; 3.7s that lifts away too;
+     4.45s the stage fades to the home page underneath. */
   .entry-intro {
     position: fixed;
     inset: 0;
@@ -525,7 +526,7 @@
     pointer-events: none;
     background: var(--ds-color-stage-bg);
     color: var(--ds-color-stage-text);
-    animation: entry-out 0.3s var(--ds-motion-easing-standard) 3.6s forwards;
+    animation: entry-out 0.3s var(--ds-motion-easing-standard) 4.45s forwards;
   }
   .entry-intro[data-leaving] {
     animation: entry-out 0.3s var(--ds-motion-easing-standard) forwards;
@@ -583,11 +584,23 @@
     display: grid;
     place-items: center;
     overflow: hidden;
-    scale: 0;
     will-change: transform;
+  }
+  .entry-intro__grid--first {
+    z-index: 1;
+  }
+  .entry-intro__grid--first > .entry-intro__tile {
+    scale: 0;
     animation:
       entry-tile 0.5s cubic-bezier(0.2, 0, 0, 1) calc(1.8s + var(--d) * 0.09s) forwards,
       entry-lift 0.5s cubic-bezier(0.7, 0, 0.84, 0) calc(2.85s + var(--x) * 0.05s) forwards;
+  }
+  /* Waits fully set behind the first grid, shown only once that has covered the rings. */
+  .entry-intro__grid--second > .entry-intro__tile {
+    opacity: 0;
+    animation:
+      entry-appear 0.01s linear 2.6s forwards,
+      entry-lift 0.5s cubic-bezier(0.7, 0, 0.84, 0) calc(3.7s + var(--x) * 0.05s) forwards;
   }
   .entry-intro__letter {
     font-size: 78cqmin;
@@ -605,7 +618,7 @@
     border-color: var(--ds-color-stage-text);
     background: var(--ds-color-stage-bg);
     color: var(--ds-color-stage-text);
-    animation: entry-out 0.2s var(--ds-motion-easing-standard) 3.3s forwards;
+    animation: entry-out 0.2s var(--ds-motion-easing-standard) 4.15s forwards;
   }
   @keyframes entry-out {
     to {
@@ -641,6 +654,11 @@
   @keyframes entry-tile {
     to {
       scale: 1;
+    }
+  }
+  @keyframes entry-appear {
+    to {
+      opacity: 1;
     }
   }
   @keyframes entry-lift {

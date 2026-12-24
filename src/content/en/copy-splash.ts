@@ -14,13 +14,18 @@ export const splashCopy = {
   ],
   byline: "An interactive Design System story by Lukas Bayer.",
   /**
-   * The entry, about four seconds, once per visit: the title's two words spin in alternating rings, the rings settle into the
-   * page grid as ten chapter tiles that spell it, then the tiles lift away to uncover the home page.
+   * The entry, about four and a half seconds, once per visit: the title's two words spin in alternating rings, the rings
+   * settle into the page grid as ten tiles spelling "anatomy ◆ of", those lift away onto "component ◆", and those lift
+   * away to uncover the home page.
    */
   intro: {
     /** The rings alternate: "component" on the solid ones, "anatomy" on the outlined ones between. */
     rings: ["component", "anatomy"],
-    letters: ["c", "o", "m", "p", "o", "n", "e", "n", "t"],
+    /** The two tile grids, in order, ten tiles each (five by two); null is the chapter shape, a square diamond. */
+    grids: [
+      ["a", "n", "a", "t", "o", "m", "y", null, "o", "f"],
+      ["c", "o", "m", "p", "o", "n", "e", "n", "t", null],
+    ] as (string | null)[][],
     skip: "Skip intro",
   },
   start: "Start the story",
