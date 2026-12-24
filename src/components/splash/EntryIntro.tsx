@@ -29,7 +29,7 @@ const TILES: ChapterId[] = [
 type Phase = "play" | "leave" | "gone";
 
 /**
- * The entry: "component" spins in concentric rings over the black stage, a dot grid comes up, and the
+ * The entry: "component" and "anatomy" spin in alternating concentric rings over the black stage, a dot grid comes up, and the
  * rings settle into the page grid as ten chapter tiles that spell the word. The tiles then lift away,
  * left to right, and uncover the home page. The whole timeline is CSS, so it also ends without
  * JavaScript; this component only skips it (any key, click, scroll or the pill), plays it once per
@@ -103,8 +103,9 @@ export function EntryIntro() {
         {/* Each ring is its own layer, so its spin runs on the compositor even while the page loads. */}
         <div className="entry-intro__rings">
           {RINGS.map((r, i) => {
+            const word = t.rings[i % t.rings.length];
             const size = Math.round(r * 0.19 + 14);
-            const count = Math.max(2, Math.round((2 * Math.PI * r) / (size * t.ring.length * 0.66)));
+            const count = Math.max(2, Math.round((2 * Math.PI * r) / (size * word.length * 0.66)));
             return (
               <div key={r} className="entry-intro__ring" style={{ ["--i" as string]: i }}>
                 <svg
@@ -122,7 +123,7 @@ export function EntryIntro() {
                     textLength={2 * Math.PI * r - 1}
                     lengthAdjust="spacing"
                   >
-                    <textPath href={`#entry-ring-${r}`}>{Array(count).fill(t.ring).join(" ")} </textPath>
+                    <textPath href={`#entry-ring-${r}`}>{Array(count).fill(word).join(" ")} </textPath>
                   </text>
                 </svg>
               </div>
