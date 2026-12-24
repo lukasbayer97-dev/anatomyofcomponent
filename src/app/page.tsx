@@ -2,6 +2,7 @@ import { content } from "@/content";
 import { Chapters } from "@/chapters";
 import { StoryShell } from "@/components/shell/StoryShell";
 import { Splash } from "@/components/splash/Splash";
+import { EntryIntro } from "@/components/splash/EntryIntro";
 import { SectionBackdrop } from "@/components/shell/SectionBackdrop";
 import { OverviewSection } from "@/components/shell/OverviewSection";
 import { Announcer } from "@/game/Announcer";
@@ -29,6 +30,7 @@ export default function Home() {
             <Chapters />
           </StoryShell>
           <Announcer />
+          <EntryIntro />
         </MotionRoot>
       </GameProvider>
     </AstryxRoot>

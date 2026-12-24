@@ -13,6 +13,15 @@ export const splashCopy = {
     [["Anatomy", "of", "a", "Component"]],
   ],
   byline: "An interactive Design System story by Lukas Bayer.",
+  /**
+   * The entry, about four seconds, once per visit: the word spins in rings, the rings settle into the
+   * page grid as ten chapter tiles that spell it, then the tiles lift away to uncover the home page.
+   */
+  intro: {
+    ring: "component",
+    letters: ["c", "o", "m", "p", "o", "n", "e", "n", "t"],
+    skip: "Skip intro",
+  },
   start: "Start the story",
   /** The contents, treated as a section of its own, built like a chapter opener. */
   contents: "Ten chapters, one component",
