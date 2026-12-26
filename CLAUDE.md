@@ -23,9 +23,9 @@ Rules:
 - Visual language: flat colour tiles on a pale grey ground, after the 8B "merge." template (MIT, see README Credits).
   Ink text on colour, white on ink; Erica One (`.display-type`, one weight, never faux-bold; Lukas Dec 2026) for display, Host Grotesk for body, DM Mono only
   for spec values. Tiles use `.tile` (radius-tile, space-tile) with gutter gaps; chrome buttons are pills
-  (`.ui-control`, `.pill-primary`) with a wipe-in hover. No shadows or blur, and one gradient only: the holographic foil (`--gradient-foil`, pastel `color-foil-*` stops, ink text) on the home page and the entry intro; sentence case, nothing uppercase.
-- Second reference, layered on top: ILLO's Storytel visual system (Behance). Square-cornered colour blocks, a foil
-  stage for the splash (`color-stage-*`, ink on the foil gradient), and one abstract cut-out shape per chapter, shown only in the contents overview (`ChapterShape`: square diamonds; one is a component, groups are patterns, framed groups are pages; tones by opacity), drawn by us,
+  (`.ui-control`, `.pill-primary`) with a wipe-in hover. No shadows or blur, and one gradient only: the holographic foil (`--gradient-foil`, pastel `color-foil-*` stops, ink text) behind the entry intro only; sentence case, nothing uppercase.
+- Second reference, layered on top: ILLO's Storytel visual system (Behance). Square-cornered colour blocks, a black
+  stage for the home page (`color-stage-*`), and one abstract cut-out shape per chapter, shown only in the contents overview (`ChapterShape`: square diamonds; one is a component, groups are patterns, framed groups are pages; tones by opacity), drawn by us,
   never traced from theirs. Shapes are decorative (aria-hidden) and only "boil" on hover, never under reduced motion.
 - The specimen button (`.ds-button`) follows each chapter (Lukas, Dec 2026): an ink pill with the chapter colour as
   its label, set unlayered in components.css. Challenges sit on a full-width white band (`.challenge-band`, in
@@ -46,7 +46,7 @@ Rules:
   holographic foil stage, rings of "component" alternating with "anatomy" → ten chapter tiles spelling "anatomy ◆ of" → they lift onto "component ◆" (colours reversed) → that lifts away to the home page.
   Pure CSS timeline ("Entry intro" in components.css), once per tab visit, never for deep links or reduced motion,
   skipped by any key, click, scroll or the "Skip intro" pill; aria-hidden, pointer-events none. The glass cube starts
-  after it (`INTRO_DONE`). The home page under it is a plain full-screen ink title on the foil stage,
+  after it (`INTRO_DONE`). The home page under it is a plain full-screen title on the black stage,
   a palette section ("stage") like the chapters. The page never scrolls sideways (overflow-x: clip on html/body).
 - Every chapter (and the contents) fills at least the viewport; its opener is a full-screen poster (outlined number,
   glass-cube anchor, title, promise; the black "why" box is the first row below). The nav is the wordmark, one outlined pill of chapter numbers, and plain pills.
@@ -58,7 +58,7 @@ Rules:
 - No travelling button (dropped, Lukas Dec 2026): the glass cube is the one travelling object. The outro's final page
   (`OutroLanding`) is a blueprint with one open slot holding the finished button; when the slot is in view the
   blueprint fills with chapter colours. That is the outro's one celebration.
-- Playful two-colour pairings (after Kiln's "Too much to watch"; `color-pair-*`): the contents is forest green under lemon, the outro forest green under pink, dark in both themes.
+- Playful two-colour pairings (after Kiln's "Too much to watch"; `color-pair-*`): the outro is forest green under pink, dark in both themes. The contents is white with ink type (dark grey in the dark theme).
 - Light bases are the saturated chapter colour (`swatch` is that colour in every mode: nav rail, contents tiles).
   One fixed `SectionBackdrop` paints the page behind every `[data-palette]` section and grows the next section's
   colour as a circle when the active section changes; sections are transparent while it runs.

@@ -26,18 +26,16 @@ export function SectionBackdrop() {
     const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-palette]"));
     if (!sections.length) return;
 
-    // The home page is the foil stage (a gradient); every other section is a chapter palette. The canvas
-    // behind the scrollbar takes a plain colour, so it gets the foil's solid stand-in.
-    const solid = (id: string) =>
+    // The home page is the black stage; every other section is a chapter palette.
+    const colour = (id: string) =>
       id === "stage" ? cssVar("color-stage-bg") : cssVar(`color-chapter-${id}-base` as TokenName);
-    const colour = (id: string) => (id === "stage" ? "var(--gradient-foil)" : solid(id));
     const ink = (id: string) =>
       id === "stage" ? cssVar("color-stage-text") : cssVar(`color-chapter-${id}-fg` as TokenName);
     // The page canvas follows the active section too, so the browser's scrollbar track (painted on the
     // canvas, outside this layer) matches the backdrop and its thumb takes the section's foreground.
     const root = document.documentElement;
     const paintCanvas = (id: string) => {
-      root.style.setProperty("--page-base", solid(id));
+      root.style.setProperty("--page-base", colour(id));
       root.style.setProperty("--page-fg", ink(id));
     };
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");

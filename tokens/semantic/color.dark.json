@@ -597,53 +597,53 @@
       },
       "overview": {
         "base": {
-          "$value": "{color.pair.forest}"
+          "$value": "{color.neutral.900}"
         },
         "fg": {
-          "$value": "{color.pair.lemon}"
+          "$value": "{color.neutral.50}"
         },
         "muted": {
-          "$value": "{color.pair.lemon-soft}"
+          "$value": "{color.neutral.300}"
         },
         "tint": {
-          "$value": "{color.pair.forest-deep}"
+          "$value": "{color.neutral.800}"
         },
         "line": {
-          "$value": "{color.pair.forest-line}"
+          "$value": "{color.neutral.700}"
         },
         "line-strong": {
-          "$value": "{color.pair.lemon-soft}"
+          "$value": "{color.neutral.400}"
         },
         "ink": {
-          "$value": "{color.pair.lemon}"
+          "$value": "{color.neutral.100}"
         },
         "field": {
-          "$value": "{color.pair.lemon}"
+          "$value": "{color.white}"
         },
         "on-field": {
           "$value": "{color.ink}"
         },
         "swatch": {
-          "$value": "{color.pair.forest}"
+          "$value": "{color.ink}"
         },
         "on-swatch": {
-          "$value": "{color.pair.lemon}"
+          "$value": "{color.white}"
         }
       }
     },
     "stage": {
-      "$description": "The home page and entry intro: ink type on holographic foil, like a printed cover, in both themes. bg is the foil's solid stand-in (pills, fallbacks); the gradient is gradient-foil.",
+      "$description": "The black stage behind the home page. Ink in both themes, like a poster.",
       "bg": {
-        "$value": "{color.foil.lilac}"
+        "$value": "{color.ink}"
       },
       "text": {
-        "$value": "{color.ink}"
+        "$value": "{color.white}"
       },
       "muted": {
-        "$value": "{color.neutral.800}"
+        "$value": "{color.neutral.400}"
       },
       "accent": {
-        "$value": "{color.ink}"
+        "$value": "{color.tile.orange}"
       }
     }
   }

@@ -22,7 +22,7 @@ const fit = (lines: readonly (readonly string[])[]) => {
 };
 
 /**
- * The home page: one full screen on the foil stage (ink on a holographic gradient), nothing but the title, the byline and the way in. The
+ * The home page: one full screen on the black stage, nothing but the title, the byline and the way in. The
  * title starts on two lines and, once, re-sets itself on one (same words, different layout: what a component
  * has to survive); the glass cube beside it moves to the middle as it does. It is a palette section like every chapter ("stage"), so scrolling on grows the contents' colour
  * over it.

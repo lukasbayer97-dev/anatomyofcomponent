@@ -40,7 +40,7 @@
       }
     },
     "pair": {
-      "$description": "Two-colour poster pairings (after the playful pairings in the Kiln 'Too much to watch' identity): deep forest under lemon or pink. A dark section in both themes.",
+      "$description": "Two-colour poster pairings (after the playful pairings in the Kiln 'Too much to watch' identity): deep forest under pink, for the outro. A dark section in both themes.",
       "forest": {
         "$value": "#0F4A37"
       },
@@ -50,18 +50,12 @@
       "forest-line": {
         "$value": "#4C8A70"
       },
-      "lemon": {
-        "$value": "#F3EB4F"
-      },
-      "lemon-soft": {
-        "$value": "#DCE3A8"
-      },
       "pink-soft": {
         "$value": "#F9D3DD"
       }
     },
     "foil": {
-      "$description": "Holographic foil: pastel stops of the iridescent gradient on the home page and the entry intro (gradient-foil in components.css). Ink text only.",
+      "$description": "Holographic foil: pastel stops of the iridescent gradient behind the entry intro (gradient-foil in components.css). Ink text only.",
       "sky": {
         "$value": "#A9CDF5"
       },

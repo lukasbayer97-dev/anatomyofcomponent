@@ -233,7 +233,7 @@
     color: var(--ds-color-text-inverse);
     font-size: var(--ds-text-style-body);
   }
-  /* On the foil stage the primary pill is ink with a foil-coloured label. */
+  /* On the black stage the primary pill turns white. */
   .pill-primary--stage {
     border-color: var(--ds-color-stage-text);
     background: var(--ds-color-stage-text);
@@ -259,7 +259,7 @@
     .pill-primary:hover::before {
       transform: translateX(0);
     }
-    /* On the foil stage the ink pill wipes to the foil colour, label ink. */
+    /* On the black stage the white pill wipes back to black, label white. */
     .pill-primary--stage:hover {
       color: var(--ds-color-stage-text);
     }
@@ -423,8 +423,8 @@
     background: var(--base);
     color: var(--fg);
   }
-  /* The home page (and the entry intro) is ink on holographic foil, like a printed cover: the one gradient
-     in the system (Lukas, Dec 2026). Pastel stops only, so ink text reads on every part of it. */
+  /* The entry intro is ink on holographic foil, like a printed cover: the one gradient in the system
+     (Lukas, Dec 2026). Pastel stops only, so ink text reads on every part of it. */
   :root {
     --gradient-foil: linear-gradient(
       125deg,
@@ -436,9 +436,6 @@
       var(--ds-color-foil-mint) 88%,
       var(--ds-color-foil-sky) 100%
     );
-  }
-  [data-palette="stage"]:where(.chapter-section) {
-    background: var(--gradient-foil);
   }
   /* With the shared backdrop running (SectionBackdrop), sections let it show through. */
   [data-backdrop="on"] .chapter-section {
@@ -540,7 +537,7 @@
     overflow: hidden;
     pointer-events: none;
     background: var(--gradient-foil);
-    color: var(--ds-color-stage-text);
+    color: var(--ds-color-ink);
     animation: entry-out 0.3s var(--ds-motion-easing-standard) 4.45s forwards;
   }
   .entry-intro[data-leaving] {
