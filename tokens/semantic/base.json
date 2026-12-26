@@ -61,6 +61,10 @@
     "tile": {
       "$value": "clamp(1.25rem, 2.6vw, 2.25rem)",
       "$description": "Padding inside a tile."
+    },
+    "section": {
+      "$value": "clamp(4rem, 8vw, 7.5rem)",
+      "$description": "The breathing room between the parts of a page: rows, bento blocks, a section's top and bottom."
     }
   },
   "radius": {

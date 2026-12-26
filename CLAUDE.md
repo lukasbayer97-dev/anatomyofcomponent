@@ -31,10 +31,12 @@ Rules:
   its label, set unlayered in components.css. Challenges sit on a full-width white band (`.challenge-band`, in
   ChallengeFrame); on it the button is filled with the chapter colour with an ink label. Only specimens whose brand is the lesson (`DsScope data-own-brand`,
   the token chapter) keep their own tokens.
-- Grid: ten columns from 64rem, one contents tile = two (`.page-grid`); widths are whole tiles (labels 1, content 3, last tile open; opener promises and the home byline full width, one line; cube and contents box 2).
+- Grid: ten columns from 64rem, one contents tile = two (`.page-grid`); widths are whole tiles (labels 1, content 3, last tile open; opener promises and the home byline full width, one line; cube 2). Bento grids (`.bento`, `.brief`) size tiles by meaning: contents tiles grow with the component (atoms small, organisms and templates large); Lukas Dec 2026.
 - Challenges use four pieces only: `.panel`, `.slot` (dashed), `.option` (chapter colour when chosen), `.step-intro`; feedback is a `.feedback-line`, never a tinted box; no wayfinding colours or rounded cards in challenge chrome.
-- Reading order: after the opener, rows (`ReadRow`): rule, label one tile, content three tiles; why (black box),
-  story, lesson, extras, challenge header. Steps of a challenge run full width. No other side-by-side panels.
+- Reading order: after the opener, the brief: a bento of why (black tile), story and lesson (outlined, full height),
+  mirrored every other chapter (`.brief--mirror`). Then rows (`ReadRow`): rule, label one tile, content three tiles; extras,
+  challenge header. Steps of a challenge run full width. Alternate the grid only on purpose; no other side-by-side panels.
+  Breathing room between rows, blocks and sections is `space-section`; don't squeeze a section into one screen.
 - Type: one class per role (components.css "Type scale", table in README): type-h1/h2/h3 (Erica One), type-lead
   (subtitles), type-eyebrow and type-h4 (section labels and challenge steps, one look: heading size, semibold), body, text-label (meta). No other sizes in chrome;
   each heading level has exactly one look. No caption size.
@@ -48,7 +50,7 @@ Rules:
   skipped by any key, click, scroll or the "Skip intro" pill; aria-hidden, pointer-events none. The glass cube starts
   after it (`INTRO_DONE`). The home page under it is a plain full-screen title on the black stage,
   a palette section ("stage") like the chapters. The page never scrolls sideways (overflow-x: clip on html/body).
-- Every chapter (and the contents) fills at least the viewport; its opener is a full-screen poster (outlined number,
+- Every chapter (and the contents) fills at least the viewport (the contents may run longer than one screen); its opener is a full-screen poster (outlined number,
   glass-cube anchor, title, promise; the black "why" box is the first row below). The nav is the wordmark, one outlined pill of chapter numbers, and plain pills. On phones the number pill is a bottom bar that, like the header, only shows once the story starts: never over the home page or the contents (Lukas, Dec 2026).
   All eight challenges are built (chapters 1–8); a chapter without one falls back to ChapterStub: one outlined tile with the plan folded in <details>; open questions render in dev only.
 - Every chapter (and the overview) is one full-bleed section with one palette (color-chapter-<id>-*): base background,

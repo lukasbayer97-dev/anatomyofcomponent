@@ -163,19 +163,19 @@
      content in the right two thirds, so the eye reads label, content, next row. Small screens stack them. */
   .read-rows {
     display: grid;
-    gap: var(--ds-space-12);
-    padding-block: var(--ds-space-12);
+    gap: var(--ds-space-section);
+    padding-block: var(--ds-space-section);
   }
   .read-row {
     display: grid;
-    gap: var(--ds-space-4);
-    padding-top: var(--ds-space-6);
+    gap: var(--ds-space-5);
+    padding-top: var(--ds-space-8);
     border-top: var(--ds-border-width-thick) solid currentColor;
   }
   .read-row__body {
     display: grid;
     align-content: start;
-    gap: var(--ds-space-4);
+    gap: var(--ds-space-5);
     min-width: 0;
   }
   /* One page grid from 64rem: ten columns, one contents tile = two. Rows read
@@ -202,6 +202,80 @@
   .tile {
     border-radius: var(--ds-radius-tile);
     padding: var(--ds-space-tile);
+  }
+
+  /*
+   * Bento grids: tiles of different sizes on the page grid (two columns on phones, six on tablets, ten from
+   * 64rem), packed densely. Sizes carry meaning, never decoration: in the contents the tiles grow with the
+   * component (atoms small, pages large); in a chapter's brief the claim, the story and the lesson are three
+   * tiles of their own weight.
+   */
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    gap: var(--ds-space-gutter);
+  }
+  @media (width >= 48rem) {
+    .bento {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+  @media (width >= 64rem) {
+    .bento {
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+    }
+  }
+  .bento--contents {
+    grid-auto-rows: minmax(calc(var(--ds-space-32) + var(--ds-space-8)), auto);
+  }
+  @media (width >= 64rem) {
+    .bento--contents {
+      grid-auto-rows: minmax(calc(var(--ds-space-32) + var(--ds-space-20)), auto);
+    }
+  }
+  /* A tile's text block: label on top, the point at the bottom, room in between. */
+  .bento-tile {
+    display: grid;
+    align-content: space-between;
+    gap: var(--ds-space-8);
+  }
+
+  /*
+   * A chapter's brief: why it matters (the black tile), the story and the lesson, as one bento under the opener.
+   * From 64rem the claim and the story share one half and the lesson takes the other, full height; every other
+   * chapter mirrors it, so turning the page feels like turning a spread rather than scrolling the same form.
+   */
+  .brief {
+    display: grid;
+    gap: var(--ds-space-gutter);
+  }
+  @media (width >= 64rem) {
+    .brief {
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+    }
+    .brief__why,
+    .brief__story {
+      grid-column: 1 / 6;
+    }
+    .brief__lesson {
+      grid-column: 6 / -1;
+      grid-row: 1 / span 2;
+    }
+    .brief--mirror .brief__why,
+    .brief--mirror .brief__story {
+      grid-column: 6 / -1;
+    }
+    .brief--mirror .brief__lesson {
+      grid-column: 1 / 6;
+    }
+    /* Without a story the claim takes the full height beside the lesson. */
+    .brief:not(:has(.brief__story)) .brief__why {
+      grid-row: 1 / span 2;
+    }
+  }
+  .brief__why {
+    min-height: calc(var(--ds-space-32) * 2);
   }
 
   .ui-control,
@@ -343,6 +417,14 @@
     color: var(--on-swatch);
     text-decoration: none;
     transition: color var(--ds-motion-duration-standard) var(--ds-motion-easing-standard);
+  }
+  /* The chapter's shape, cut off by the tile's top right corner; sized by the tile but never huge. */
+  .nav-tile__shape {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(46%, calc(var(--ds-space-32) * 1.5));
+    translate: 18% -28%;
   }
   .nav-tile::before {
     content: "";
@@ -690,7 +772,7 @@
   .challenge-band__inner {
     max-width: 100rem;
     margin-inline: auto;
-    padding: calc(2 * var(--ds-space-gutter)) var(--ds-space-gutter);
+    padding: var(--ds-space-section) var(--ds-space-gutter);
   }
   .section-backdrop {
     position: fixed;

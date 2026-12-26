@@ -115,7 +115,7 @@ export function ChallengeFrame({
 
   return (
     <section aria-labelledby={`${spec.id}-title`} className="challenge-band">
-      <div className="challenge-band__inner relative grid gap-10">
+      <div className="challenge-band__inner relative grid gap-16">
         <Pulse trigger={pulse} />
         <header className="read-row">
           <div className="read-row__label">

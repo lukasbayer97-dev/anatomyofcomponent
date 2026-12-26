@@ -4,13 +4,13 @@ import { content } from "@/content";
 import { hasContent, RichBlock, RichBlocks } from "../RichText";
 import { pad2 } from "./accent";
 import { CubeAnchor } from "../cube/CubeStage";
-import { ReadRow } from "./ReadRow";
 
 /**
  * A chapter reads the same in every chapter, top to bottom: the opener (a poster that fills the first screen:
- * outlined number and glass cube as decoration, then the title and promise), then rows, each with its label on
- * the left and its content on the right: why it matters (a black box), the story, the lesson, then any extra
- * rows the chapter brings. Skimmers read the opener and the black box and move on.
+ * outlined number and glass cube as decoration, then the title and promise), then the brief, a bento of three
+ * tiles (why it matters in black, the story, the lesson), mirrored every other chapter, then any extra rows the
+ * chapter brings, each with its label on the left and its content on the right. Skimmers read the opener and
+ * the black tile and move on.
  */
 export function ChapterTiles({
   chapter,
@@ -47,20 +47,34 @@ export function ChapterTiles({
 
       <div className="read-rows">
         {primer}
-        <ReadRow label={ui.sections.why}>
-          <div className="tile bg-surface-inverse text-text-inverse">
+        <div className={`brief ${chapter.number % 2 ? "brief--mirror" : ""}`}>
+          <section
+            aria-label={ui.sections.why}
+            className="brief__why tile bento-tile bg-surface-inverse text-text-inverse"
+          >
+            <p className="type-eyebrow">{ui.sections.why}</p>
             <RichBlock block={chapter.why} className="type-lead" />
-          </div>
-        </ReadRow>
-        {hasContent(chapter.beat) && (
-          <ReadRow label={ui.sections.story}>
-            <RichBlocks blocks={chapter.beat} className="text-pretty" />
-          </ReadRow>
-        )}
-        <ReadRow label={ui.sections.lesson}>
-          <h3 className="type-h3">{chapter.lesson.title}</h3>
-          <RichBlocks blocks={chapter.lesson.body} className="text-pretty" />
-        </ReadRow>
+          </section>
+          {hasContent(chapter.beat) && (
+            <section
+              aria-label={ui.sections.story}
+              className="brief__story tile tile--line grid content-start gap-5"
+            >
+              <p className="type-eyebrow">{ui.sections.story}</p>
+              <RichBlocks blocks={chapter.beat} className="text-pretty" />
+            </section>
+          )}
+          <section
+            aria-label={ui.sections.lesson}
+            className="brief__lesson tile tile--line grid content-start gap-8"
+          >
+            <p className="type-eyebrow">{ui.sections.lesson}</p>
+            <div className="grid gap-5">
+              <h3 className="type-h3">{chapter.lesson.title}</h3>
+              <RichBlocks blocks={chapter.lesson.body} className="text-pretty" />
+            </div>
+          </section>
+        </div>
         {rows}
       </div>
     </>
