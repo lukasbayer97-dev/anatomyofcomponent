@@ -29,7 +29,7 @@ const TILES: ChapterId[] = [
 type Phase = "play" | "leave" | "gone";
 
 /**
- * The entry: "component" and "anatomy" spin in alternating concentric rings over the black stage, and the
+ * The entry: "component" and "anatomy" spin in alternating concentric rings over the holographic foil stage, and the
  * rings settle into the page grid as ten chapter-colour tiles spelling "anatomy ◆ of". Those lift away, left
  * to right, onto "component ◆" in the colours the other way round, which lifts away to uncover the home page. The whole timeline is CSS, so it also ends without
  * JavaScript; this component only skips it (any key, click, scroll or the pill), plays it once per

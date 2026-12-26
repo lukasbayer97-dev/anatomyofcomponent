@@ -553,34 +553,34 @@
       },
       "outro": {
         "base": {
-          "$value": "{color.ink}"
+          "$value": "{color.pair.forest}"
         },
         "fg": {
-          "$value": "{color.white}"
+          "$value": "{color.tile.pink}"
         },
         "muted": {
-          "$value": "{color.neutral.300}"
+          "$value": "{color.pair.pink-soft}"
         },
         "tint": {
-          "$value": "{color.neutral.900}"
+          "$value": "{color.pair.forest-deep}"
         },
         "line": {
-          "$value": "{color.neutral.800}"
+          "$value": "{color.pair.forest-line}"
         },
         "line-strong": {
-          "$value": "{color.neutral.400}"
+          "$value": "{color.pair.pink-soft}"
         },
         "ink": {
-          "$value": "{color.neutral.200}"
+          "$value": "{color.tile.pink}"
         },
         "field": {
-          "$value": "{color.white}"
+          "$value": "{color.tile.pink}"
         },
         "on-field": {
           "$value": "{color.ink}"
         },
         "swatch": {
-          "$value": "{color.white}"
+          "$value": "{color.tile.pink}"
         },
         "on-swatch": {
           "$value": "{color.ink}"
@@ -588,53 +588,53 @@
       },
       "overview": {
         "base": {
-          "$value": "{color.neutral.100}"
+          "$value": "{color.pair.forest}"
         },
         "fg": {
-          "$value": "{color.ink}"
+          "$value": "{color.pair.lemon}"
         },
         "muted": {
-          "$value": "{color.neutral.800}"
+          "$value": "{color.pair.lemon-soft}"
         },
         "tint": {
-          "$value": "{color.neutral.200}"
+          "$value": "{color.pair.forest-deep}"
         },
         "line": {
-          "$value": "{color.neutral.300}"
+          "$value": "{color.pair.forest-line}"
         },
         "line-strong": {
-          "$value": "{color.neutral.700}"
+          "$value": "{color.pair.lemon-soft}"
         },
         "ink": {
-          "$value": "{color.ink}"
+          "$value": "{color.pair.lemon}"
         },
         "field": {
-          "$value": "{color.ink}"
+          "$value": "{color.pair.lemon}"
         },
         "on-field": {
-          "$value": "{color.white}"
-        },
-        "swatch": {
           "$value": "{color.ink}"
         },
+        "swatch": {
+          "$value": "{color.pair.forest}"
+        },
         "on-swatch": {
-          "$value": "{color.white}"
+          "$value": "{color.pair.lemon}"
         }
       }
     },
     "stage": {
-      "$description": "The black stage behind the splash. Ink in both themes, like a poster.",
+      "$description": "The home page and entry intro: ink type on holographic foil, like a printed cover, in both themes. bg is the foil's solid stand-in (pills, fallbacks); the gradient is gradient-foil.",
       "bg": {
-        "$value": "{color.ink}"
+        "$value": "{color.foil.lilac}"
       },
       "text": {
-        "$value": "{color.white}"
+        "$value": "{color.ink}"
       },
       "muted": {
-        "$value": "{color.neutral.400}"
+        "$value": "{color.neutral.800}"
       },
       "accent": {
-        "$value": "{color.tile.orange}"
+        "$value": "{color.ink}"
       }
     }
   }

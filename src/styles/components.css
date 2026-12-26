@@ -87,10 +87,9 @@
      current chapter's color (--field), so even the chrome says where you are. */
   .display-type {
     font-family: var(--ds-font-family-display);
-    font-weight: var(--ds-font-weight-heavy);
-    font-stretch: var(--ds-font-width-display);
-    font-variation-settings: "wdth" 115;
-    letter-spacing: -0.02em;
+    font-weight: var(--ds-font-weight-display);
+    font-synthesis: none;
+    letter-spacing: -0.01em;
     word-spacing: 0.06em;
     line-height: 0.96;
   }
@@ -135,10 +134,9 @@
   .type-h2,
   .type-h3 {
     font-family: var(--ds-font-family-display);
-    font-weight: var(--ds-font-weight-heavy);
-    font-stretch: var(--ds-font-width-display);
-    font-variation-settings: "wdth" 115;
-    letter-spacing: -0.02em;
+    font-weight: var(--ds-font-weight-display);
+    font-synthesis: none;
+    letter-spacing: -0.01em;
     word-spacing: 0.06em;
   }
   .type-lead {
@@ -235,7 +233,7 @@
     color: var(--ds-color-text-inverse);
     font-size: var(--ds-text-style-body);
   }
-  /* On the black stage the primary pill turns white. */
+  /* On the foil stage the primary pill is ink with a foil-coloured label. */
   .pill-primary--stage {
     border-color: var(--ds-color-stage-text);
     background: var(--ds-color-stage-text);
@@ -261,7 +259,7 @@
     .pill-primary:hover::before {
       transform: translateX(0);
     }
-    /* On the black stage the white pill wipes back to black, label white. */
+    /* On the foil stage the ink pill wipes to the foil colour, label ink. */
     .pill-primary--stage:hover {
       color: var(--ds-color-stage-text);
     }
@@ -425,6 +423,23 @@
     background: var(--base);
     color: var(--fg);
   }
+  /* The home page (and the entry intro) is ink on holographic foil, like a printed cover: the one gradient
+     in the system (Lukas, Dec 2026). Pastel stops only, so ink text reads on every part of it. */
+  :root {
+    --gradient-foil: linear-gradient(
+      125deg,
+      var(--ds-color-foil-sky) 0%,
+      var(--ds-color-foil-lilac) 22%,
+      var(--ds-color-foil-pink) 42%,
+      var(--ds-color-foil-peach) 58%,
+      var(--ds-color-foil-butter) 74%,
+      var(--ds-color-foil-mint) 88%,
+      var(--ds-color-foil-sky) 100%
+    );
+  }
+  [data-palette="stage"]:where(.chapter-section) {
+    background: var(--gradient-foil);
+  }
   /* With the shared backdrop running (SectionBackdrop), sections let it show through. */
   [data-backdrop="on"] .chapter-section {
     background: transparent;
@@ -513,7 +528,7 @@
     border-top: var(--ds-border-width-thick) solid currentColor;
     font-weight: var(--ds-font-weight-semibold);
   }
-  /* Entry intro (EntryIntro.tsx), one CSS timeline of about 4.7s on the black stage:
+  /* Entry intro (EntryIntro.tsx), one CSS timeline of about 4.7s on the foil stage:
      0–1.4s rings of "component" and "anatomy" arrive and spin; 1.1s the rings swell to fill
      the frame; 1.8–2.5s they give way to the page grid, ten tiles spelling "anatomy ◆ of" opening from the
      centre out; 2.85s those lift away left to right onto "component ◆"; 3.7s that lifts away too;
@@ -524,7 +539,7 @@
     z-index: 45;
     overflow: hidden;
     pointer-events: none;
-    background: var(--ds-color-stage-bg);
+    background: var(--gradient-foil);
     color: var(--ds-color-stage-text);
     animation: entry-out 0.3s var(--ds-motion-easing-standard) 4.45s forwards;
   }

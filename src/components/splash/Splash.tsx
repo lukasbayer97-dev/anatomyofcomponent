@@ -11,18 +11,18 @@ import { CubeAnchor } from "@/components/cube/CubeStage";
 const SETTLE_MS = 1800;
 
 /**
- * The title fills the screen in every layout: as wide as its longest line allows (Pliant at 115% width sets
- * about 0.75 em per character) and as tall as its number of lines allows, whichever is smaller.
+ * The title fills the screen in every layout: as wide as its longest line allows (Erica One sets about
+ * 0.65 em per character) and as tall as its number of lines allows, whichever is smaller.
  */
 const fit = (lines: readonly (readonly string[])[]) => {
   const longest = Math.max(...lines.map((l) => l.join(" ").length));
-  const byWidth = (90 / (longest * 0.75)).toFixed(2);
+  const byWidth = (90 / (longest * 0.65)).toFixed(2);
   const byHeight = (62 / (lines.length * 0.95)).toFixed(2);
   return `min(${byWidth}vw, ${byHeight}svh, 16rem)`;
 };
 
 /**
- * The home page: one full screen on the black stage, nothing but the title, the byline and the way in. The
+ * The home page: one full screen on the foil stage (ink on a holographic gradient), nothing but the title, the byline and the way in. The
  * title starts on two lines and, once, re-sets itself on one (same words, different layout: what a component
  * has to survive); the glass cube beside it moves to the middle as it does. It is a palette section like every chapter ("stage"), so scrolling on grows the contents' colour
  * over it.

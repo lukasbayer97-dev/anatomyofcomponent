@@ -38,6 +38,48 @@
       "pink": {
         "$value": "#F4A2B6"
       }
+    },
+    "pair": {
+      "$description": "Two-colour poster pairings (after the playful pairings in the Kiln 'Too much to watch' identity): deep forest under lemon or pink. A dark section in both themes.",
+      "forest": {
+        "$value": "#0F4A37"
+      },
+      "forest-deep": {
+        "$value": "#0A3729"
+      },
+      "forest-line": {
+        "$value": "#4C8A70"
+      },
+      "lemon": {
+        "$value": "#F3EB4F"
+      },
+      "lemon-soft": {
+        "$value": "#DCE3A8"
+      },
+      "pink-soft": {
+        "$value": "#F9D3DD"
+      }
+    },
+    "foil": {
+      "$description": "Holographic foil: pastel stops of the iridescent gradient on the home page and the entry intro (gradient-foil in components.css). Ink text only.",
+      "sky": {
+        "$value": "#A9CDF5"
+      },
+      "lilac": {
+        "$value": "#CBBAF7"
+      },
+      "mint": {
+        "$value": "#AFEBD5"
+      },
+      "butter": {
+        "$value": "#F4EEA6"
+      },
+      "peach": {
+        "$value": "#F8CCAF"
+      },
+      "pink": {
+        "$value": "#F3B8DA"
+      }
     }
   }
 }

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, Host_Grotesk, Pliant } from "next/font/google";
+import { DM_Mono, Erica_One, Host_Grotesk } from "next/font/google";
 import { content } from "@/content";
 import { THEME_STORAGE_KEY } from "@/lib/safe-storage";
 import "./globals.css";
@@ -10,11 +10,11 @@ const sans = Host_Grotesk({
   subsets: ["latin", "latin-ext"],
   display: "swap",
 });
-/** The wide, heavy display face. Its width axis is set to 115% in CSS (token font-width-display). */
-const display = Pliant({
-  variable: "--font-pliant",
+/** The expressive display face (Lukas, Dec 2026): fat, with cut-out counters. One weight only. */
+const display = Erica_One({
+  variable: "--font-erica-one",
   subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
+  weight: "400",
   display: "swap",
 });
 const mono = DM_Mono({

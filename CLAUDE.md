@@ -21,11 +21,11 @@ Rules:
 - Every drag has a keyboard and click alternative; results are announced via the store's `announce`;
   never color alone; respect reduced motion (MotionRoot + `springs`/`fade`).
 - Visual language: flat colour tiles on a pale grey ground, after the 8B "merge." template (MIT, see README Credits).
-  Ink text on colour, white on ink; Pliant 800 (`.display-type`) for display, Host Grotesk for body, DM Mono only
+  Ink text on colour, white on ink; Erica One (`.display-type`, one weight, never faux-bold; Lukas Dec 2026) for display, Host Grotesk for body, DM Mono only
   for spec values. Tiles use `.tile` (radius-tile, space-tile) with gutter gaps; chrome buttons are pills
-  (`.ui-control`, `.pill-primary`) with a wipe-in hover. No shadows, blur or gradients; sentence case, nothing uppercase.
-- Second reference, layered on top: ILLO's Storytel visual system (Behance). Square-cornered colour blocks, a black
-  stage for the splash (`color-stage-*`), and one abstract cut-out shape per chapter, shown only in the contents overview (`ChapterShape`: square diamonds; one is a component, groups are patterns, framed groups are pages; tones by opacity), drawn by us,
+  (`.ui-control`, `.pill-primary`) with a wipe-in hover. No shadows or blur, and one gradient only: the holographic foil (`--gradient-foil`, pastel `color-foil-*` stops, ink text) on the home page and the entry intro; sentence case, nothing uppercase.
+- Second reference, layered on top: ILLO's Storytel visual system (Behance). Square-cornered colour blocks, a foil
+  stage for the splash (`color-stage-*`, ink on the foil gradient), and one abstract cut-out shape per chapter, shown only in the contents overview (`ChapterShape`: square diamonds; one is a component, groups are patterns, framed groups are pages; tones by opacity), drawn by us,
   never traced from theirs. Shapes are decorative (aria-hidden) and only "boil" on hover, never under reduced motion.
 - The specimen button (`.ds-button`) follows each chapter (Lukas, Dec 2026): an ink pill with the chapter colour as
   its label, set unlayered in components.css. Challenges sit on a full-width white band (`.challenge-band`, in
@@ -35,7 +35,7 @@ Rules:
 - Challenges use four pieces only: `.panel`, `.slot` (dashed), `.option` (chapter colour when chosen), `.step-intro`; feedback is a `.feedback-line`, never a tinted box; no wayfinding colours or rounded cards in challenge chrome.
 - Reading order: after the opener, rows (`ReadRow`): rule, label one tile, content three tiles; why (black box),
   story, lesson, extras, challenge header. Steps of a challenge run full width. No other side-by-side panels.
-- Type: one class per role (components.css "Type scale", table in README): type-h1/h2/h3 (Pliant), type-lead
+- Type: one class per role (components.css "Type scale", table in README): type-h1/h2/h3 (Erica One), type-lead
   (subtitles), type-eyebrow and type-h4 (section labels and challenge steps, one look: heading size, semibold), body, text-label (meta). No other sizes in chrome;
   each heading level has exactly one look. No caption size.
 - Read .claude/skills/frontend-design before restyling: no all-caps mono labels, middle-dot meta strings or identical rounded cards.
@@ -43,10 +43,10 @@ Rules:
   72px nav, home and contents at the top). Tall sections scroll freely inside; don't add snap points within them.
 - The cube is clear glass (no frost, faint inner light, clean white edges); never milky, no coloured fringes.
 - One entry intro (`EntryIntro`, Lukas Dec 2026, after a kinetic-type study, made our own): about four and a half seconds on the
-  black stage, rings of "component" alternating with "anatomy" → ten chapter tiles spelling "anatomy ◆ of" → they lift onto "component ◆" (colours reversed) → that lifts away to the home page.
+  holographic foil stage, rings of "component" alternating with "anatomy" → ten chapter tiles spelling "anatomy ◆ of" → they lift onto "component ◆" (colours reversed) → that lifts away to the home page.
   Pure CSS timeline ("Entry intro" in components.css), once per tab visit, never for deep links or reduced motion,
   skipped by any key, click, scroll or the "Skip intro" pill; aria-hidden, pointer-events none. The glass cube starts
-  after it (`INTRO_DONE`). The home page under it is a plain full-screen title on the black stage,
+  after it (`INTRO_DONE`). The home page under it is a plain full-screen ink title on the foil stage,
   a palette section ("stage") like the chapters. The page never scrolls sideways (overflow-x: clip on html/body).
 - Every chapter (and the contents) fills at least the viewport; its opener is a full-screen poster (outlined number,
   glass-cube anchor, title, promise; the black "why" box is the first row below). The nav is the wordmark, one outlined pill of chapter numbers, and plain pills.
@@ -58,10 +58,11 @@ Rules:
 - No travelling button (dropped, Lukas Dec 2026): the glass cube is the one travelling object. The outro's final page
   (`OutroLanding`) is a blueprint with one open slot holding the finished button; when the slot is in view the
   blueprint fills with chapter colours. That is the outro's one celebration.
+- Playful two-colour pairings (after Kiln's "Too much to watch"; `color-pair-*`): the contents is forest green under lemon, the outro forest green under pink, dark in both themes.
 - Light bases are the saturated chapter colour (`swatch` is that colour in every mode: nav rail, contents tiles).
   One fixed `SectionBackdrop` paints the page behind every `[data-palette]` section and grows the next section's
   colour as a circle when the active section changes; sections are transparent while it runs.
-- No AI-slop patterns: no purple-blue gradients, glassmorphism, icon feature cards, sparkle/rocket
+- No AI-slop patterns: no purple-blue gradients (the pastel foil is the one exception), glassmorphism, icon feature cards, sparkle/rocket
   emoji, XP/levels/badges/leaderboards, confetti. One big celebration only, in the outro.
 - Flag, don't guess: scope, story, balance or visual-direction questions go to README "Decisions for Lukas".
 - The glass cube (src/components/cube, renderer in src/components/ui/glass-cube.tsx, adapted from 21st.dev, cube only:

@@ -5,7 +5,7 @@
       "$value": ["var(--font-host-grotesk)", "Host Grotesk", "Arial", "sans-serif"]
     },
     "display": {
-      "$value": ["var(--font-pliant)", "Pliant", "Arial Black", "Arial", "sans-serif"]
+      "$value": ["var(--font-erica-one)", "Erica One", "Arial Black", "Arial", "sans-serif"]
     },
     "mono": {
       "$value": ["var(--font-dm-mono)", "DM Mono", "ui-monospace", "SFMono-Regular", "monospace"]
@@ -27,6 +27,10 @@
     },
     "heavy": {
       "$value": 800
+    },
+    "display": {
+      "$value": 400,
+      "$description": "The display face has one weight; never synthesise a bolder one."
     }
   },
   "font-size": {
@@ -124,12 +128,6 @@
         "value": 0.06,
         "unit": "em"
       }
-    }
-  },
-  "font-width": {
-    "$description": "font-stretch for the display face: wide.",
-    "display": {
-      "$value": "115%"
     }
   }
 }
