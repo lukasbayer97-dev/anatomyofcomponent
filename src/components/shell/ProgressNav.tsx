@@ -19,7 +19,8 @@ import { useTheme } from "./useTheme";
  * highlight that slides to the chapter in view, and plain pills for System Health and the spec cards. It
  * takes the current section's colours, so it reads as part of the page rather than a bar on top of it. On
  * small screens the number pill moves to a bar at the bottom of the screen; like the header, it only
- * shows once the story starts, never over the home page or the contents. J and K still move between
+ * shows once the story starts, never over the home page or the contents (hidden, not just transparent, so
+ * Safari doesn't tint its bottom bar from it). J and K still move between
  * chapters (StoryShell).
  */
 export function ProgressNav({ active }: { active: ChapterId }) {
@@ -50,15 +51,17 @@ export function ProgressNav({ active }: { active: ChapterId }) {
       <div className="mx-auto flex h-18 max-w-[100rem] items-center gap-3 px-(--ds-space-gutter)">
         <a href="#top" className="display-type flex min-w-0 flex-1 items-center gap-2 text-body">
           <LogoMark className="size-5 shrink-0" />
-          <span className="truncate">{ui.siteTitle}</span>
+          <span className="min-w-0 leading-tight text-balance">{ui.siteTitle}</span>
         </a>
 
         <nav
           aria-label={ui.nav.label}
           title={ui.nav.shortcuts}
           inert={!inStory}
-          className={`fixed inset-x-0 bottom-[max(0.875rem,env(safe-area-inset-bottom))] flex justify-center transition-[translate,opacity] duration-300 motion-reduce:transition-none md:static ${
-            inStory ? "" : "max-md:pointer-events-none max-md:translate-y-full max-md:opacity-0"
+          className={`fixed inset-x-0 bottom-[max(0.875rem,env(safe-area-inset-bottom))] flex justify-center transition-[translate,opacity,visibility] duration-300 motion-reduce:transition-none md:static ${
+            inStory
+              ? ""
+              : "max-md:pointer-events-none max-md:invisible max-md:translate-y-full max-md:opacity-0"
           }`}
         >
           <ol className="flex items-center rounded-pill border-2 border-current bg-surface-canvas p-1 transition-colors duration-500">

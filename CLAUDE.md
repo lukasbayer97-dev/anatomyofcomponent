@@ -64,6 +64,9 @@ Rules:
 - Light bases are the saturated chapter colour (`swatch` is that colour in every mode: nav rail, contents tiles).
   One fixed `SectionBackdrop` paints the page behind every `[data-palette]` section and grows the next section's
   colour as a circle when the active section changes; sections are transparent while it runs.
+  It also sets `theme-color` to the active section's base, so the browser's own bars (Safari top and bottom) are
+  always the section colour (Lukas, Dec 2026). Never leave a coloured fixed element at a screen edge while it is
+  hidden: make it `invisible`, or Safari tints its bars from it. The nav wordmark wraps, never truncates.
 - No AI-slop patterns: no purple-blue gradients (the pastel foil is the one exception), glassmorphism, icon feature cards, sparkle/rocket
   emoji, XP/levels/badges/leaderboards, confetti. One big celebration only, in the outro.
 - Flag, don't guess: scope, story, balance or visual-direction questions go to README "Decisions for Lukas".

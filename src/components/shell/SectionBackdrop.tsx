@@ -34,10 +34,22 @@ export function SectionBackdrop() {
     // The page canvas follows the active section too, so the browser's scrollbar track (painted on the
     // canvas, outside this layer) matches the backdrop and its thumb takes the section's foreground.
     const root = document.documentElement;
+    // The browser's bars follow too: theme-color (Safari, Chrome on Android) takes the section's resolved
+    // base colour. Safari also tints its bars from fixed elements at the screen edges; this layer is the
+    // only one there, so both agree.
+    const meta =
+      document.querySelector<HTMLMetaElement>('meta[name="theme-color"]') ??
+      document.head.appendChild(Object.assign(document.createElement("meta"), { name: "theme-color" }));
+    let painted = "";
     const paintCanvas = (id: string) => {
+      painted = id;
       root.style.setProperty("--page-base", colour(id));
       root.style.setProperty("--page-fg", ink(id));
+      meta.content = getComputedStyle(root).getPropertyValue("--page-base").trim();
     };
+    // Switching between light and dark changes the colours under the same section.
+    const themeWatch = new MutationObserver(() => painted && paintCanvas(painted));
+    themeWatch.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const line = window.innerHeight * 0.4;
     const first = sections.find((s) => s.getBoundingClientRect().bottom > line) ?? sections[0];
@@ -99,6 +111,7 @@ export function SectionBackdrop() {
 
     return () => {
       observer.disconnect();
+      themeWatch.disconnect();
       cancelAnimationFrame(frame);
       delete root.dataset.backdrop;
       root.style.removeProperty("--page-base");

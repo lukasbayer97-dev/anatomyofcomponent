@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Mono, Erica_One, Host_Grotesk } from "next/font/google";
 import { content } from "@/content";
+import { DEFAULT_MODE, getToken, modeKey } from "@/tokens";
 import { THEME_STORAGE_KEY } from "@/lib/safe-storage";
 import "./globals.css";
 import { INTRO_SEEN_KEY } from "@/components/splash/intro-events";
@@ -30,7 +31,12 @@ export const metadata: Metadata = {
   authors: [{ name: content.ui.author }],
 };
 
-export const viewport: Viewport = { colorScheme: "light dark" };
+// The browser's own bars (Safari's top and bottom, Android's status bar) start in the home page's black;
+// SectionBackdrop then keeps them in the colour of the section in view.
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: String(getToken("color-stage-bg").values[modeKey(DEFAULT_MODE.theme, DEFAULT_MODE.brand)]),
+};
 
 // Sets the theme before first paint: saved choice first, then the OS preference. Wrapped in try/catch
 // because storage can be unavailable.
