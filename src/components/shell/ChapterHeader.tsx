@@ -37,11 +37,11 @@ export function ChapterTiles({
           className="absolute top-0 right-0 w-[min(48%,52svh)] lg:w-[min(calc(40%-0.6*var(--ds-space-gutter)),52svh)]"
         />
         <div className="grid gap-5 pt-[30svh] lg:col-span-full">
-          <h2 id={headingId} className="type-h2 max-w-[14ch]">
+          <h2 id={headingId} className="type-h1 max-w-[14ch]">
             <span className="sr-only">{ui.nav.chapter(chapter.number)}: </span>
             {chapter.title}
           </h2>
-          <p className="type-lead">{chapter.promise}</p>
+          <p className="type-body">{chapter.promise}</p>
         </div>
       </header>
 
@@ -52,15 +52,15 @@ export function ChapterTiles({
             aria-label={ui.sections.why}
             className="brief__why tile bento-tile bg-surface-inverse text-text-inverse"
           >
-            <p className="type-eyebrow">{ui.sections.why}</p>
-            <RichBlock block={chapter.why} className="type-lead" />
+            <p className="type-label">{ui.sections.why}</p>
+            <RichBlock block={chapter.why} className="type-body" />
           </section>
           {hasContent(chapter.beat) && (
             <section
               aria-label={ui.sections.story}
               className="brief__story tile tile--line grid content-start gap-5"
             >
-              <p className="type-eyebrow">{ui.sections.story}</p>
+              <p className="type-label">{ui.sections.story}</p>
               <RichBlocks blocks={chapter.beat} className="text-pretty" />
             </section>
           )}
@@ -68,9 +68,9 @@ export function ChapterTiles({
             aria-label={ui.sections.lesson}
             className="brief__lesson tile tile--line grid content-start gap-8"
           >
-            <p className="type-eyebrow">{ui.sections.lesson}</p>
+            <p className="type-label">{ui.sections.lesson}</p>
             <div className="grid gap-5">
-              <h3 className="type-h3">{chapter.lesson.title}</h3>
+              <h3 className="type-h2">{chapter.lesson.title}</h3>
               <RichBlocks blocks={chapter.lesson.body} className="text-pretty" />
             </div>
           </section>

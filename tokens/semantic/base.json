@@ -127,11 +127,11 @@
     }
   },
   "text-style": {
-    "$description": "Font sizes by role, not by size. Six sizes: poster, display and title for the display face (h1-h3), heading for leads, body, and label for everything small.",
+    "$description": "Font sizes by role, four styles only (Lukas, Dec 2026): h1 grows poster/display/title by screen width, h2 is title, then body and label. Display-face sizes: poster, display, title.",
     "$type": "dimension",
     "poster": {
       "$value": "{font-size.1000}",
-      "$description": "Chapter titles (h2) on wide screens."
+      "$description": "h1 (chapter, contents and home titles) on wide screens."
     },
     "display": {
       "$value": "{font-size.900}"
@@ -139,18 +139,13 @@
     "title": {
       "$value": "{font-size.700}"
     },
-    "lead": {
-      "$value": "{font-size.600}",
-      "$description": "Subtitles, promises and the why text (type-lead) from 40rem up."
-    },
-    "heading": {
-      "$value": "{font-size.500}"
-    },
     "body": {
-      "$value": "{font-size.300}"
+      "$value": "{font-size.400}",
+      "$description": "Reading text, subtitles and promises (type-body)."
     },
     "label": {
-      "$value": "{font-size.200}"
+      "$value": "{font-size.200}",
+      "$description": "Section labels, challenge steps, meta, hints and spec values (type-label)."
     }
   }
 }

@@ -82,10 +82,10 @@ export function OutroLanding() {
   return (
     <section aria-labelledby="outro-landing-title" className="grid gap-12">
       <ReadRow label={t.label}>
-        <h3 id="outro-landing-title" className="type-h3">
+        <h3 id="outro-landing-title" className="type-h2">
           {t.heading}
         </h3>
-        <p className="type-lead">{t.intro}</p>
+        <p className="type-body">{t.intro}</p>
       </ReadRow>
       <ReadRow label={t.healthLabel}>
         <HealthMeter size="large" />
@@ -107,7 +107,7 @@ export function OutroLanding() {
               }}
               className={`landing-part ${p.area === "action" ? "landing-part--action" : ""}`}
             >
-              <span className="display-type text-heading tabular-nums">{pad2(chapter.number)}</span>
+              <span className="type-h2 tabular-nums">{pad2(chapter.number)}</span>
               <span className="grid gap-1">
                 <span className="font-semibold">
                   {p.area === "action" ? t.slot : chapter.challenge!.card.title}
@@ -128,7 +128,7 @@ export function OutroLanding() {
       </ul>
 
       <ReadRow>
-        <p aria-hidden className="type-h3">
+        <p aria-hidden className="type-h2">
           {landed ? t.landed : t.waiting}
         </p>
         <p className="text-pretty">{t.portfolio.text}</p>

@@ -99,17 +99,14 @@ tokens/*.json (DTCG) ──Style Dictionary──▶ src/styles/generated/tokens
 
 **Challenge vocabulary.** Every challenge (and the token flow) uses four pieces only: `.panel` (square ink outline) holds things, `.slot` (dashed) receives them, `.option` is a panel you pick (filled with the chapter colour when chosen), `.step-intro` is plain body copy under a `type-h4` step heading. Feedback is a `.feedback-line` (icon, words, a rule above), never a coloured box; tone is carried by the icon and the words. A finished challenge adds one row, "Your result": the chapter-colour box with the verdict and the principle, then "How I handled it" and the spec card, the same shape as the black "why" row. Chapter 00 opens with a plain-language primer ("New to design systems?": foundations, components, guidelines; one tile each).
 
-**Type scale.** One class per role (`components.css`, "Type scale"), so a reader can tell the level of any text by its look alone:
+**Type scale.** Four styles and no others (Lukas, Dec 2026; `components.css`, "Type scale"):
 
-| Role                                                                                         | Class                       | Element | Look                                                    |
-| -------------------------------------------------------------------------------------------- | --------------------------- | ------- | ------------------------------------------------------- |
-| Home title                                                                                   | `.type-h1`                  | h1      | Erica One , sized to fill the screen                    |
-| Chapter and contents title                                                                   | `.type-h2`                  | h2      | Erica One , title → display → poster (2.25, 4, 5.5 rem) |
-| Section title (lesson, challenge, outro, tally)                                              | `.type-h3`                  | h3      | Erica One , title (2.25 rem); big figures borrow it     |
-| Subtitle (byline, promise, why, intro)                                                       | `.type-lead`                | p       | Host Grotesk, heading → lead (1.375, 1.75 rem)          |
-| Section label ("Why it matters", "The lesson", "Who it's for") and a step inside a challenge | `.type-eyebrow`, `.type-h4` | p, h4   | heading size (1.375 rem), semibold                      |
-| Reading text                                                                                 | (default)                   | p, li   | body (1 rem)                                            |
-| Meta, hints, spec values, labels inside a specimen                                           | `text-label`                | any     | label (0.875 rem)                                       |
+| Style | Class                          | Used for                                                                                   | Look                                                                                 |
+| ----- | ------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| h1    | `.type-h1`                     | Home title (sized to fill the screen), chapter and contents titles                         | Erica One, title → display → poster (2.25, 4, 5.5 rem)                               |
+| h2    | `.type-h2`                     | Headings inside a section (lesson, challenge, outro, tally), tile numbers, big figures     | Erica One, title (2.25 rem)                                                          |
+| body  | `.type-body` (and the default) | Reading text, subtitles, promises, the why text                                            | Host Grotesk, 1.125 rem, regular                                                     |
+| label | `.type-label`, `text-label`    | Section labels ("Why it matters", "The lesson"), challenge steps, meta, hints, spec values | Host Grotesk (DM Mono for spec values), 0.875 rem; section labels and steps semibold |
 
 The caption size (0.75 rem) is gone; everything small is the label size. Astryx's theme gives every `<p>` its own 14 px body size; outside the specimens paragraphs take the page's body size, so body text is one size everywhere. Specimens (anything inside an `AstryxScope`, and the mock screens of the challenges) keep the type of the product they show.
 

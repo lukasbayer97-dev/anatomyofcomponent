@@ -93,12 +93,12 @@
     word-spacing: 0.06em;
     line-height: 0.96;
   }
-  /* ---------- Type scale: one class per role ----------
-     Seven roles, and every heading level has exactly one look, so a reader can tell the level by eye:
-     h1 the home title (display face, sized to fit), h2 a chapter or the contents (display, biggest),
-     h3 a section inside a chapter (display, title size), lead a subtitle or promise (sans, large),
-     h4 a step inside a challenge and eyebrow a section label (both heading size, semibold),
-     body for reading, label for meta, hints and spec values. Figures (big tabular numbers) borrow h3. */
+  /* ---------- Type scale: four styles, nothing else ----------
+     h1   the display face, biggest: the home title (sized to fit) and every chapter and contents title.
+     h2   the display face, title size: a heading inside a section, a lesson title, a figure.
+     body the sans for reading, subtitles and promises included.
+     label the sans, small: section labels, challenge steps, meta, hints and spec values.
+     Lukas, Dec 2026. A new size or weight for a role is a token change, never a one-off. */
   /* Astryx's theme gives every <p> its own 14px body size and text colour. Outside a specimen a paragraph
      takes the page's body type instead, so body text is one size everywhere; inside an AstryxScope (a nested
      Theme) the Astryx rule comes back. */
@@ -110,53 +110,42 @@
     font: revert-layer;
     color: revert-layer;
   }
-  .type-h2 {
-    font-size: var(--ds-text-style-title);
-    line-height: 0.96;
-    text-wrap: balance;
-  }
-  @media (width >= 420px) {
-    .type-h2 {
-      font-size: var(--ds-text-style-display);
-    }
-  }
-  @media (width >= 64rem) {
-    .type-h2 {
-      font-size: var(--ds-text-style-poster);
-    }
-  }
-  .type-h3 {
-    font-size: var(--ds-text-style-title);
-    line-height: 0.96;
-    text-wrap: balance;
-  }
   .type-h1,
-  .type-h2,
-  .type-h3 {
+  .type-h2 {
     font-family: var(--ds-font-family-display);
     font-weight: var(--ds-font-weight-display);
     font-synthesis: none;
     letter-spacing: -0.01em;
     word-spacing: 0.06em;
+    line-height: 0.96;
+    text-wrap: balance;
   }
-  .type-lead {
-    font-size: var(--ds-text-style-heading);
-    line-height: var(--ds-line-height-snug);
-    text-wrap: pretty;
+  .type-h1 {
+    font-size: var(--ds-text-style-title);
   }
-  @media (width >= 40rem) {
-    .type-lead {
-      font-size: var(--ds-text-style-lead);
-      line-height: var(--ds-line-height-snug);
+  @media (width >= 420px) {
+    .type-h1 {
+      font-size: var(--ds-text-style-display);
     }
   }
-  /* A section label ("Why it matters", "The lesson", "Challenge", "Who it's for") and a step inside a
-     challenge: one look, clearly bigger and bolder than body text. */
-  .type-eyebrow,
-  .type-h4 {
-    font-size: var(--ds-text-style-heading);
+  @media (width >= 64rem) {
+    .type-h1 {
+      font-size: var(--ds-text-style-poster);
+    }
+  }
+  .type-h2 {
+    font-size: var(--ds-text-style-title);
+  }
+  .type-body {
+    font-size: var(--ds-text-style-body);
+    font-weight: var(--ds-font-weight-regular);
+    line-height: var(--ds-line-height-normal);
+    text-wrap: pretty;
+  }
+  .type-label {
+    font-size: var(--ds-text-style-label);
     font-weight: var(--ds-font-weight-semibold);
-    line-height: var(--ds-line-height-snug);
+    line-height: var(--ds-line-height-normal);
   }
 
   /* The reading order: rows, top to bottom, each opened by a rule. A row's label sits in the left third and its
@@ -802,6 +791,24 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
+    background: var(--page-base);
+  }
+  /* Safari (iOS 26 on) colours its top and bottom bars from fixed elements touching the screen edges, not
+     from theme-color. These two hairlines in the active section's base are what it reads, so its bars
+     are always the section colour, on scroll up and down alike. Under the header and the chapter bar. */
+  .chrome-edge {
+    position: fixed;
+    inset-inline: 0;
+    z-index: 30;
+    height: var(--ds-space-1);
+    background: var(--page-base);
+    pointer-events: none;
+  }
+  .chrome-edge--top {
+    top: 0;
+  }
+  .chrome-edge--bottom {
+    bottom: 0;
   }
   .section-backdrop__layer {
     position: absolute;

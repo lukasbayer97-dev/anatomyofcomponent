@@ -8,7 +8,7 @@ export function DecisionTally() {
   return (
     <div className="grid content-start gap-4">
       <div className="grid gap-2">
-        <h3 className="type-h3">{t.tallyHeading}</h3>
+        <h3 className="type-h2">{t.tallyHeading}</h3>
         <p>{t.tallyIntro}</p>
       </div>
       <table className="w-full max-w-3xl border-collapse text-left text-label">
@@ -29,7 +29,7 @@ export function DecisionTally() {
               {t.tallyTotal(total)}
             </th>
             <td className="py-2 pr-4 text-text-muted">{t.tallyModes}</td>
-            <td className="py-2 text-right font-mono text-heading font-semibold text-(--accent) tabular-nums">
+            <td className="py-2 text-right font-mono font-semibold text-(--accent) tabular-nums">
               {withModes}
             </td>
           </tr>

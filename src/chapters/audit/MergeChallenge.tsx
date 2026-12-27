@@ -135,7 +135,7 @@ export function MergeChallenge({
                 initial={{ opacity: 0.3, y: reduce ? 0 : -6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={springs.snappy}
-                className="text-title leading-none font-semibold text-(--accent) tabular-nums"
+                className="type-h2 text-(--accent) tabular-nums"
               >
                 {variants}
               </motion.span>
@@ -289,7 +289,7 @@ function Zone({
     >
       <header className="flex items-start justify-between gap-2">
         <div className="grid gap-0.5">
-          <h4 id={`zone-${id}`} className="type-h4">
+          <h4 id={`zone-${id}`} className="type-label">
             {g.name}{" "}
             <span className="font-normal font-mono text-label text-text-muted tabular-nums">
               {items.length}

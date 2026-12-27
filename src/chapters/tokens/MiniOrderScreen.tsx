@@ -53,7 +53,7 @@ export function MiniOrderScreen({
         <div className="flex items-end justify-between gap-4">
           <div className="grid gap-1">
             <span className="text-label text-text-muted">Total</span>
-            <span className="text-heading font-semibold tabular-nums" style={c("totalFg")}>
+            <span className="type-body font-semibold tabular-nums" style={c("totalFg")}>
               € 12.480,00
             </span>
           </div>

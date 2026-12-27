@@ -122,7 +122,7 @@ function Gauge({ id, label, value }: { id: string; label: string; value: number 
         <span id={`gauge-${id}`} className="font-semibold">
           {label}
         </span>
-        <span className="display-type text-title tabular-nums">{value}</span>
+        <span className="type-h2 tabular-nums">{value}</span>
       </div>
       <div
         role="meter"

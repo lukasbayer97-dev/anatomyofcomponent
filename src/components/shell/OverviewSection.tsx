@@ -48,15 +48,15 @@ export function OverviewSection() {
       <div className="mx-auto grid min-h-svh max-w-[100rem] content-start gap-(--ds-space-section) px-(--ds-space-gutter) py-(--ds-space-section)">
         <header className="bento items-stretch">
           <div className="col-span-2 grid content-end gap-5 pb-(--ds-space-gutter) md:col-span-6 lg:col-span-6 lg:row-span-2">
-            <p className="type-eyebrow">{copy.contentsLabel}</p>
-            <h2 id="contents-title" className="type-h2">
+            <p className="type-label">{copy.contentsLabel}</p>
+            <h2 id="contents-title" className="type-h1">
               {copy.contents}
             </h2>
-            <p className="type-lead">{copy.contentsPromise}</p>
+            <p className="type-body">{copy.contentsPromise}</p>
           </div>
           {copy.scope.map((item, i) => (
             <section key={item.title} aria-label={item.title} className={`tile bento-tile ${SCOPE[i]}`}>
-              <h3 className="type-eyebrow">{item.title}</h3>
+              <h3 className="type-label">{item.title}</h3>
               <p className="text-pretty">{item.text}</p>
             </section>
           ))}
@@ -70,7 +70,7 @@ export function OverviewSection() {
                 <li key={c.id} style={chapterStyle(c.id)} className={`grid ${cell.span}`}>
                   <a href={`#${c.id}`} className="nav-tile group">
                     <ChapterShape id={c.id} className="nav-tile__shape" />
-                    <span className="type-h3 relative tabular-nums">{pad2(c.number)}</span>
+                    <span className="type-h2 relative tabular-nums">{pad2(c.number)}</span>
                     <span className="relative grid max-w-xl gap-2 pr-[20%]">
                       <span className="font-semibold text-pretty">
                         <span className="sr-only">{ui.nav.chapter(c.number)}: </span>

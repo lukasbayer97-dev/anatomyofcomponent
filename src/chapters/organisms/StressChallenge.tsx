@@ -137,7 +137,7 @@ export function StressChallenge({
             aria-label={t.dialogLabel}
             className="grid w-full max-w-[22rem] gap-5 border-2 border-text-default p-6"
           >
-            {region("title", <span className="display-type block text-heading">{text("title")}</span>)}
+            {region("title", <span className="type-body block font-semibold">{text("title")}</span>)}
 
             <div className="grid gap-1.5">
               {region(
@@ -194,7 +194,7 @@ export function StressChallenge({
 
         <section aria-labelledby="org-found" className="grid gap-3">
           <p className="step-intro">{t.intro}</p>
-          <h4 id="org-found" className="type-h4">
+          <h4 id="org-found" className="type-label">
             {t.foundList} ({fixed.length}/{BROKEN.length})
           </h4>
           {fixed.length === 0 ? (
@@ -217,7 +217,7 @@ export function StressChallenge({
 
       <section aria-labelledby="org-address" className="grid gap-5">
         <div className="grid gap-1">
-          <h4 id="org-address" className="type-h4">
+          <h4 id="org-address" className="type-label">
             {t.addressHeading}
           </h4>
           <p className="step-intro">{layoutDone ? t.addressIntro : t.addressLocked}</p>

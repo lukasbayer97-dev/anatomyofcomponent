@@ -119,7 +119,7 @@ export function ChallengeFrame({
         <Pulse trigger={pulse} />
         <header className="read-row">
           <div className="read-row__label">
-            <p className="type-eyebrow">{ui.challenge.eyebrow}</p>
+            <p className="type-label">{ui.challenge.eyebrow}</p>
             {statusLabel && (
               <p className="mt-1 flex items-center gap-1">
                 {record?.status !== "skipped" && <Icon name="check" size={16} />}
@@ -128,7 +128,7 @@ export function ChallengeFrame({
             )}
           </div>
           <div className="read-row__body">
-            <h3 id={`${spec.id}-title`} className="type-h3">
+            <h3 id={`${spec.id}-title`} className="type-h2">
               {spec.title}
             </h3>
             <p className="text-pretty">{spec.goal}</p>
@@ -210,12 +210,12 @@ export function ChallengeFrame({
         {(result || (finished && isOpen)) && (
           <div ref={resultRef} tabIndex={-1} className="read-row outline-none">
             <div className="read-row__label">
-              <p className="type-eyebrow">{ui.challenge.resultLabel}</p>
+              <p className="type-label">{ui.challenge.resultLabel}</p>
             </div>
             <div className="read-row__body">
               <div className="tile grid gap-4 bg-(--field) text-(--on-field)">
                 {result && (
-                  <p className="type-lead flex items-start gap-3">
+                  <p className="type-body flex items-start gap-3">
                     <ToneIcon tone={result.feedback.tone} />
                     <span>{result.feedback.message}</span>
                   </p>
@@ -224,7 +224,7 @@ export function ChallengeFrame({
               </div>
               {hasContent(spec.inPractice) && (
                 <>
-                  <h4 className="type-h4">{ui.challenge.inPractice}</h4>
+                  <h4 className="type-label">{ui.challenge.inPractice}</h4>
                   <RichBlock block={spec.inPractice} className="text-pretty" />
                 </>
               )}

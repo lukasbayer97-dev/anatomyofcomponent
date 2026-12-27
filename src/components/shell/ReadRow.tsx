@@ -23,7 +23,7 @@ export function ReadRow({
       aria-label={typeof label === "string" ? label : undefined}
       className={`read-row ${wide ? "read-row--wide" : ""} ${className}`}
     >
-      <div className="read-row__label">{label && <p className="type-eyebrow">{label}</p>}</div>
+      <div className="read-row__label">{label && <p className="type-label">{label}</p>}</div>
       <div className="read-row__body">{children}</div>
     </section>
   );

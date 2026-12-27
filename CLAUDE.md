@@ -37,9 +37,10 @@ Rules:
   mirrored every other chapter (`.brief--mirror`). Then rows (`ReadRow`): rule, label one tile, content three tiles; extras,
   challenge header. Steps of a challenge run full width. Alternate the grid only on purpose; no other side-by-side panels.
   Breathing room between rows, blocks and sections is `space-section`; don't squeeze a section into one screen.
-- Type: one class per role (components.css "Type scale", table in README): type-h1/h2/h3 (Erica One), type-lead
-  (subtitles), type-eyebrow and type-h4 (section labels and challenge steps, one look: heading size, semibold), body, text-label (meta). No other sizes in chrome;
-  each heading level has exactly one look. No caption size.
+- Type: four styles only (Lukas, Dec 2026; components.css "Type scale", table in README): type-h1 (Erica One, chapter,
+  contents and home titles), type-h2 (Erica One, title size: headings inside a section, figures), type-body (reading text,
+  subtitles, promises) and type-label / text-label (section labels, challenge steps, meta, spec values). No other sizes;
+  no lead, eyebrow, h3 or h4 styles.
 - Read .claude/skills/frontend-design before restyling: no all-caps mono labels, middle-dot meta strings or identical rounded cards.
 - Every section is a scroll stop (mandatory snap on html, proximity on touch screens so swipes keep their momentum, `.chapter-section` snaps to start; chapters under the
   72px nav, home and contents at the top). Tall sections scroll freely inside; don't add snap points within them.
@@ -65,8 +66,8 @@ Rules:
   One fixed `SectionBackdrop` paints the page behind every `[data-palette]` section and grows the next section's
   colour as a circle when the active section changes; sections are transparent while it runs.
   It also sets `theme-color` to the active section's base, so the browser's own bars (Safari top and bottom) are
-  always the section colour (Lukas, Dec 2026). Never leave a coloured fixed element at a screen edge while it is
-  hidden: make it `invisible`, or Safari tints its bars from it. The nav wordmark wraps, never truncates.
+  always the section colour (Lukas, Dec 2026). Safari 26 ignores theme-color and reads fixed elements at the screen edges: the two `chrome-edge` hairlines carry
+  `--page-base` for it. Never leave another coloured fixed element at a screen edge while it is hidden: make it `invisible`. The nav wordmark wraps, never truncates.
 - No AI-slop patterns: no purple-blue gradients (the pastel foil is the one exception), glassmorphism, icon feature cards, sparkle/rocket
   emoji, XP/levels/badges/leaderboards, confetti. One big celebration only, in the outro.
 - Flag, don't guess: scope, story, balance or visual-direction questions go to README "Decisions for Lukas".

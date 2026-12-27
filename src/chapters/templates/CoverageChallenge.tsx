@@ -100,7 +100,7 @@ export function CoverageChallenge({
             <span id="tpl-coverage" className="font-semibold">
               {t.coverageLabel}
             </span>
-            <span className="display-type text-title tabular-nums">{coverage}%</span>
+            <span className="type-h2 tabular-nums">{coverage}%</span>
           </div>
           <div
             role="meter"

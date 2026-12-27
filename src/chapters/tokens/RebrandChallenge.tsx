@@ -152,7 +152,7 @@ export function RebrandChallenge({
         {/* ---------------- Hard-coded ---------------- */}
         <section aria-labelledby="rebrand-hard" className="grid content-start gap-4">
           <header className="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 id="rebrand-hard" className="type-h4">
+            <h4 id="rebrand-hard" className="type-label">
               {t.hardTitle}
             </h4>
             <Counter value={changed.size} total={TOTAL} files={filesTouched} label={t.valuesLabel} />
@@ -242,7 +242,7 @@ export function RebrandChallenge({
         {/* ---------------- Tokens ---------------- */}
         <section aria-labelledby="rebrand-tokens" className="grid content-start gap-4">
           <header className="flex flex-wrap items-baseline justify-between gap-2">
-            <h4 id="rebrand-tokens" className="type-h4">
+            <h4 id="rebrand-tokens" className="type-label">
               {t.tokenTitle}
             </h4>
             <Counter value={tokensDone ? 1 : 0} total={1} files={tokensDone ? 1 : 0} label={t.aliasLabel} />
@@ -293,7 +293,7 @@ export function RebrandChallenge({
             transition={springs.settle}
             className="grid gap-3"
           >
-            <h4 className="type-h4">{t.compareTitle}</h4>
+            <h4 className="type-label">{t.compareTitle}</h4>
             <CompareBar label={t.hardTitle} value={TOTAL} max={TOTAL} detail={t.compareHard(TOTAL, FILES)} />
             <CompareBar label={t.tokenTitle} value={1} max={TOTAL} detail={t.compareTokens} />
           </motion.div>

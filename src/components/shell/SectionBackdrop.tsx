@@ -35,8 +35,8 @@ export function SectionBackdrop() {
     // canvas, outside this layer) matches the backdrop and its thumb takes the section's foreground.
     const root = document.documentElement;
     // The browser's bars follow too: theme-color (Safari, Chrome on Android) takes the section's resolved
-    // base colour. Safari also tints its bars from fixed elements at the screen edges; this layer is the
-    // only one there, so both agree.
+    // base colour. Safari 26 tints its bars from fixed elements at the screen edges instead: the two
+    // chrome-edge hairlines take --page-base, so both agree.
     const meta =
       document.querySelector<HTMLMetaElement>('meta[name="theme-color"]') ??
       document.head.appendChild(Object.assign(document.createElement("meta"), { name: "theme-color" }));
@@ -114,9 +114,13 @@ export function SectionBackdrop() {
   }, []);
 
   return (
-    <div aria-hidden className="section-backdrop">
-      <div ref={baseRef} className="section-backdrop__layer" />
-      <div ref={revealRef} className="section-backdrop__disc" />
-    </div>
+    <>
+      <div aria-hidden className="section-backdrop">
+        <div ref={baseRef} className="section-backdrop__layer" />
+        <div ref={revealRef} className="section-backdrop__disc" />
+      </div>
+      <div aria-hidden className="chrome-edge chrome-edge--top" />
+      <div aria-hidden className="chrome-edge chrome-edge--bottom" />
+    </>
   );
 }

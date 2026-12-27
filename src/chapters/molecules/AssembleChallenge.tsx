@@ -98,7 +98,7 @@ export function AssembleChallenge({
     <div className="grid gap-10">
       <section aria-labelledby="mol-parts" className="grid gap-4">
         <div className="grid gap-1">
-          <h4 id="mol-parts" className="type-h4">
+          <h4 id="mol-parts" className="type-label">
             {t.partsHeading}
           </h4>
           <p className="step-intro">{t.partsIntro}</p>
@@ -142,7 +142,7 @@ export function AssembleChallenge({
       {assembled && (
         <section aria-labelledby="mol-wiring" className="grid gap-6 lg:grid-cols-2 lg:items-start">
           <div className="grid gap-3">
-            <h4 id="mol-wiring" className="type-h4">
+            <h4 id="mol-wiring" className="type-label">
               {t.wiringHeading}
             </h4>
             <div aria-label={t.fieldLabel} role="group" className="border-2 border-text-default p-6">
@@ -170,7 +170,7 @@ export function AssembleChallenge({
           </div>
 
           <fieldset className="grid gap-3" disabled={locked}>
-            <legend className="type-h4 mb-1">{t.messageHeading}</legend>
+            <legend className="type-label mb-1">{t.messageHeading}</legend>
             <p className="step-intro">{t.messageIntro}</p>
             <div role="radiogroup" aria-label={t.messageHeading} className="grid gap-2">
               {t.messages.map((m) => (

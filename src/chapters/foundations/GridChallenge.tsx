@@ -133,7 +133,7 @@ export function GridChallenge({ onComplete, onFeedback, solutionRevealed, onSolu
           className="relative"
         >
           <Measure px={gaps.padding} active={focused === "padding"} ok={gapOk("padding")} />
-          <p className="text-heading leading-tight font-semibold">{t.card.title}</p>
+          <p className="type-body font-semibold">{t.card.title}</p>
           <Gap px={gaps.titleMeta} active={focused === "titleMeta"} ok={gapOk("titleMeta")} />
           <p className="text-label" style={{ color: metaColor, transition: "color 200ms" }}>
             {t.card.meta}
@@ -154,7 +154,7 @@ export function GridChallenge({ onComplete, onFeedback, solutionRevealed, onSolu
       {/* Controls */}
       <div className="grid gap-10">
         <fieldset className="grid gap-4" disabled={locked}>
-          <legend className="type-h4 mb-1">{t.spacingHeading}</legend>
+          <legend className="type-label mb-1">{t.spacingHeading}</legend>
           <p className="step-intro">{t.spacingIntro}</p>
           <ul className="grid gap-4">
             {GAPS.map((g) => {
@@ -196,7 +196,7 @@ export function GridChallenge({ onComplete, onFeedback, solutionRevealed, onSolu
         </fieldset>
 
         <fieldset className="grid gap-3" disabled={locked}>
-          <legend className="type-h4 mb-1">{t.colorHeading}</legend>
+          <legend className="type-label mb-1">{t.colorHeading}</legend>
           <p className="step-intro">{t.colorIntro}</p>
           <div role="radiogroup" aria-label={t.colorHeading} className="grid gap-2 sm:grid-cols-2">
             {SWATCHES.map((name) => {

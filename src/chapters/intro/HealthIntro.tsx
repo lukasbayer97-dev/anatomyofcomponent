@@ -17,13 +17,13 @@ export function HealthIntro() {
   return (
     <div className="grid gap-10">
       <div className="grid content-start gap-4">
-        <h3 className="type-h3">{t.healthHeading}</h3>
+        <h3 className="type-h2">{t.healthHeading}</h3>
         <HealthMeter size="large" />
         <p className="text-pretty">{t.healthBody}</p>
         <p className="text-pretty">{t.cardsBody}</p>
       </div>
       <fieldset className="grid content-start gap-3">
-        <legend className="type-eyebrow mb-3">{ui.pace.label}</legend>
+        <legend className="type-label mb-3">{ui.pace.label}</legend>
         {(
           [
             ["play", ui.pace.play, ui.pace.playHint],
