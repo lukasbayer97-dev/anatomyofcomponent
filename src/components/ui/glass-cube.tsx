@@ -456,8 +456,8 @@ export function createGlassRenderer(canvas: HTMLCanvasElement, maxPixels = 3_200
   function resize() {
     cssW = Math.max(1, canvas.clientWidth);
     cssH = Math.max(1, canvas.clientHeight);
-    // Phones get 1.5x at most: the glass reads the same, and the GPU stays free for scrolling.
-    const cap = window.matchMedia("(pointer: coarse)").matches ? 1.5 : 2;
+    // Phones draw at 1x: every pixel is ray-traced twice, and the GPU has to stay free for scrolling.
+    const cap = window.matchMedia("(pointer: coarse)").matches ? 1 : 2;
     const dpr = Math.min(window.devicePixelRatio || 1, cap);
     const scale = Math.min(dpr, Math.sqrt(maxPixels / (cssW * cssH))) * quality;
     const w = Math.max(1, Math.floor(cssW * scale));

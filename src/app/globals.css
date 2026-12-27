@@ -29,20 +29,19 @@
     color-scheme: light;
     /* Leave room for the sticky progress bar when jumping to a chapter. */
     scroll-padding-top: calc(var(--ds-space-24) + var(--ds-space-4));
-    /* Every section is a stop: home, contents and each chapter. A section taller than the screen scrolls
-       freely inside; scrolling past its end stops at the start of the next one. */
-    scroll-snap-type: y mandatory;
     /* Decorative shapes and full-bleed bands may reach past the edge; the page never scrolls sideways. */
     overflow-x: clip;
   }
   body {
     overflow-x: clip;
   }
-  /* On touch screens the stops are gentler: a swipe keeps its momentum and only settles on a section edge
-     when it ends near one, so scrolling never feels held back. */
-  @media (pointer: coarse) {
+  /* With a mouse or trackpad every section is a stop: home, contents and each chapter. A section taller
+     than the screen scrolls freely inside; scrolling past its end stops at the start of the next one, and
+     the very end of the page is a stop too (.snap-end), so it never jumps back to the outro's start.
+     Touch screens have no stops at all: a swipe keeps its own momentum (Lukas, Dec 2026). */
+  @media (pointer: fine) {
     html {
-      scroll-snap-type: y proximity;
+      scroll-snap-type: y mandatory;
     }
   }
   html[data-theme="dark"] {

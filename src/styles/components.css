@@ -485,6 +485,12 @@
   [data-theme="dark"] .chapter-shape {
     color: var(--swatch);
   }
+  /* The last stop: the very end of the page (see the snap rules in globals.css). */
+  .snap-end {
+    height: 1px;
+    margin-top: -1px;
+    scroll-snap-align: end;
+  }
   /* A chapter section: full-bleed, one base background, one foreground. */
   .chapter-section {
     /* A chapter stops right under the sticky nav (72px; html scroll-padding leaves 112px for other jumps). */

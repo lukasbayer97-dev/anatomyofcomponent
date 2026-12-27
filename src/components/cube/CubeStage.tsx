@@ -169,6 +169,9 @@ function runStage(canvas: HTMLCanvasElement): (() => void) | undefined {
   let frame = 0;
   let last = performance.now();
   let slow = 0;
+  // On touch screens the idle spin runs at 30 fps; while the page moves the cube follows every frame.
+  const touch = window.matchMedia("(pointer: coarse)").matches;
+  let scrolled = 0;
   let quality = 1;
 
   const toCluster = (s: Slot, box: Box, i: number, tumble: number, still: boolean): Cluster => {
@@ -276,6 +279,10 @@ function runStage(canvas: HTMLCanvasElement): (() => void) | undefined {
 
   const draw = (now: number) => {
     frame = 0;
+    if (touch && now - scrolled > 200 && now - last < 30 && !reduce.matches) {
+      frame = requestAnimationFrame(draw);
+      return;
+    }
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     if (!reduce.matches) {
@@ -321,7 +328,11 @@ function runStage(canvas: HTMLCanvasElement): (() => void) | undefined {
 
   renderer.resize();
   request();
-  window.addEventListener("scroll", request, { passive: true });
+  const onScroll = () => {
+    scrolled = performance.now();
+    request();
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onResize);
   document.addEventListener("visibilitychange", request);
   reduce.addEventListener("change", request);
@@ -333,7 +344,7 @@ function runStage(canvas: HTMLCanvasElement): (() => void) | undefined {
 
   return () => {
     cancelAnimationFrame(frame);
-    window.removeEventListener("scroll", request);
+    window.removeEventListener("scroll", onScroll);
     window.removeEventListener("resize", onResize);
     document.removeEventListener("visibilitychange", request);
     reduce.removeEventListener("change", request);

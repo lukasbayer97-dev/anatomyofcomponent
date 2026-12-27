@@ -42,7 +42,7 @@ Rules:
   subtitles, promises) and type-label / text-label (section labels, challenge steps, meta, spec values). No other sizes;
   no lead, eyebrow, h3 or h4 styles.
 - Read .claude/skills/frontend-design before restyling: no all-caps mono labels, middle-dot meta strings or identical rounded cards.
-- Every section is a scroll stop (mandatory snap on html, proximity on touch screens so swipes keep their momentum, `.chapter-section` snaps to start; chapters under the
+- With a mouse or trackpad every section is a scroll stop (mandatory snap on html; `.snap-end` makes the page's end a stop too, so it never jumps back to 09). Touch screens have no snap at all (Lukas, Dec 2026). On phones the cube draws at 1x and idles at 30 fps so scrolling keeps the GPU. Snap details: `.chapter-section` snaps to start; chapters under the
   72px nav, home and contents at the top). Tall sections scroll freely inside; don't add snap points within them.
 - The cube is clear glass (no frost, faint inner light, clean white edges); never milky, no coloured fringes.
 - One entry intro (`EntryIntro`, Lukas Dec 2026, after a kinetic-type study, made our own): about five and a half seconds on the

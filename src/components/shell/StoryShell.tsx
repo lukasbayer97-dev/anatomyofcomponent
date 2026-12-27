@@ -62,6 +62,7 @@ export function StoryShell({ children }: { children: ReactNode }) {
       <main id="story" tabIndex={-1} className="outline-none">
         {children}
       </main>
+      <div aria-hidden className="snap-end" />
     </>
   );
 }
