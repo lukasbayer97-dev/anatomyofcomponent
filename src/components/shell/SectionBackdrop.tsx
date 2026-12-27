@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { cssVar, type TokenName } from "@/tokens";
 
 /** The glide curve: half the distance in the first fifth, then a long soft settle. */
-const glide = cubicBezier(0.25, 0.75, 0.2, 1);
+const GLIDE = "cubic-bezier(0.25, 0.75, 0.2, 1)";
 const REVEAL_MS = 720;
 
 /**
@@ -54,7 +54,7 @@ export function SectionBackdrop() {
     const line = window.innerHeight * 0.4;
     const first = sections.find((s) => s.getBoundingClientRect().bottom > line) ?? sections[0];
     let current = first.dataset.palette!;
-    let frame = 0;
+    let anim: Animation | null = null;
     let pending: string | null = null;
 
     base.style.background = colour(current);
@@ -62,12 +62,11 @@ export function SectionBackdrop() {
     root.dataset.backdrop = "on";
 
     const settle = () => {
-      cancelAnimationFrame(frame);
       if (pending) base.style.background = colour(pending);
       pending = null;
+      anim?.cancel();
+      anim = null;
       reveal.style.background = "transparent";
-      reveal.style.maskImage = "";
-      reveal.style.webkitMaskImage = "";
     };
 
     const show = (id: string) => {
@@ -80,22 +79,17 @@ export function SectionBackdrop() {
         return;
       }
       pending = id;
-      reveal.style.background = colour(id);
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      const R = 1.15 * Math.hypot(w / 2, h / 2);
-      const start = performance.now();
-      const step = (now: number) => {
-        const t = Math.min(1, (now - start) / REVEAL_MS);
-        const r = R * glide(t);
-        const f = Math.max(60, 0.35 * r);
-        const mask = `radial-gradient(circle at 50% 50%, black ${Math.max(0, r - f)}px, transparent ${r}px)`;
-        reveal.style.maskImage = mask;
-        reveal.style.webkitMaskImage = mask;
-        if (t < 1) frame = requestAnimationFrame(step);
-        else settle();
-      };
-      frame = requestAnimationFrame(step);
+      // A disc wide enough to cover the screen's corners once its soft edge (the outer fifth) has passed.
+      const R = 1.15 * Math.hypot(window.innerWidth / 2, window.innerHeight / 2);
+      reveal.style.setProperty("--disc", `${Math.ceil((2 * R) / 0.8)}px`);
+      reveal.style.background = `radial-gradient(closest-side, ${colour(id)} 80%, transparent)`;
+      // Transform only: the compositor runs it, so the page keeps scrolling at full speed meanwhile.
+      anim = reveal.animate([{ transform: "scale(0)" }, { transform: "scale(1)" }], {
+        duration: REVEAL_MS,
+        easing: GLIDE,
+        fill: "forwards",
+      });
+      anim.onfinish = settle;
     };
 
     const observer = new IntersectionObserver(
@@ -112,7 +106,7 @@ export function SectionBackdrop() {
     return () => {
       observer.disconnect();
       themeWatch.disconnect();
-      cancelAnimationFrame(frame);
+      anim?.cancel();
       delete root.dataset.backdrop;
       root.style.removeProperty("--page-base");
       root.style.removeProperty("--page-fg");
@@ -122,27 +116,7 @@ export function SectionBackdrop() {
   return (
     <div aria-hidden className="section-backdrop">
       <div ref={baseRef} className="section-backdrop__layer" />
-      <div ref={revealRef} className="section-backdrop__layer" />
+      <div ref={revealRef} className="section-backdrop__disc" />
     </div>
   );
-}
-
-/** A CSS cubic-bezier timing function, solved per frame (Newton steps on x, then y). */
-function cubicBezier(x1: number, y1: number, x2: number, y2: number) {
-  const coord = (t: number, a: number, b: number) =>
-    3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
-  const slope = (t: number, a: number, b: number) =>
-    3 * a * (1 - t) ** 2 + 6 * (b - a) * t * (1 - t) + 3 * (1 - b) * t * t;
-  return (x: number) => {
-    if (x <= 0) return 0;
-    if (x >= 1) return 1;
-    let t = x;
-    for (let i = 0; i < 8; i++) {
-      const d = slope(t, x1, x2);
-      if (Math.abs(d) < 1e-6) break;
-      t -= (coord(t, x1, x2) - x) / d;
-      t = Math.min(1, Math.max(0, t));
-    }
-    return coord(t, y1, y2);
-  };
 }

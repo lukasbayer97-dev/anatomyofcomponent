@@ -38,6 +38,13 @@
   body {
     overflow-x: clip;
   }
+  /* On touch screens the stops are gentler: a swipe keeps its momentum and only settles on a section edge
+     when it ends near one, so scrolling never feels held back. */
+  @media (pointer: coarse) {
+    html {
+      scroll-snap-type: y proximity;
+    }
+  }
   html[data-theme="dark"] {
     color-scheme: dark;
   }

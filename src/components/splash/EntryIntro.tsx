@@ -7,8 +7,8 @@ import { cssVar } from "@/tokens";
 import type { TokenName } from "@/tokens";
 
 /** Matches the CSS timeline in components.css ("Entry intro"); the overlay is gone after this. */
-const TOTAL_MS = 4850;
-const LEAVE_MS = 320;
+const TOTAL_MS = 5450;
+const LEAVE_MS = 760;
 
 /** Ring radii in the 1000-unit viewBox, inside out. */
 const RINGS = [70, 140, 215, 295, 380, 470];

@@ -89,7 +89,7 @@ export function CubeStage() {
     let fallback: number | undefined;
     if (document.querySelector(".entry-intro")) {
       window.addEventListener(INTRO_DONE, begin, { once: true });
-      fallback = window.setTimeout(begin, 5400);
+      fallback = window.setTimeout(begin, 6000);
     } else {
       begin();
     }

@@ -456,7 +456,9 @@ export function createGlassRenderer(canvas: HTMLCanvasElement, maxPixels = 3_200
   function resize() {
     cssW = Math.max(1, canvas.clientWidth);
     cssH = Math.max(1, canvas.clientHeight);
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Phones get 1.5x at most: the glass reads the same, and the GPU stays free for scrolling.
+    const cap = window.matchMedia("(pointer: coarse)").matches ? 1.5 : 2;
+    const dpr = Math.min(window.devicePixelRatio || 1, cap);
     const scale = Math.min(dpr, Math.sqrt(maxPixels / (cssW * cssH))) * quality;
     const w = Math.max(1, Math.floor(cssW * scale));
     const h = Math.max(1, Math.floor(cssH * scale));

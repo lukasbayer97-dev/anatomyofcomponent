@@ -41,11 +41,11 @@ Rules:
   (subtitles), type-eyebrow and type-h4 (section labels and challenge steps, one look: heading size, semibold), body, text-label (meta). No other sizes in chrome;
   each heading level has exactly one look. No caption size.
 - Read .claude/skills/frontend-design before restyling: no all-caps mono labels, middle-dot meta strings or identical rounded cards.
-- Every section is a scroll stop (mandatory snap on html, `.chapter-section` snaps to start; chapters under the
+- Every section is a scroll stop (mandatory snap on html, proximity on touch screens so swipes keep their momentum, `.chapter-section` snaps to start; chapters under the
   72px nav, home and contents at the top). Tall sections scroll freely inside; don't add snap points within them.
 - The cube is clear glass (no frost, faint inner light, clean white edges); never milky, no coloured fringes.
-- One entry intro (`EntryIntro`, Lukas Dec 2026, after a kinetic-type study, made our own): about four and a half seconds on the
-  holographic foil stage, rings of "component" alternating with "anatomy" → ten chapter tiles spelling "anatomy ◆ of" → they lift onto "component ◆" (colours reversed) → that lifts away to the home page.
+- One entry intro (`EntryIntro`, Lukas Dec 2026, after a kinetic-type study, made our own): about five and a half seconds on the
+  holographic foil stage, rings of "component" alternating with "anatomy" → ten chapter tiles spelling "anatomy ◆ of" → they lift onto "component ◆" (colours reversed) → that lifts away while the foil sinks slowly into the home page's black (the dusk), so light never cuts to dark.
   Pure CSS timeline ("Entry intro" in components.css), once per tab visit, never for deep links or reduced motion,
   skipped by any key, click, scroll or the "Skip intro" pill; aria-hidden, pointer-events none. The glass cube starts
   after it (`INTRO_DONE`). The home page under it is a plain full-screen title on the black stage,
