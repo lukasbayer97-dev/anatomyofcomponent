@@ -23,11 +23,11 @@ const CELLS: Record<ChapterId, { span: string; large?: boolean }> = {
   outro: { span: "md:col-span-3 lg:col-span-2" },
 };
 
-/** The three "about" tiles: one black statement, two outlined. */
+/** The three "about" tiles: one black statement, full height beside the title, two outlined under it. */
 const SCOPE = [
-  "col-span-2 md:col-span-6 lg:col-span-4 bg-surface-inverse text-text-inverse",
-  "col-span-2 md:col-span-3 lg:col-span-2 tile--line",
-  "col-span-2 md:col-span-3 lg:col-span-2 tile--line",
+  "contents-hero__what bg-surface-inverse text-text-inverse",
+  "contents-hero__who tile--line",
+  "contents-hero__how tile--line",
 ];
 
 /**
@@ -48,9 +48,9 @@ export function OverviewSection() {
       className="chapter-section"
     >
       {/* Screen one: what this is. */}
-      <div className="contents-screen mx-auto grid max-w-[100rem] content-center px-(--ds-space-gutter) py-(--ds-space-section)">
-        <header className="bento items-stretch">
-          <div className="contents-intro col-span-2 grid content-end gap-5 pb-(--ds-space-gutter) md:col-span-6 lg:col-span-6 lg:row-span-2">
+      <div className="contents-screen mx-auto grid max-w-[100rem] px-(--ds-space-gutter) py-(--ds-space-section)">
+        <header className="contents-hero">
+          <div className="contents-intro contents-hero__title grid content-end gap-5">
             <p className="type-label">{copy.contentsLabel}</p>
             <h2 id="contents-title" className="type-h1">
               {copy.contents}
@@ -60,7 +60,21 @@ export function OverviewSection() {
           {copy.scope.map((item, i) => (
             <section key={item.title} aria-label={item.title} className={`tile bento-tile ${SCOPE[i]}`}>
               <h3 className="type-label">{item.title}</h3>
+              {/* The statement tile carries the ten as a poster number, outlined like a chapter opener's. */}
+              {i === 0 && (
+                <p aria-hidden className="contents-hero__ten display-type tabular-nums">
+                  {pad2(chapters.length)}
+                </p>
+              )}
               <p className="text-pretty">{item.text}</p>
+              {/* "Each with its own colour": the ten chapter colours in order. */}
+              {i === 2 && (
+                <ol aria-hidden className="contents-hero__chips">
+                  {chapters.map((c) => (
+                    <li key={c.id} style={chapterStyle(c.id)} className="contents-hero__chip" />
+                  ))}
+                </ol>
+              )}
             </section>
           ))}
         </header>

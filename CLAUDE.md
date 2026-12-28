@@ -23,7 +23,7 @@ Rules:
 - Visual language: flat colour tiles on a pale grey ground, after the 8B "merge." template (MIT, see README Credits).
   Ink text on colour, white on ink; Erica One (`.display-type`, one weight, never faux-bold; Lukas Dec 2026) for display, Host Grotesk for body, DM Mono only
   for spec values. Tiles use `.tile` (radius-tile, space-tile) with gutter gaps; chrome buttons are pills
-  (`.ui-control`, `.pill-primary`) with a wipe-in hover; every pill label is the label size, primary or not (Lukas, Dec 2026). No shadows or blur, and one gradient only: the holographic foil (`--gradient-foil`, pastel `color-foil-*` stops, ink text) behind the entry intro only; sentence case, nothing uppercase.
+  (`.ui-control`, `.pill-primary`) with a wipe-in hover (contents tiles wipe to ink in every chapter); every pill label is the label size, primary or not (Lukas, Dec 2026). No shadows or blur, and one gradient only: the holographic foil (`--gradient-foil`, pastel `color-foil-*` stops, ink text) behind the entry intro only; sentence case, nothing uppercase.
 - Second reference, layered on top: ILLO's Storytel visual system (Behance). Square-cornered colour blocks, a black
   stage for the home page (`color-stage-*`), and one abstract cut-out shape per chapter, shown only in the contents overview (`ChapterShape`: square diamonds; one is a component, groups are patterns, framed groups are pages; tones by opacity), drawn by us,
   never traced from theirs. Shapes are decorative (aria-hidden) and only "boil" on hover, never under reduced motion.
@@ -51,7 +51,7 @@ Rules:
   skipped by any key, click, scroll or the "Skip intro" pill; aria-hidden, pointer-events none. The glass cube starts
   after it (`INTRO_DONE`). The home page under it is a plain full-screen title on the black stage,
   a palette section ("stage") like the chapters. The page never scrolls sideways (overflow-x: clip on html/body).
-- Every chapter fills at least the viewport. The contents is two screens (Lukas, Dec 2026): the explanation, then all ten chapter tiles in reading order (00 to 09) on exactly one screen; each is a scroll stop. The outro's final page is an even grid of the eight parts, 01 to 08 in order. A chapter's opener is a full-screen poster (outlined number,
+- Every chapter fills at least the viewport. The contents is two screens (Lukas, Dec 2026): the explanation (`.contents-hero`: title and two outlined tiles left, the black statement full height right with an outlined "10", the ten chapter colours in "How to read it"), then all ten chapter tiles in reading order (00 to 09) on exactly one screen; each is a scroll stop. The outro's final page is an even grid of the eight parts, 01 to 08 in order. A chapter's opener is a full-screen poster (outlined number,
   glass-cube anchor, title, promise; the black "why" box is the first row below). The nav is the wordmark, one outlined pill of chapter numbers, and plain pills. On phones the number pill is a bottom bar that, like the header, only shows once the story starts: never over the home page or the contents (Lukas, Dec 2026).
   All eight challenges are built (chapters 1–8); a chapter without one falls back to ChapterStub: one outlined tile with the plan folded in <details>; open questions render in dev only.
 - Every chapter (and the overview) is one full-bleed section with one palette (color-chapter-<id>-*): base background,
