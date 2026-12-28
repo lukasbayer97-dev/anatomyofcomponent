@@ -302,6 +302,7 @@
     min-height: calc(var(--ds-space-32) * 2);
   }
 
+  /* Every chrome pill, primary or not, sets its label in the label style: one size for all button labels. */
   .ui-control,
   .pill-primary {
     position: relative;
@@ -329,7 +330,6 @@
     border-color: var(--ds-color-surface-inverse);
     background: var(--ds-color-surface-inverse);
     color: var(--ds-color-text-inverse);
-    font-size: var(--ds-text-style-body);
   }
   /* On the black stage the primary pill turns white. */
   .pill-primary--stage {
