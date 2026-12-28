@@ -89,14 +89,16 @@ export function OverviewSection() {
           {chapters.map((c) => {
             const cell = CELLS[c.id];
             return (
-              <li key={c.id} style={chapterStyle(c.id)} className={`grid min-h-0 ${cell.span}`}>
+              <li key={c.id} style={chapterStyle(c.id)} className={`grid ${cell.span}`}>
                 <a href={`#${c.id}`} className="nav-tile group">
                   <ChapterShape id={c.id} className="nav-tile__shape" />
-                  <span className="type-h2 relative tabular-nums">{pad2(c.number)}</span>
+                  <span aria-hidden className="nav-tile__number display-type relative tabular-nums">
+                    {pad2(c.number)}
+                  </span>
                   <span className="relative grid max-w-xl gap-2 pr-[20%]">
                     <span className="font-semibold text-pretty">
                       <span className="sr-only">{ui.nav.chapter(c.number)}: </span>
-                      {c.title}
+                      <TileTitle title={c.title} />
                     </span>
                     {cell.large && <span className="hidden text-pretty lg:block">{c.promise}</span>}
                   </span>
@@ -107,5 +109,16 @@ export function OverviewSection() {
         </ol>
       </nav>
     </section>
+  );
+}
+
+/** A chapter title in a tile: the part before a colon semibold, the rest regular ("Molecules: the text field"). */
+function TileTitle({ title }: { title: string }) {
+  const at = title.indexOf(": ");
+  if (at < 0) return <>{title}</>;
+  return (
+    <>
+      {title.slice(0, at + 1)} <span className="font-regular">{title.slice(at + 2)}</span>
+    </>
   );
 }

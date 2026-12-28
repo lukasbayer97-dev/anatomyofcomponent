@@ -110,6 +110,12 @@
     font: revert-layer;
     color: revert-layer;
   }
+  /* The home title's small words ("of", "a"): light in the sans, beside the display nouns. */
+  .splash-title__light {
+    font-family: var(--ds-font-family-sans);
+    font-weight: var(--ds-font-weight-regular);
+    letter-spacing: -0.02em;
+  }
   .type-h1,
   .type-h2 {
     font-family: var(--ds-font-family-display);
@@ -233,7 +239,9 @@
     min-height: 100svh;
     scroll-snap-align: start;
   }
+  /* A fast scroll through the story still halts on the chapter overview. */
   .contents-screen--chapters {
+    scroll-snap-stop: always;
     height: 100svh;
     /* No nav above the contents: stop at the very top. */
     scroll-margin-top: 0;
@@ -249,6 +257,16 @@
     .bento--contents .nav-tile {
       gap: var(--ds-space-1);
       padding: var(--ds-space-3);
+    }
+    .bento--contents .nav-tile__number {
+      font-size: 22cqw;
+    }
+    /* A phone screen is short: the chapters' screen may grow a little rather than cut a title. */
+    .contents-screen--chapters {
+      height: auto;
+    }
+    .bento--contents {
+      min-height: calc(100svh - 2 * var(--ds-space-gutter));
     }
   }
   /* The contents' first screen: the title and its two outlined tiles on the left, the black statement full
@@ -508,6 +526,23 @@
     transition: color var(--ds-motion-duration-standard) var(--ds-motion-easing-standard);
   }
   /* The chapter's shape, cut off by the tile's top right corner; sized by the tile but never huge. */
+  /* The chapter number: big and outlined, filled on hover. Sized by the tile's width (a container). */
+  .nav-tile {
+    container-type: inline-size;
+  }
+  .nav-tile__number {
+    font-size: min(28cqw, 8rem);
+    line-height: 0.8;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: var(--ds-border-width-thick) currentColor;
+    transition: -webkit-text-fill-color var(--ds-motion-duration-emphasis) var(--ds-motion-easing-standard);
+  }
+  @media (hover: hover) {
+    .nav-tile:hover .nav-tile__number,
+    .nav-tile:focus-visible .nav-tile__number {
+      -webkit-text-fill-color: currentColor;
+    }
+  }
   .nav-tile__shape {
     position: absolute;
     top: 0;
@@ -966,12 +1001,9 @@
   }
   @media (min-width: 40rem) {
     .hero-cube {
-      --w: min(42vw, 58svh);
-      top: 8svh;
+      --w: min(34vw, 46svh);
+      top: 6svh;
     }
-  }
-  .hero-cube--centre {
-    left: calc(50% - var(--w) / 2);
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-cube {

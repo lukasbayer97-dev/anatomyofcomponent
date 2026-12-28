@@ -1,17 +1,13 @@
 /** The splash screen in front of Chapter 0. */
 export const splashCopy = {
   title: "Anatomy of a Component",
-  /**
-   * The title re-sets itself through these line breaks: same words, different layout, the way one
-   * component survives every screen it lands on.
-   */
-  layouts: [
-    [
-      ["Anatomy", "of"],
-      ["a", "Component"],
-    ],
-    [["Anatomy", "of", "a", "Component"]],
+  /** The title on two lines, as big as the screen allows (Lukas, Dec 2026). */
+  lines: [
+    ["Anatomy", "of"],
+    ["a", "Component"],
   ],
+  /** The small words, set light in the sans so the two nouns carry the title. */
+  light: ["of", "a"] as string[],
   byline: "An interactive Design System story by Lukas Bayer.",
   /**
    * The entry, about four and a half seconds, once per visit: the title's two words spin in alternating rings, the rings
