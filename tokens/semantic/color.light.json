@@ -580,10 +580,10 @@
           "$value": "{color.ink}"
         },
         "swatch": {
-          "$value": "{color.tile.pink}"
+          "$value": "{color.pair.forest}"
         },
         "on-swatch": {
-          "$value": "{color.ink}"
+          "$value": "{color.tile.pink}"
         }
       },
       "overview": {
