@@ -27,13 +27,16 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     color-scheme: light;
-    /* Leave room for the sticky progress bar when jumping to a chapter. */
-    scroll-padding-top: calc(var(--ds-space-24) + var(--ds-space-4));
     /* Decorative shapes and full-bleed bands may reach past the edge; the page never scrolls sideways. */
     overflow-x: clip;
   }
   body {
     overflow-x: clip;
+  }
+  /* A jump to anything with an id leaves room for the sticky nav. Sections set their own stop (positive
+     margins only: scroll snapping ignores negative ones). */
+  :where([id]) {
+    scroll-margin-top: calc(var(--ds-space-24) + var(--ds-space-4));
   }
   /* With a mouse or trackpad every section is a stop: home, contents and each chapter. A section taller
      than the screen scrolls freely inside; scrolling past its end stops at the start of the next one, and

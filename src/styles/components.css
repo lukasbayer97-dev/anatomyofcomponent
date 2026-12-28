@@ -215,12 +215,47 @@
       grid-template-columns: repeat(10, minmax(0, 1fr));
     }
   }
+  /* The chapter tiles fill exactly one screen, in reading order: five rows on phones and tablets, three
+     from 64rem. */
   .bento--contents {
-    grid-auto-rows: minmax(calc(var(--ds-space-32) + var(--ds-space-8)), auto);
+    grid-auto-flow: row;
+    /* Rows take their content, then share what is left of the screen evenly. */
+    grid-template-rows: repeat(5, auto);
+    height: 100%;
   }
   @media (width >= 64rem) {
     .bento--contents {
-      grid-auto-rows: minmax(calc(var(--ds-space-32) + var(--ds-space-20)), auto);
+      grid-template-rows: repeat(3, auto);
+    }
+  }
+  /* The contents is two screens: the explanation, then the chapters. With a mouse each is a stop. */
+  .contents-screen {
+    min-height: 100svh;
+    scroll-snap-align: start;
+  }
+  .contents-screen--chapters {
+    height: 100svh;
+    /* No nav above the contents: stop at the very top. */
+    scroll-margin-top: 0;
+  }
+  .bento--contents .nav-tile {
+    min-height: 0;
+  }
+  /* Phones: five short rows, so the tiles are tighter. */
+  @media (width < 48rem) {
+    .bento--contents {
+      gap: var(--ds-space-2);
+    }
+    .bento--contents .nav-tile {
+      gap: var(--ds-space-1);
+      padding: var(--ds-space-3);
+    }
+  }
+  /* Phones: the explanation is taller than a screen, so the title and promise take one and the three tiles
+     follow. */
+  @media (width < 48rem) {
+    .contents-intro {
+      min-height: calc(100svh - 2 * var(--ds-space-section));
     }
   }
   /* A tile's text block: label on top, the point at the bottom, room in between. */
@@ -493,9 +528,9 @@
   }
   /* A chapter section: full-bleed, one base background, one foreground. */
   .chapter-section {
-    /* A chapter stops right under the sticky nav (72px; html scroll-padding leaves 112px for other jumps). */
+    /* A chapter stops right under the sticky nav (72px; other jumps leave 112px, see globals.css). */
     scroll-snap-align: start;
-    scroll-margin-top: calc(18 * var(--ds-space-1) - var(--ds-space-24) - var(--ds-space-4));
+    scroll-margin-top: calc(18 * var(--ds-space-1));
     min-height: 100svh;
     background: var(--base);
     color: var(--fg);
@@ -852,7 +887,7 @@
      the whole contents fills the screen and stops at its bottom; scrolling on reaches chapter 00. */
   #top,
   #contents {
-    scroll-margin-top: calc(-1 * (var(--ds-space-24) + var(--ds-space-4)));
+    scroll-margin-top: 0;
   }
   /* The home page's cube: beside the title, then in the middle once the title goes to one line. */
   .hero-cube {
@@ -963,18 +998,18 @@
   --page-fg: var(--fg);
   display: grid;
   gap: var(--ds-space-gutter);
+  /* One even grid in story order, 01 to 08: one column on phones, two on tablets, four by two from 64rem. */
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "header" "action" "field" "dialog" "list" "variants" "side" "footer";
+  grid-auto-rows: 1fr;
+}
+@media (min-width: 40rem) {
+  .landing-page {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (min-width: 64rem) {
   .landing-page {
-    grid-template-columns: minmax(0, 0.8fr) repeat(3, minmax(0, 1fr));
-    grid-template-areas:
-      "header header header header"
-      "side dialog dialog field"
-      "side list list action"
-      "side variants variants action"
-      "footer footer footer footer";
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 .landing-part {

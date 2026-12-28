@@ -43,7 +43,7 @@ Rules:
   no lead, eyebrow, h3 or h4 styles.
 - Read .claude/skills/frontend-design before restyling: no all-caps mono labels, middle-dot meta strings or identical rounded cards.
 - With a mouse or trackpad every section is a scroll stop (mandatory snap on html; `.snap-end` makes the page's end a stop too, so it never jumps back to 09). Touch screens have no snap at all (Lukas, Dec 2026). On phones the cube draws at 1x and idles at 30 fps so scrolling keeps the GPU. Snap details: `.chapter-section` snaps to start; chapters under the
-  72px nav, home and contents at the top). Tall sections scroll freely inside; don't add snap points within them.
+  72px nav, home and both contents screens at the top; positive scroll margins only, snapping ignores negative ones). Tall sections scroll freely inside; don't add snap points within them.
 - The cube is clear glass (no frost, faint inner light, clean white edges); never milky, no coloured fringes.
 - One entry intro (`EntryIntro`, Lukas Dec 2026, after a kinetic-type study, made our own): about five and a half seconds on the
   holographic foil stage, rings of "component" alternating with "anatomy" → ten chapter tiles spelling "anatomy ◆ of" → they lift onto "component ◆" (colours reversed) → that lifts away while the foil sinks slowly into the home page's black (the dusk), so light never cuts to dark.
@@ -51,7 +51,7 @@ Rules:
   skipped by any key, click, scroll or the "Skip intro" pill; aria-hidden, pointer-events none. The glass cube starts
   after it (`INTRO_DONE`). The home page under it is a plain full-screen title on the black stage,
   a palette section ("stage") like the chapters. The page never scrolls sideways (overflow-x: clip on html/body).
-- Every chapter (and the contents) fills at least the viewport (the contents may run longer than one screen); its opener is a full-screen poster (outlined number,
+- Every chapter fills at least the viewport. The contents is two screens (Lukas, Dec 2026): the explanation, then all ten chapter tiles in reading order (00 to 09) on exactly one screen; each is a scroll stop. The outro's final page is an even grid of the eight parts, 01 to 08 in order. A chapter's opener is a full-screen poster (outlined number,
   glass-cube anchor, title, promise; the black "why" box is the first row below). The nav is the wordmark, one outlined pill of chapter numbers, and plain pills. On phones the number pill is a bottom bar that, like the header, only shows once the story starts: never over the home page or the contents (Lukas, Dec 2026).
   All eight challenges are built (chapters 1–8); a chapter without one falls back to ChapterStub: one outlined tile with the plan folded in <details>; open questions render in dev only.
 - Every chapter (and the overview) is one full-bleed section with one palette (color-chapter-<id>-*): base background,

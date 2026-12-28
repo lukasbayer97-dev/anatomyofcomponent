@@ -9,17 +9,19 @@ import { HealthMeter } from "@/components/shell/HealthMeter";
 import { Icon } from "@/components/Icon";
 import { ReadRow } from "@/components/shell/ReadRow";
 
-/** Which chapter built which region of the final page. The open slot (atoms) is where the button takes its place. */
-const PARTS: { id: ChapterId; area: string }[] = [
-  { id: "tokens", area: "header" },
-  { id: "foundations", area: "side" },
-  { id: "organisms", area: "dialog" },
-  { id: "molecules", area: "field" },
-  { id: "templates", area: "list" },
-  { id: "audit", area: "variants" },
-  { id: "atoms", area: "action" },
-  { id: "living", area: "footer" },
+/** The parts of the final page, one per chapter with a challenge, in story order (01 to 08). The atoms part
+ * is the open slot where the button takes its place. */
+const PARTS: ChapterId[] = [
+  "audit",
+  "foundations",
+  "tokens",
+  "atoms",
+  "molecules",
+  "organisms",
+  "templates",
+  "living",
 ];
+const SLOT: ChapterId = "atoms";
 
 /**
  * The one big celebration. The final product page waits as a blueprint: every chapter's part drawn as a
@@ -53,7 +55,7 @@ export function OutroLanding() {
       record && record.status !== "skipped" && record.stats && format ? format(record.stats) : undefined;
     return own ?? challenge.card.summary;
   };
-  const own = PARTS.filter((p) => statusOf(p.id) === "completed").length;
+  const own = PARTS.filter((id) => statusOf(id) === "completed").length;
 
   useEffect(() => {
     if (landed) return;
@@ -93,31 +95,26 @@ export function OutroLanding() {
       </ReadRow>
 
       <ul ref={pageRef} aria-label={t.pageLabel} data-landed={landed || undefined} className="landing-page">
-        {/* The colour starts in the slot the button lands in, then runs through the rest of the page. */}
-        {PARTS.map((p, i) => {
-          const chapter = chapterById[p.id];
-          const status = statusOf(p.id);
+        {/* The colour runs through the page in story order, 01 to 08. */}
+        {PARTS.map((id, i) => {
+          const chapter = chapterById[id];
+          const status = statusOf(id);
+          const slot = id === SLOT;
           return (
             <li
-              key={p.id}
-              style={{
-                ...chapterStyle(p.id),
-                gridArea: p.area,
-                ["--i" as string]: p.area === "action" ? 0 : i + 1,
-              }}
-              className={`landing-part ${p.area === "action" ? "landing-part--action" : ""}`}
+              key={id}
+              style={{ ...chapterStyle(id), ["--i" as string]: i }}
+              className={`landing-part ${slot ? "landing-part--action" : ""}`}
             >
               <span className="type-h2 tabular-nums">{pad2(chapter.number)}</span>
               <span className="grid gap-1">
-                <span className="font-semibold">
-                  {p.area === "action" ? t.slot : chapter.challenge!.card.title}
-                </span>
+                <span className="font-semibold">{slot ? t.slot : chapter.challenge!.card.title}</span>
                 <span className={`text-label ${status === "completed" ? "font-semibold" : ""}`}>
                   {t.status[status]}
                 </span>
-                <span className="landing-part__choice text-label">{choiceOf(p.id)}</span>
+                <span className="landing-part__choice text-label">{choiceOf(id)}</span>
               </span>
-              {p.area === "action" && (
+              {slot && (
                 <span aria-hidden className="ds-button landing-part__button justify-self-center">
                   {t.shipped}
                 </span>
