@@ -117,8 +117,8 @@ function runStage(canvas: HTMLCanvasElement): (() => void) | undefined {
   const places: CubePlace[] = ["stage", ...content.chapters.map((c) => c.id)];
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  // The light inside each place's cube: the chapter's own colour, from deep to white. The home page's cube
-  // has white light; the outro's, where the cube is the whole system, carries four chapters' colours.
+  // The light inside each place's cube: the chapter's own colour, from deep to white. The home page's and the
+  // outro's cubes, the first and the last, are clear glass with white light (Lukas, Dec 2026).
   let looks = new Map<CubePlace, Look>();
   const readLooks = () => {
     const read = (id: string, prop: string) => {
@@ -127,12 +127,6 @@ function runStage(canvas: HTMLCanvasElement): (() => void) | undefined {
       return cssColorToRgb(value || "#888");
     };
     const swatch = (id: string) => read(id, "--swatch");
-    const system: Look = {
-      light: [swatch("audit"), swatch("atoms"), swatch("living"), swatch("foundations")],
-      glass: GLASS,
-      glow: 0.7,
-      clarity: 1,
-    };
     const white: Look = {
       light: [
         [0.86, 0.87, 0.9],
@@ -146,8 +140,7 @@ function runStage(canvas: HTMLCanvasElement): (() => void) | undefined {
     };
     looks = new Map(
       places.map((id) => {
-        if (id === "stage") return [id, white];
-        if (id === "outro") return [id, system];
+        if (id === "stage" || id === "outro") return [id, white];
         const s = swatch(id);
         return [
           id,
