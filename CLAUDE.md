@@ -23,7 +23,7 @@ Rules:
 - Visual language: flat colour tiles on a pale grey ground, after the 8B "merge." template (MIT, see README Credits).
   Ink text on colour, white on ink; Erica One (`.display-type`, one weight, never faux-bold; Lukas Dec 2026) for display, Host Grotesk for body, DM Mono only
   for spec values. Tiles use `.tile` (radius-tile, space-tile) with gutter gaps; chrome buttons are pills
-  (`.ui-control`, `.pill-primary`) with a wipe-in hover (contents tiles wipe to ink in every chapter); every pill label is the label size, primary or not (Lukas, Dec 2026). No shadows or blur, and one gradient only: the holographic foil (`--gradient-foil`, pastel `color-foil-*` stops, ink text) behind the entry intro only; sentence case, nothing uppercase.
+  (`.ui-control`, `.pill-primary`) with a wipe-in hover (contents tiles wipe to ink in every chapter); every pill label is the label size, primary or not (Lukas, Dec 2026). No shadows or blur, and no gradients; sentence case, nothing uppercase.
 - Second reference, layered on top: ILLO's Storytel visual system (Behance). Square-cornered colour blocks, a black
   stage for the home page (`color-stage-*`), and one abstract cut-out shape per chapter, shown only in the contents overview (`ChapterShape`: square diamonds; one is a component, groups are patterns, framed groups are pages; tones by opacity), drawn by us,
   never traced from theirs. Shapes are decorative (aria-hidden) and only "boil" on hover, never under reduced motion.
@@ -46,7 +46,7 @@ Rules:
   72px nav, home and both contents screens at the top; positive scroll margins only, snapping ignores negative ones). Tall sections scroll freely inside; don't add snap points within them.
 - The cube is clear glass (no frost, faint inner light, clean white edges); never milky, no coloured fringes.
 - One entry intro (`EntryIntro`, Lukas Dec 2026, after a kinetic-type study, made our own): about five and a half seconds on the
-  holographic foil stage, rings of "component" alternating with "anatomy" → ten chapter tiles spelling "anatomy ◆ of" → they lift onto "component ◆" (colours reversed) → that lifts away while the foil sinks slowly into the home page's black (the dusk), so light never cuts to dark.
+  black stage (the home page's own black, so the hand-over is seamless; Lukas Dec 2026), white rings of "component" alternating with "anatomy" → ten chapter tiles spelling "anatomy ◆ of" → they lift onto "component ◆" (colours reversed) → that lifts away onto the bare black, which fades into the identical home page.
   Pure CSS timeline ("Entry intro" in components.css), once per tab visit, never for deep links or reduced motion,
   skipped by any key, click, scroll or the "Skip intro" pill; aria-hidden, pointer-events none. The glass cube starts
   after it (`INTRO_DONE`). The home page under it is a plain full-screen title on the black stage,
@@ -68,7 +68,7 @@ Rules:
   It also sets `theme-color` to the active section's base, so the browser's own bars (Safari top and bottom) are
   always the section colour (Lukas, Dec 2026). Safari 26 ignores theme-color and reads fixed elements at the screen edges: the two `chrome-edge` hairlines carry
   `--page-base` for it. Never leave another coloured fixed element at a screen edge while it is hidden: make it `invisible`. The nav wordmark wraps, never truncates.
-- No AI-slop patterns: no purple-blue gradients (the pastel foil is the one exception), glassmorphism, icon feature cards, sparkle/rocket
+- No AI-slop patterns: no gradients, glassmorphism, icon feature cards, sparkle/rocket
   emoji, XP/levels/badges/leaderboards, confetti. One big celebration only, in the outro.
 - Flag, don't guess: scope, story, balance or visual-direction questions go to README "Decisions for Lukas".
 - The glass cube (src/components/cube, renderer in src/components/ui/glass-cube.tsx, adapted from 21st.dev, cube only:

@@ -636,20 +636,6 @@
     background: var(--base);
     color: var(--fg);
   }
-  /* The entry intro is ink on holographic foil, like a printed cover: the one gradient in the system
-     (Lukas, Dec 2026). Pastel stops only, so ink text reads on every part of it. */
-  :root {
-    --gradient-foil: linear-gradient(
-      125deg,
-      var(--ds-color-foil-sky) 0%,
-      var(--ds-color-foil-lilac) 22%,
-      var(--ds-color-foil-pink) 42%,
-      var(--ds-color-foil-peach) 58%,
-      var(--ds-color-foil-butter) 74%,
-      var(--ds-color-foil-mint) 88%,
-      var(--ds-color-foil-sky) 100%
-    );
-  }
   /* With the shared backdrop running (SectionBackdrop), sections let it show through. */
   [data-backdrop="on"] .chapter-section {
     background: transparent;
@@ -738,38 +724,25 @@
     border-top: var(--ds-border-width-thick) solid currentColor;
     font-weight: var(--ds-font-weight-semibold);
   }
-  /* Entry intro (EntryIntro.tsx), one CSS timeline of about 4.7s on the foil stage:
-     0–1.4s rings of "component" and "anatomy" arrive and spin; 1.1s the rings swell to fill
+  /* Entry intro (EntryIntro.tsx), one CSS timeline of about 4.7s on the home page's black stage
+     (Lukas, Dec 2026), so nothing changes colour when it hands over:
+     0–1.4s white rings of "component" and "anatomy" arrive and spin; 1.1s the rings swell to fill
      the frame; 1.8–2.5s they give way to the page grid, ten tiles spelling "anatomy ◆ of" opening from the
-     centre out; 2.85s those lift away left to right onto "component ◆"; 3.7s that lifts away too
-     while, from 3.55s, the foil slowly sinks into the home page's black (the dusk, 1.3s, eased in and out),
-     so light never cuts to dark; 4.8s the black stage, now one with the home page, lets it through. */
+     centre out; 2.85s those lift away left to right onto "component ◆"; 3.7s that lifts away too, onto the
+     bare black; 4.8s the black stage, the same black as the home page, fades out over it. */
   .entry-intro {
     position: fixed;
     inset: 0;
     z-index: 45;
     overflow: hidden;
     pointer-events: none;
-    background: var(--gradient-foil);
-    color: var(--ds-color-ink);
+    background: var(--ds-color-stage-bg);
+    color: var(--ds-color-stage-text);
     animation: entry-out 0.6s cubic-bezier(0.33, 0, 0.2, 1) 4.8s forwards;
   }
-  /* The dusk: the home page's black over the foil, behind the tiles. */
-  .entry-intro::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background: var(--ds-color-stage-bg);
-    opacity: 0;
-    animation: entry-dusk 1.3s cubic-bezier(0.45, 0, 0.55, 1) 3.55s forwards;
-  }
-  /* Skipped: the same two steps, quicker. */
+  /* Skipped: the same fade, quicker. */
   .entry-intro[data-leaving] {
-    animation: entry-out 0.4s cubic-bezier(0.33, 0, 0.2, 1) 0.32s forwards;
-  }
-  .entry-intro[data-leaving]::after {
-    animation: entry-dusk 0.4s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+    animation: entry-out 0.4s cubic-bezier(0.33, 0, 0.2, 1) forwards;
   }
   .entry-intro__rings {
     position: absolute;
@@ -867,11 +840,6 @@
     to {
       opacity: 0;
       visibility: hidden;
-    }
-  }
-  @keyframes entry-dusk {
-    to {
-      opacity: 1;
     }
   }
   @keyframes entry-ring {

@@ -53,27 +53,6 @@
       "pink-soft": {
         "$value": "#F9D3DD"
       }
-    },
-    "foil": {
-      "$description": "Holographic foil: pastel stops of the iridescent gradient behind the entry intro (gradient-foil in components.css). Ink text only.",
-      "sky": {
-        "$value": "#A9CDF5"
-      },
-      "lilac": {
-        "$value": "#CBBAF7"
-      },
-      "mint": {
-        "$value": "#AFEBD5"
-      },
-      "butter": {
-        "$value": "#F4EEA6"
-      },
-      "peach": {
-        "$value": "#F8CCAF"
-      },
-      "pink": {
-        "$value": "#F3B8DA"
-      }
     }
   }
 }
